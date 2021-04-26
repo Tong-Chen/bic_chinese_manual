@@ -1,0 +1,66 @@
+--- 
+title: "BIC: "
+author: 
+- "Chen Tong"
+- "http://www.ehbio.com/test/venn"
+- "chent@nrc.ac.cn"
+date: "`r Sys.Date()`"
+documentclass: article
+site: bookdown::bookdown_site
+---
+
+```{r setup, include=FALSE}
+library(knitr)
+output <- opts_knit$get("rmarkdown.pandoc.to")
+output <- "html"
+html = FALSE
+latex = FALSE
+opts_chunk$set(echo = FALSE, out.width="100%", fig.align="center", fig.show="hold", warning=FALSE, message=FALSE)
+if (output=="html") {
+	html = TRUE
+}
+if (output=="latex") {
+	opts_chunk$set(out.width="95%", out.height='0.7\\textheight', out.extra='keepaspectratio=true', fig.pos='H')
+	latex = TRUE
+}
+html = TRUE
+knitr::opts_chunk$set(cache=TRUE, autodep=TRUE)
+mtime <- function(files){
+  lapply(Sys.glob(files), function(x) file.info(x)$mtime)
+}
+set.seed(0304)
+```
+
+
+
+# Overview of BIC {-}
+
+Data visualization plays crucial roles in illustrating results and sharing knowledge among researchers. Though many types of visualization tools are widely used, most of which require enough coding experiences or designed for specialized usages. Here, we present ImageGP, a generalized visualization platform which has been running for nearly 4 years and serving 222,643 visits from all over the world. ImageGP supports generalized plots like lines, bars, scatters, boxes, sets, heatmaps and histograms with up to 40 parameters to meet versatile requirements. ImageGP also contains specialized plots like volcano plot, functional enrichment plot, ChIP-binding profiles and single-cell marker-genes plot for more quickly usages. Each tool of ImageGP contains 1 to 6 demos showing input data formats and parameter combinations. ImageGP is specially optimized for commonly used data matrix formats as inputs and could generate publish-ready plots in multiple formats like PDF, PPTX by just two-clicks. 
+
+Input data would be first format checked and required information would be filled in drop-down menu for selection to avoid typo errors. Pasting data tables larger than 1 Mb to text-area of web pages normally would freeze the web browsers. Then the file uploading and management module is developed and uploaded files could be selected and part of contents could be previewed when plotting. The R codes used to generate each plot could be downloaded for reproducible research. Professional users could also tailor the codes for in-depth customization. ImageGP supports data visualization for wet-lab experiment results as well as various types of omics results like scRNA-seq, metagenome, RNA-seq, metabolome with a broad range of users. 
+
+ImageGP is freely accessible at http://www.ehbio.com/Cloud_Platform/front/#/. R package with all codes, documentations and demo files are also available in the GitHub repository (https://github.com/Tong-Chen/ImageGP).
+
+## Citation 
+
+ImagGP has served 267,964 individual visits since year 2017 (https://www.revolvermaps.com/livestats/5nn5d3nw217/ ). Searching  www.ehbio.com/ImageGP (old version web sites) in Google Scholar shows that ImageGP has been cited by 160 academic articles in biology fields, including 108 citations since 2020.
+
+Searching www.ehbio.com/Cloud_Platform/front in Google Scholar show that BIC has been cited by 3 academic articles since 2021. 
+
+
+Some citation words for references:
+
+1. The bubble plots of GO analysis, bar plots, scatterplots, and boxplots were plotted using on-line imageGP (http://www.ehbio.com/ImageGP/) <https://www.nature.com/articles/s41467-020-20713-z>.
+2. All plots were generated using www.ehbio.com/ImageGP. <https://advances.sciencemag.org/content/5/3/eaau7887>.
+3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com /ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
+4. Scatter plots were graphed by ImageGP (http://www.ehbio.com/
+ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
+
+
+
+
+
+
+
+
+
