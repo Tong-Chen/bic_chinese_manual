@@ -1,8 +1,9 @@
 --- 
-title: "BIC: "
+title: "BIC: Bioinformatics intelligent cloud-platform"
 author: 
 - "Chen Tong"
-- "http://www.ehbio.com/test/venn"
+- "New address: http://www.ehbio.com/Cloud_Platform/front/"
+- "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
 date: "`r Sys.Date()`"
 documentclass: article
@@ -41,7 +42,7 @@ Input data would be first format checked and required information would be fille
 
 ImageGP is freely accessible at http://www.ehbio.com/Cloud_Platform/front/#/. R package with all codes, documentations and demo files are also available in the GitHub repository (https://github.com/Tong-Chen/ImageGP).
 
-## Citation 
+**How to cite?**
 
 ImagGP has served 267,964 individual visits since year 2017 (https://www.revolvermaps.com/livestats/5nn5d3nw217/ ). Searching  www.ehbio.com/ImageGP (old version web sites) in Google Scholar shows that ImageGP has been cited by 160 academic articles in biology fields, including 108 citations since 2020.
 

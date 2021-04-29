@@ -1,10 +1,10 @@
-# Boxplot {#boxplot}
+# 箱线图Boxplot {#boxplot}
 
 ## 无代码绘制基因表达箱线图 {#geneexprboxplot}
 
 给定一个基因表达矩阵和样本分组信息，如何绘制样品整体表达箱线图、单个或多个基因表达箱线图。
 
-* [ehbio.simplier.DESeq2.normalized.rlog.xls]("data/ehbio.simplier.DESeq2.normalized.rlog.xls"
+* [ehbio.simplier.DESeq2.normalized.rlog.xls]("data/ehbio.simplier.DESeq2.normalized.rlog.xls")
 * [sampleFile.txt]("data/sampleFile.txt")
 
 ```{r}
@@ -35,7 +35,7 @@ knitr::include_graphics("image/FirstForLinerlog.png")
 knitr::include_graphics("image/FirstForLinerlogWidetolong.png")
 ```
 
-文件内容如下：
+转换后文件内容如下：
 
 ```{r}
 knitr::include_graphics("image/FirstForLinerlogWidetolongView.png")
@@ -46,13 +46,13 @@ knitr::include_graphics("image/FirstForLinerlogWidetolongView.png")
 把上一步获得的长矩阵和最开始的`sampleFile`粘贴到<http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27>的2个文本域（顺序没有关系），点击`Check data`，确认数据无误；选择共有的列用于合并，如矩阵1的`variable`列（这个名字是上一步默认生成的，可以修改）和矩阵2的`Samp`列。图中标黄的为我们修改过的参数。
 
 ```{r}
-knitr::include_graphics("data/mergeLongSampleFIle.png")
+knitr::include_graphics("image/mergeLongSampleFIle.png")
 ```
 
-获得文件 [40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt](data/40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt)，文件内容如下：
+合并后获得文件 [40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt](data/40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt)，文件内容如下：
 
 ```{r}
-knitr::include_graphics("data/mergeLongSampleFIleView.png")
+knitr::include_graphics("image/mergeLongSampleFIleView.png")
 ```
 
 
@@ -76,7 +76,7 @@ knitr::include_graphics("image/sampleExprColorByConditions.png")
 knitr::include_graphics("image/sampleExprColorByConditionsLineByGenes.png")
 ```
 
-### 绘制单个/多个基因表达小提琴图
+### 绘制单个/多个基因表达小提琴图 {#singleMultipleGeneBoxplot}
 
 数据无需变动
 
@@ -92,7 +92,7 @@ knitr::include_graphics("image/sampleExprColorByConditionsLineByGenes.png")
 knitr::include_graphics("image/sampleExprthreegeneseach.png")
 ```
 
-### 绘制单个基因表达小提琴图
+### 绘制单个基因表达小提琴图 {#singleGeneViolinPlot}
 
 数据无需变动
 
@@ -130,10 +130,10 @@ knitr::include_graphics("image/sampleExprsinglegeneorderstatisticschangecolor.pn
 这两种修改颜色的方法是互斥的，一次只能用一种，一次也只能用一种。
 
 ```{r}
-knitr::include_graphics("iamge/Colorselection.gif")
+knitr::include_graphics("image/Colorselection.gif")
 ```
 
-### 绘制单个/多个基因表达小提琴图(分面)
+### 绘制单个/多个基因表达小提琴图(分面) {#MultipleGeneViolinPlotFacet}
 
 数据无需变动
 

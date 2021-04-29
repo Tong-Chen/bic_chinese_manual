@@ -1,0 +1,119 @@
+# Volcano plot 火山图 {#volcanoplot}
+
+## 无代码绘制差异基因火山图 {#geneexprvolcano}
+
+[Volcano plot | 别再问我这为什么是火山图 ](https://mp.weixin.qq.com/s/7ETZ7UYK7MPdIPd-ywwhmg)一文解释了火山图如何解读。不太难看懂，而一旦看懂了，图也就知道怎么绘制了。
+
+假设我们已经有了一个差异基因鉴定后的表格文件 [590e7b6b-c279-40da-b1d2-1017464cea02.untrt._vs_.trt.results.txt](data/590e7b6b-c279-40da-b1d2-1017464cea02.untrt._vs_.trt.results.txt) (看懂这一串无规律的符号做文件名就知道这是我们平台输出的差异分析结果了)，那怎么绘制火山图呢？
+
+### 上传文件 {#volcanoPlotUploadFile}
+
+首先注册个账户。这里不是强制大家注册，只是火山图文件一般比较大，直接粘贴进文本框会导致浏览器卡顿，为了更好的用户体验，建议注册个账户，在个人中心上传 (支持断点续传，大文件也不怕)。
+
+```{r}
+knitr::include_graphics("image/personalCenter1chinese.png")
+```
+
+### 绘制火山图 {#volcanoSelectUploadFile}
+
+进入到火山图绘制页面<http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Nw%3D%3D%27>。
+
+1. `Input way`选择`Select uploaded file`；
+2. 选择上传的文件，如果没找到，则刷新下页面再重复此操作。
+
+
+```{r}
+knitr::include_graphics("image/selectUploadedDegenefile.png")
+```
+
+选择的文件会在文本域中显示预览（不可修改，但可以复制），点击`Check Data`，核对数据格式没有问题，会激活下方的必选按钮。
+
+```{r}
+knitr::include_graphics("image/previeandcheckDEgenedata.png")
+```
+
+选择对应的列进行绘制，绘图就是把数据的结构用几何形状表示出来，并用颜色、大小等代表特定的属性展示。
+
+1. 从下拉框选择`log2FoldChange` 指定为 `Fold change column`；为什么选这一列，因为这个参数值跟参数名字太像了；
+2. 从下拉框选择`padj` 指定为 `Statistical significance column`；为什么选这一列，因为`pval`和`padj`都是统计显著性的指示指标，为了解决[总被审稿人提起的多重假设检验校正是什么？](https://mp.weixin.qq.com/s/CNiTfMhApZgrbLOXclSMhQ)，我们选`padj`列；
+3. `padj`列数值没有进行过转换，这里选择`Log10 transform significance value`。`Padj`越小转换后的值越大，越在图的上方;
+4. `Gene expression change status variable`这是一个可选参数，是说文件中是否已经根据某个阈值做了差异基因标记，哪些上调了，哪些下调了，就是这里面的`level`列，我们选择上；
+5. 如果之前没做过筛选，没有`level`列也没关系，`DE genes filtering threshold`参数可以设置筛选阈值，默认为`0.05,1`，第一个数字`0.05`表示统计`pvalue<0.05`或`padj<0.05` (取决于`Statistical significance column`的选择)；第二个数字`1`表示变化倍数，变化倍数取完`log2`后的绝对值大于`1`。
+
+```{r}
+knitr::include_graphics("image/volcanoparameter1.png")
+```
+
+点击提交，出来一个结果;颜色不对，需要调整下。
+
+```{r}
+knitr::include_graphics("image/colorWrongVolcano1.png")
+```
+
+先设置下`level`变量的顺序，然后按顺序设置颜色
+
+1. `Status variable order`依次选择下拉内容为`trt up, untrt UP, NoDiff`;
+2. `Customized point colors`用颜色选择器选择3个颜色
+
+```{r}
+knitr::include_graphics("image/changeColorVolcano.png")
+```
+
+提交后获得结果，正确了，可以下载PDF格式和相关的R代码
+
+```{r}
+knitr::include_graphics("image/colorRightVolcano1.png")
+```
+
+
+上图中的两条垂直虚线和一条水平虚线是参数`DE genes filtering threshold`控制的，如果你筛选差异基因的标准(生成`level`列中哪些上调、哪些下调的标准)不是默认标志，则需要修改这个值为你设置的阈值，从而调整线的位置。
+
+也可以设置参数`Coordinate flip`旋转火山图。
+
+```{r}
+knitr::include_graphics("image/horizontalVolcano.png")
+```
+
+用的不多，但有用户提过这个需求，就加上了。
+
+```{r}
+knitr::include_graphics("image/horizontalVolcanoresult.png")
+```
+
+
+### 火山图标记基因 {#VolcanoPlotLabelGene}
+
+如果想在火山图上标记基因，可以通过文本域`Sets of genes to be labeled in the plot`输入一堆要标记的基因 (可以是一列，也可以是多列，要有标题行)。
+
+```{r}
+knitr::include_graphics("image/labelVolcanoInput2.png")
+```
+
+设置参数如下，因为提供的基因只有1列，`Label column`可以不设置。
+
+```{r}
+knitr::include_graphics("image/labelVolcanoParameter2.png")
+```
+
+获得结果
+
+```{r}
+knitr::include_graphics("image/labelVolcanoPreview2.png")
+```
+如果想在火山图上标记基因，可以通过文本域`Sets of genes to be labeled in the plot`输入一堆要标记的基因 (可以是一列，也可以是多列，要有标题行)。我们的差异基因分析表格中基因的`ID`为`ENSEMBLE`编号，如果想用`Gene symbol`或其它编号怎么操作？那就输入多列信息。
+
+```{r}
+knitr::include_graphics("image/labelVolcanoInput1.png")
+```
+
+设置参数如下，注意`Label column`选择使用`Symbol`列进行标记。
+
+```{r}
+knitr::include_graphics("image/labelVolcanoParameter1.png")
+```
+
+获得结果
+
+```{r}
+knitr::include_graphics("image/labelVolcanoPreview1.png")
+```

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>1 箱线图Boxplot | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="1 箱线图Boxplot | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.20 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="1 箱线图Boxplot | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="1 箱线图Boxplot | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: http://www.ehbio.com/Cloud_Platform/front/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2021-04-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="volcanoplot.html"/>
+<script src="libs/header-attrs-2.7/header-attrs.js"></script>
+<script src="libs/jquery-2.2.3/jquery.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>1</b> 箱线图Boxplot</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>1.1</b> 无代码绘制基因表达箱线图</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>1.1.1</b> 获取示例数据</a></li>
+<li class="chapter" data-level="1.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>1.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格</a></li>
+<li class="chapter" data-level="1.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>1.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表</a></li>
+<li class="chapter" data-level="1.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>1.1.4</b> 绘制样本整体表达箱线图</a></li>
+<li class="chapter" data-level="1.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>1.1.5</b> 绘制单个/多个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>1.1.6</b> 绘制单个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>1.1.7</b> 绘制单个/多个基因表达小提琴图(分面)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>2</b> Volcano plot 火山图</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制差异基因火山图</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>2.1.1</b> 上传文件</a></li>
+<li class="chapter" data-level="2.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>2.1.2</b> 绘制火山图</a></li>
+<li class="chapter" data-level="2.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>2.1.3</b> 火山图标记基因</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>3</b> Waiting for modification</a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="boxplot" class="section level1" number="1">
+<h1><span class="header-section-number">1</span> 箱线图Boxplot</h1>
+<div id="geneexprboxplot" class="section level2" number="1.1">
+<h2><span class="header-section-number">1.1</span> 无代码绘制基因表达箱线图</h2>
+<p>给定一个基因表达矩阵和样本分组信息，如何绘制样品整体表达箱线图、单个或多个基因表达箱线图。</p>
+<ul>
+<li><a href="%22data/ehbio.simplier.DESeq2.normalized.rlog.xls%22">ehbio.simplier.DESeq2.normalized.rlog.xls</a></li>
+<li><a href="%22data/sampleFile.txt%22">sampleFile.txt</a></li>
+</ul>
+<pre><code>##                id untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
+## 1 ENSG00000109906     5.268665      5.226571      5.085428      5.994250
+## 2 ENSG00000112936     8.629499      8.533432      9.712791      8.362987
+## 3 ENSG00000152583     6.986655      7.415962      7.198043      7.247240
+## 4 ENSG00000096060     8.746695      8.907472      9.345941      8.370004
+## 5 ENSG00000226715     8.958724      7.380031      4.706040      4.919761
+## 6 ENSG00000002933     9.763474      8.725505      6.187768      6.895360
+##   trt_N61311 trt_N052611 trt_N080611 trt_N061011
+## 1   9.185347    8.890379    8.364767    9.573464
+## 2  11.981758   10.559710   11.824015   10.842183
+## 3  10.578523   10.301892   10.031654   10.565346
+## 4  11.915752   12.050505   11.573491   11.709942
+## 5   8.968624    7.848349    4.628991    4.829325
+## 6  10.116160    8.948490    5.869693    7.194362</code></pre>
+<pre><code>##            Samp conditions individual
+## 1  untrt_N61311      untrt     N61311
+## 2 untrt_N052611      untrt    N052611
+## 3 untrt_N080611      untrt    N080611
+## 4 untrt_N061011      untrt    N061011
+## 5    trt_N61311        trt     N61311
+## 6   trt_N052611        trt    N052611</code></pre>
+<div id="geneexprboxplotdata" class="section level3" number="1.1.1">
+<h3><span class="header-section-number">1.1.1</span> 获取示例数据</h3>
+<p>我们从中截取前面4行作为演示例子。</p>
+<p><img src="image/FirstForLinerlog.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="geneexprboxplotwidetolog" class="section level3" number="1.1.2">
+<h3><span class="header-section-number">1.1.2</span> 利用工具Wide to Long把表达矩阵转换为长表格</h3>
+<p>把数据表粘贴到<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27OA%3D%3D%27" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27OA%3D%3D%27</a>的文本输入处，点击<code>Check data</code>，确认数据无误，点击<code>Submit</code>获得结果，下载下来，为文件<a href="data/bd3ebbe9-935d-4629-82bd-6d134c2aa386.WideToLong.txt">bd3ebbe9-935d-4629-82bd-6d134c2aa386.WideToLong.txt</a>。</p>
+<p><img src="image/FirstForLinerlogWidetolong.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>转换后文件内容如下：</p>
+<p><img src="image/FirstForLinerlogWidetolongView.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="geneexprboxplotmergematrix" class="section level3" number="1.1.3">
+<h3><span class="header-section-number">1.1.3</span> 利用工具Merge Matrixes合并表达信息和样本表</h3>
+<p>把上一步获得的长矩阵和最开始的<code>sampleFile</code>粘贴到<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27</a>的2个文本域（顺序没有关系），点击<code>Check data</code>，确认数据无误；选择共有的列用于合并，如矩阵1的<code>variable</code>列（这个名字是上一步默认生成的，可以修改）和矩阵2的<code>Samp</code>列。图中标黄的为我们修改过的参数。</p>
+<p><img src="image/mergeLongSampleFIle.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>合并后获得文件 <a href="data/40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt">40e4af19-206e-4f64-b21b-d0e78936fee1.matrix_combined.txt</a>，文件内容如下：</p>
+<p><img src="image/mergeLongSampleFIleView.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="geneexprboxplottotal" class="section level3" number="1.1.4">
+<h3><span class="header-section-number">1.1.4</span> 绘制样本整体表达箱线图</h3>
+<p>把上一步获得的文件粘贴到箱线图绘制工具<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27MQ%3D%3D%27" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27MQ%3D%3D%27</a>，点击<code>Check data</code>，确认数据无误；</p>
+<ol style="list-style-type: decimal">
+<li>选择<code>variable</code>列，也就是样本名字列，作为<code>X-axis variable</code>；</li>
+<li>选择<code>value</code>列, 也就是表达数据列，作为<code>Y-axis variable</code>；</li>
+<li>选择<code>conditions</code>列，也就是样本分组信息列，作为<code>Legend variable</code>，默认通过这一列上色作为图例。</li>
+</ol>
+<p>点击<code>Submit</code>，就可以获得绘制的图（png，pdf）格式和对应的代码。</p>
+<p><img src="image/sampleExprColorByConditions.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>除了看整体，连上单个基因查看下，增加一个参数<code>Group variable for lining points</code>，设置为<code>id</code>列，也就是基因名字列。</p>
+<p><img src="image/sampleExprColorByConditionsLineByGenes.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="singleMultipleGeneBoxplot" class="section level3" number="1.1.5">
+<h3><span class="header-section-number">1.1.5</span> 绘制单个/多个基因表达小提琴图</h3>
+<p>数据无需变动</p>
+<ol style="list-style-type: decimal">
+<li>选择<code>id</code>列，也就是基因名字列，作为<code>X-axis variable</code>；</li>
+<li>选择<code>value</code>列, 也就是表达数据列，作为<code>Y-axis variable</code>；</li>
+<li>选择<code>conditions</code>列，也就是样本分组信息列，作为<code>Legend variable</code>，默认通过这一列上色作为图例。</li>
+</ol>
+<p>在<code>Layout and colors</code>面板下，设置:</p>
+<ol style="list-style-type: decimal">
+<li>设置<code>Plot type</code>为<code>Violin plot</code>;</li>
+</ol>
+<p><img src="image/sampleExprthreegeneseach.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="singleGeneViolinPlot" class="section level3" number="1.1.6">
+<h3><span class="header-section-number">1.1.6</span> 绘制单个基因表达小提琴图</h3>
+<p>数据无需变动</p>
+<ol style="list-style-type: decimal">
+<li>选择<code>id</code>列，也就是基因名字列，作为<code>X-axis variable</code>；</li>
+<li>选择<code>value</code>列, 也就是表达数据列，作为<code>Y-axis variable</code>；</li>
+<li>选择<code>conditions</code>列，也就是样本分组信息列，作为<code>Legend variable</code>，默认通过这一列上色作为图例。</li>
+</ol>
+<p>设置<code>variable order</code></p>
+<ol style="list-style-type: decimal">
+<li><code>X-axis variable order</code>为<code>ENSG00000109906</code>，默认带筛选功能，只选择这一个基因绘制；</li>
+<li>设置<code>Legend variable order</code>为<code>untrt,trt</code>，对照在前，处理在后。</li>
+</ol>
+<p><img src="image/sampleExprsinglegeneorder.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>增加统计标记</p>
+<p><img src="image/sampleExprsinglegeneorderstatistics.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>通过预设的颜色集修改颜色</p>
+<p><img src="image/sampleExprsinglegeneorderstatisticschangecolorset.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>直接选择多个颜色进行上色</p>
+<p><img src="image/sampleExprsinglegeneorderstatisticschangecolor.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>这两种修改颜色的方法是互斥的，一次只能用一种，一次也只能用一种。</p>
+<p><img src="image/Colorselection.gif" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="MultipleGeneViolinPlotFacet" class="section level3" number="1.1.7">
+<h3><span class="header-section-number">1.1.7</span> 绘制单个/多个基因表达小提琴图(分面)</h3>
+<p>数据无需变动</p>
+<ol style="list-style-type: decimal">
+<li>选择<code>conditions</code>列，也就是样本分组信息列，作为<code>X-axis variable</code>；</li>
+<li>选择<code>value</code>列, 也就是表达数据列，作为<code>Y-axis variable</code>；</li>
+<li>选择<code>conditions</code>列，也就是样本分组信息列，作为<code>Legend variable</code>，默认通过这一列上色作为图例。</li>
+</ol>
+<p>在<code>Layout and colors</code>面板下，设置</p>
+<ol style="list-style-type: decimal">
+<li>设置<code>Plot type</code>为<code>Violin plot</code>;</li>
+<li>设置<code>Facet variable</code>为<code>id</code>列，也就是基因名字列，按基因名分面显示。</li>
+</ol>
+<p><img src="image/sampleExprthreegenesfacet.png" width="100%" style="display: block; margin: auto;" /></p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="volcanoplot.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/lunr.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

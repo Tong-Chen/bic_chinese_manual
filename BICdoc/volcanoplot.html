@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>2 Volcano plot 火山图 | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="2 Volcano plot 火山图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.20 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="2 Volcano plot 火山图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2 Volcano plot 火山图 | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: http://www.ehbio.com/Cloud_Platform/front/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2021-04-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="boxplot.html"/>
+<link rel="next" href="waiting-for-modification.html"/>
+<script src="libs/header-attrs-2.7/header-attrs.js"></script>
+<script src="libs/jquery-2.2.3/jquery.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>1</b> 箱线图Boxplot</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>1.1</b> 无代码绘制基因表达箱线图</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>1.1.1</b> 获取示例数据</a></li>
+<li class="chapter" data-level="1.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>1.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格</a></li>
+<li class="chapter" data-level="1.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>1.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表</a></li>
+<li class="chapter" data-level="1.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>1.1.4</b> 绘制样本整体表达箱线图</a></li>
+<li class="chapter" data-level="1.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>1.1.5</b> 绘制单个/多个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>1.1.6</b> 绘制单个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>1.1.7</b> 绘制单个/多个基因表达小提琴图(分面)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>2</b> Volcano plot 火山图</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制差异基因火山图</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>2.1.1</b> 上传文件</a></li>
+<li class="chapter" data-level="2.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>2.1.2</b> 绘制火山图</a></li>
+<li class="chapter" data-level="2.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>2.1.3</b> 火山图标记基因</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>3</b> Waiting for modification</a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="volcanoplot" class="section level1" number="2">
+<h1><span class="header-section-number">2</span> Volcano plot 火山图</h1>
+<div id="geneexprvolcano" class="section level2" number="2.1">
+<h2><span class="header-section-number">2.1</span> 无代码绘制差异基因火山图</h2>
+<p><a href="https://mp.weixin.qq.com/s/7ETZ7UYK7MPdIPd-ywwhmg">Volcano plot | 别再问我这为什么是火山图</a>一文解释了火山图如何解读。不太难看懂，而一旦看懂了，图也就知道怎么绘制了。</p>
+<p>假设我们已经有了一个差异基因鉴定后的表格文件 <a href="data/590e7b6b-c279-40da-b1d2-1017464cea02.untrt._vs_.trt.results.txt">590e7b6b-c279-40da-b1d2-1017464cea02.untrt._vs_.trt.results.txt</a> (看懂这一串无规律的符号做文件名就知道这是我们平台输出的差异分析结果了)，那怎么绘制火山图呢？</p>
+<div id="volcanoPlotUploadFile" class="section level3" number="2.1.1">
+<h3><span class="header-section-number">2.1.1</span> 上传文件</h3>
+<p>首先注册个账户。这里不是强制大家注册，只是火山图文件一般比较大，直接粘贴进文本框会导致浏览器卡顿，为了更好的用户体验，建议注册个账户，在个人中心上传 (支持断点续传，大文件也不怕)。</p>
+<p><img src="image/personalCenter1chinese.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="volcanoSelectUploadFile" class="section level3" number="2.1.2">
+<h3><span class="header-section-number">2.1.2</span> 绘制火山图</h3>
+<p>进入到火山图绘制页面<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Nw%3D%3D%27" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Nw%3D%3D%27</a>。</p>
+<ol style="list-style-type: decimal">
+<li><code>Input way</code>选择<code>Select uploaded file</code>；</li>
+<li>选择上传的文件，如果没找到，则刷新下页面再重复此操作。</li>
+</ol>
+<p><img src="image/selectUploadedDegenefile.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>选择的文件会在文本域中显示预览（不可修改，但可以复制），点击<code>Check Data</code>，核对数据格式没有问题，会激活下方的必选按钮。</p>
+<p><img src="image/previeandcheckDEgenedata.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>选择对应的列进行绘制，绘图就是把数据的结构用几何形状表示出来，并用颜色、大小等代表特定的属性展示。</p>
+<ol style="list-style-type: decimal">
+<li>从下拉框选择<code>log2FoldChange</code> 指定为 <code>Fold change column</code>；为什么选这一列，因为这个参数值跟参数名字太像了；</li>
+<li>从下拉框选择<code>padj</code> 指定为 <code>Statistical significance column</code>；为什么选这一列，因为<code>pval</code>和<code>padj</code>都是统计显著性的指示指标，为了解决<a href="https://mp.weixin.qq.com/s/CNiTfMhApZgrbLOXclSMhQ">总被审稿人提起的多重假设检验校正是什么？</a>，我们选<code>padj</code>列；</li>
+<li><code>padj</code>列数值没有进行过转换，这里选择<code>Log10 transform significance value</code>。<code>Padj</code>越小转换后的值越大，越在图的上方;</li>
+<li><code>Gene expression change status variable</code>这是一个可选参数，是说文件中是否已经根据某个阈值做了差异基因标记，哪些上调了，哪些下调了，就是这里面的<code>level</code>列，我们选择上；</li>
+<li>如果之前没做过筛选，没有<code>level</code>列也没关系，<code>DE genes filtering threshold</code>参数可以设置筛选阈值，默认为<code>0.05,1</code>，第一个数字<code>0.05</code>表示统计<code>pvalue&lt;0.05</code>或<code>padj&lt;0.05</code> (取决于<code>Statistical significance column</code>的选择)；第二个数字<code>1</code>表示变化倍数，变化倍数取完<code>log2</code>后的绝对值大于<code>1</code>。</li>
+</ol>
+<p><img src="image/volcanoparameter1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>点击提交，出来一个结果;颜色不对，需要调整下。</p>
+<p><img src="image/colorWrongVolcano1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>先设置下<code>level</code>变量的顺序，然后按顺序设置颜色</p>
+<ol style="list-style-type: decimal">
+<li><code>Status variable order</code>依次选择下拉内容为<code>trt up, untrt UP, NoDiff</code>;</li>
+<li><code>Customized point colors</code>用颜色选择器选择3个颜色</li>
+</ol>
+<p><img src="image/changeColorVolcano.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后获得结果，正确了，可以下载PDF格式和相关的R代码</p>
+<p><img src="image/colorRightVolcano1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>上图中的两条垂直虚线和一条水平虚线是参数<code>DE genes filtering threshold</code>控制的，如果你筛选差异基因的标准(生成<code>level</code>列中哪些上调、哪些下调的标准)不是默认标志，则需要修改这个值为你设置的阈值，从而调整线的位置。</p>
+<p>也可以设置参数<code>Coordinate flip</code>旋转火山图。</p>
+<p><img src="image/horizontalVolcano.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>用的不多，但有用户提过这个需求，就加上了。</p>
+<p><img src="image/horizontalVolcanoresult.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="VolcanoPlotLabelGene" class="section level3" number="2.1.3">
+<h3><span class="header-section-number">2.1.3</span> 火山图标记基因</h3>
+<p>如果想在火山图上标记基因，可以通过文本域<code>Sets of genes to be labeled in the plot</code>输入一堆要标记的基因 (可以是一列，也可以是多列，要有标题行)。</p>
+<p><img src="image/labelVolcanoInput2.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>设置参数如下，因为提供的基因只有1列，<code>Label column</code>可以不设置。</p>
+<p><img src="image/labelVolcanoParameter2.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>获得结果</p>
+<p><img src="image/labelVolcanoPreview2.png" width="100%" style="display: block; margin: auto;" />
+如果想在火山图上标记基因，可以通过文本域<code>Sets of genes to be labeled in the plot</code>输入一堆要标记的基因 (可以是一列，也可以是多列，要有标题行)。我们的差异基因分析表格中基因的<code>ID</code>为<code>ENSEMBLE</code>编号，如果想用<code>Gene symbol</code>或其它编号怎么操作？那就输入多列信息。</p>
+<p><img src="image/labelVolcanoInput1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>设置参数如下，注意<code>Label column</code>选择使用<code>Symbol</code>列进行标记。</p>
+<p><img src="image/labelVolcanoParameter1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>获得结果</p>
+<p><img src="image/labelVolcanoPreview1.png" width="100%" style="display: block; margin: auto;" /></p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="boxplot.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="waiting-for-modification.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/lunr.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

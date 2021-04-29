@@ -1,0 +1,5 @@
+# Waiting for modification
+
+1. ~~boxplot的宽矩阵格式调整或去掉~~
+2. ~~volcano的status variable order增加placeholder或改名；增加一个输入框，标记基因~~
+3. 
