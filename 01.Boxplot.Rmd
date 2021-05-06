@@ -1,4 +1,4 @@
-# 箱线图Boxplot {#boxplot}
+# Boxplot 箱线图 {#boxplot}
 
 ## 无代码绘制基因表达箱线图 {#geneexprboxplot}
 

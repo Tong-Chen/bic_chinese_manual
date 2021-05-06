@@ -5,7 +5,7 @@ author:
 - "New address: http://www.ehbio.com/Cloud_Platform/front/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2021-04-29"
+date: "2021-05-06"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -33,7 +33,7 @@ Some citation words for references:
 
 1. The bubble plots of GO analysis, bar plots, scatterplots, and boxplots were plotted using on-line imageGP (http://www.ehbio.com/ImageGP/) <https://www.nature.com/articles/s41467-020-20713-z>.
 2. All plots were generated using www.ehbio.com/ImageGP. <https://advances.sciencemag.org/content/5/3/eaau7887>.
-3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com /ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
+3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com/ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
 4. Scatter plots were graphed by ImageGP (http://www.ehbio.com/
 ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
@@ -48,7 +48,7 @@ ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
 <!--chapter:end:index.Rmd-->
 
-# 箱线图Boxplot {#boxplot}
+# Boxplot 箱线图 {#boxplot}
 
 ## 无代码绘制基因表达箱线图 {#geneexprboxplot}
 
@@ -285,11 +285,220 @@ ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
 <!--chapter:end:02.Volcano.Rmd-->
 
+# Heatmap 热图  {#heatmap}
+
+热图是很常见的图形展示方式，在[◾图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？](https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw)有详细描述。
+
+热图基本原则是用颜色代表数字，让数据呈现更直观、对比更明显。常用来表示不同样品组代表性基因的表达差异、不同样品组代表性化合物的含量差异、不同样品之间的两两相似性。实际上，任何一个表格数据都可以转换为热图展示。
+
+热图通过将数据矩阵中的各个值按一定规律映射为颜色展示，利用颜色变化来可视化比较数据。当应用于数值矩阵时，热图中每个单元格的颜色展示的是行变量和列变量交叉处的数据值的大小；若行为基因，列为样品，则是对应基因在对应样品的表达值；若行和列都为样品，展示的可能是对应的两个样品之间的相关性。
+
+**注意**：正因为热图应用如此之广，又可以表示很多种不同类型数据。解读热图时不要先入为主，直接就给其定性为表达热图、相关性热图；而是要想看图例、横轴、纵轴，结合图形标题一起解读。
+
+
+## 基因表达热图绘制 {#geneexprheatmap}
+
+使用的绘图数据是`DESeq2`标准化后的表达矩阵 [ehbio.simplier.DESeq2.normalized.rlog.xls](data/ehbio.simplier.DESeq2.normalized.rlog.xls)。
+
+
+```
+##                id untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
+## 1 ENSG00000109906     5.268665      5.226571      5.085428      5.994250
+## 2 ENSG00000112936     8.629499      8.533432      9.712791      8.362987
+## 3 ENSG00000152583     6.986655      7.415962      7.198043      7.247240
+## 4 ENSG00000096060     8.746695      8.907472      9.345941      8.370004
+## 5 ENSG00000226715     8.958724      7.380031      4.706040      4.919761
+## 6 ENSG00000002933     9.763474      8.725505      6.187768      6.895360
+##   trt_N61311 trt_N052611 trt_N080611 trt_N061011
+## 1   9.185347    8.890379    8.364767    9.573464
+## 2  11.981758   10.559710   11.824015   10.842183
+## 3  10.578523   10.301892   10.031654   10.565346
+## 4  11.915752   12.050505   11.573491   11.709942
+## 5   8.968624    7.848349    4.628991    4.829325
+## 6  10.116160    8.948490    5.869693    7.194362
+```
+截取前15行粘贴进入热图 (http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Ng%3D%3D%27)绘制的文本域：
+
+每一行是一个基因，每一列是一个样品。
+
+<img src="image/heatmapInputExpr15.png" width="100%" style="display: block; margin: auto;" />
+
+
+点击`Check data`确认数据无误，点击`Submit`就可以出图了。
+
+<img src="image/heatmapPreview1.png" width="100%" style="display: block; margin: auto;" />
+
+普普通通一张热图，横坐标重叠一起了，需要调整下，`Layout`面板下的`X-axis ticks rotation angle`设置为`45`度；
+
+
+<img src="image/heatmapangle45.png" width="100%" style="display: block; margin: auto;" />
+
+再次出图
+
+<img src="image/heatmapangle45Preview1.png" width="100%" style="display: block; margin: auto;" />
+
+最左边的样本名字没有显示完整，调整下图形的宽和高
+
+<img src="image/heatmapwidthheight.png" width="100%" style="display: block; margin: auto;" />
+
+提交后获得结果
+
+<img src="image/heatmapangle45Preview2.png" width="100%" style="display: block; margin: auto;" />
+
+### 基因表达聚类热图绘制 {#geneexprclusterheatmap}
+
+聚个类，可能模式更清晰一些。聚类参数有很多，如下图：按行聚类、按列聚类、行列聚类，聚类方法是什么，距离矩阵算法选哪个，我们提供了`21`种聚类算法，有通用的，有特异用于菌群数据的。
+
+在我们打开聚类之前，这些参数都是禁用状态。这是一个特有设计。在ImageGP中很多依赖性参数都是这么设置的，主要用途就是避免选错、减少选择的慌乱性。参数很多，如果不可选，说明你用不上，也就忽略就好。
+
+<img src="image/heatmapClusterParameterLocked.png" width="100%" style="display: block; margin: auto;" />
+
+我们选择层级聚类`Hierachical cluster`行列聚类`Column & Row`，其它都默认.（选择聚类后，参数不再是灰色蒙版，而是可调了）
+
+<img src="image/heatmapClusterParameterRowcolumn.png" width="100%" style="display: block; margin: auto;" />
+
+提交后获得结果
+
+<img src="image/heatmapClusterPearson.png" width="100%" style="display: block; margin: auto;" />
+
+换一种距离计算算法，默认是`Pearson`，换成`Spearman`
+
+<img src="image/spearmanHeatmapParameter.png" width="100%" style="display: block; margin: auto;" />
+
+提交后获得结果 (完全一样，这么一个距离方式，聚类无影响)
+
+<img src="image/heatmapClusterPearson.png" width="100%" style="display: block; margin: auto;" /><img src="image/heatmapClusterSpearman.png" width="100%" style="display: block; margin: auto;" /><img src="image/heatmapClusterEuclidan.png" width="100%" style="display: block; margin: auto;" />
+
+### 增加列注释(也可同时或单独增加行注释) {#rowcolanno}
+
+数据格式和内容如下。
+
+```
+ID	conditions	individual	sizeFactor	SV1	SV2	SV3
+untrt_N61311	untrt	N61311	1.021132476	-0.101	-0.494	-0.316
+untrt_N052611	untrt	N052611	1.180398615	0.018	-0.170	0.588
+untrt_N080611	untrt	N080611	1.179608275	-0.429	0.376	-0.089
+untrt_N061011	untrt	N061011	0.923264178	0.535	0.241	-0.176
+trt_N61311	trt	N61311	0.893927524	-0.125	-0.496	-0.366
+trt_N052611	trt	N052611	0.670922884	0.036	-0.151	0.591
+trt_N080611	trt	N080611	1.396766501	-0.467	0.441	-0.070
+trt_N061011	trt	N061011	0.946230699	0.533	0.253	-0.162
+```
+
+既然是列注释，那么这个文件就得根表达矩阵的列名字有关系，不然怎么匹配起来呢？
+
+先看一个错误的例子，我们把这个数据粘贴到行注释处 `Paste row annotation matrix`，看看有什么问题？
+
+<img src="image/colAnnoAsRowAnnoWrongTips.png" width="100%" style="display: block; margin: auto;" />
+
+给我们弹出了一个提示`
+错误：Paste main heatmap data to text area的第一列不等于Paste row annotation matrix (first column must match first column of data matrix)的第一列`。 是说数据不匹配。如果您以后也遇到同样问题，就要好好看下是不是粘贴错位置了。
+
+<img src="image/colAnnoInputHeatmap.png" width="100%" style="display: block; margin: auto;" />
+
+没问题了，点击提交去看看结果
+
+<img src="image/colAnnoClusterHeatmap.png" width="100%" style="display: block; margin: auto;" />
+
+
+结果出来了，列注释加上了。不过图例没显示全，目前的策略只能是加大图片高度或下载`PDF`格式用`Adobe Illustrator`等软件修改。后续我们修复下，看是否可以多列显示图例。
+
+
+### 修改热图和注释颜色
+
+<img src="image/heatmapColor.png" width="100%" style="display: block; margin: auto;" />
+
+<img src="image/previewWhiteBlueHeatmap.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+五一假期了，来一点趣味性的。热图就是把数字转成颜色，我们去网上拿一张五一的图片，转成矩阵，存储到`wuyi.txt`文件。然后就可以用我们的热图工具或其它工具进行定制自己的“五一快乐了”。
+
+<img src="image/wuyiData.png" width="100%" style="display: block; margin: auto;" />
+
+隐去横轴和纵轴的标记，图例按说也应该隐去的，不过热图通常用不到这个功能，这里就不去改代码了，直接用起来。颜色自己随意设置。
+
+<img src="image/wuyiParameter1.png" width="100%" style="display: block; margin: auto;" />
+
+结果出来了。多个颜色的版本。那么以后自己拿到某个图觉得分辨率低或颜色配色不喜欢，也可以拿来自己配色了。
+
+<img src="image/wuyiPreview1.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiPink.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiRedGreen.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiSpectral.png" width="32%" style="display: block; margin: auto;" />
+
+### 调整聚类分支的顺序
+
+聚类热图根据不同的聚类算法和距离计算方式，获得的热图分支结构会有一些不同。有时，我们也希望能在不改变分支结构的基础上，对热图分支的顺序进行一些调整，这就是推文[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)的出发点。
+
+现在这个功能也搬到了BIC平台，具体怎么做呢？
+
+采用之前的绘图数据
+
+<img src="image/heatmapcluster1.png" width="100%" style="display: block; margin: auto;" />
+
+采用默认的绘图参数
+
+<img src="image/heatmapcluster1Defaultparameter.png" width="100%" style="display: block; margin: auto;" />
+
+出来一个热图，看着还不错
+
+<img src="image/heatmapcluster1Preview.png" width="100%" style="display: block; margin: auto;" />
+
+现在我们想调整下列的顺序，习惯上对照组在前，处理组在后，我们加一列权重信息，在不影响层级聚类结构的基础上 （层级聚类中，哪两个/两组样品在同一分支下是不可以改变的，但同一分支下的两个/两组样品谁在左、谁在右是没关系的），权重大的列排在左侧，权重小的列排在右侧。
+
+在`colWright`列下，加了权重信息。
+
+```
+ID	conditions	individual	SV1	ColWeight
+untrt_N61311	untrt	N61311	-0.101	80
+untrt_N052611	untrt	N052611	0.018	100
+untrt_N080611	untrt	N080611	-0.429	70
+untrt_N061011	untrt	N061011	0.535	90
+trt_N61311	trt	N61311	-0.125	40
+trt_N052611	trt	N052611	0.036	60
+trt_N080611	trt	N080611	-0.467	70
+trt_N061011	trt	N061011	0.533	50
+```
+
+我们希望排序顺序为:
+
+```
+untrt_N052611
+untrt_N061011
+untrt_N61311
+untrt_N080611
+trt_N080611
+trt_N052611
+trt_N061011
+trt_N61311
+```
+
+拷贝数据、设置参数，主要是
+
+1. Column used for reorder row cluster branches: 选择哪一列作为行聚类排序的权重列
+2. Column used for reorder column cluster branches：选择哪一列作为列聚类排序的权重列
+3. Exclude order variable from row annotation：这一列有时是自己编的值，只是拿来美化图，而不希望展示，可以通过该参数隐去
+4. Exclude order variable from column annotation：这一列有时是自己编的值，只是拿来美化图，而不希望展示，可以通过该参数隐去
+
+<img src="image/heatmapColOrderRowOrder.png" width="100%" style="display: block; margin: auto;" />
+
+
+提交后获得结果，顺序如我们期望。
+
+<img src="image/heatmapColOrderRowOrderPreview.png" width="100%" style="display: block; margin: auto;" />
+
+调整时如果未达到预期效果，首先看下是不是你想要的顺序改变了分支结构；如果没有改变结构但却依然无效果，则可以尝试加大不同样品权重的差距，获得预期的排序效果。
+
+
+这是其中一种调整分支顺序的方式，在文章[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)还提供了很多种其它排序方式可供参考和使用。
+
+
+
+<!--chapter:end:03.heatmap.Rmd-->
+
 # Waiting for modification
 
 1. ~~boxplot的宽矩阵格式调整或去掉~~
 2. ~~volcano的status variable order增加placeholder或改名；增加一个输入框，标记基因~~
-3. 
+3. pheatmap图例过长超出图形下边界
 
 <!--chapter:end:10.Todolist.Rmd-->
 

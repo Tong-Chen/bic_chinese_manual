@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>3 Heatmap 热图 | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="3 Heatmap 热图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.20 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="3 Heatmap 热图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="3 Heatmap 热图 | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: http://www.ehbio.com/Cloud_Platform/front/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2021-05-06" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="volcanoplot.html"/>
+<link rel="next" href="waiting-for-modification.html"/>
+<script src="libs/jquery-2.2.3/jquery.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+
+<script src="libs/accessible-code-block-0.0.1/empty-anchor.js"></script>
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>1</b> Boxplot 箱线图</a><ul>
+<li class="chapter" data-level="1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>1.1</b> 无代码绘制基因表达箱线图</a><ul>
+<li class="chapter" data-level="1.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>1.1.1</b> 获取示例数据</a></li>
+<li class="chapter" data-level="1.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>1.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格</a></li>
+<li class="chapter" data-level="1.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>1.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表</a></li>
+<li class="chapter" data-level="1.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>1.1.4</b> 绘制样本整体表达箱线图</a></li>
+<li class="chapter" data-level="1.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>1.1.5</b> 绘制单个/多个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>1.1.6</b> 绘制单个基因表达小提琴图</a></li>
+<li class="chapter" data-level="1.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>1.1.7</b> 绘制单个/多个基因表达小提琴图(分面)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>2</b> Volcano plot 火山图</a><ul>
+<li class="chapter" data-level="2.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制差异基因火山图</a><ul>
+<li class="chapter" data-level="2.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>2.1.1</b> 上传文件</a></li>
+<li class="chapter" data-level="2.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>2.1.2</b> 绘制火山图</a></li>
+<li class="chapter" data-level="2.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>2.1.3</b> 火山图标记基因</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="heatmap.html"><a href="heatmap.html"><i class="fa fa-check"></i><b>3</b> Heatmap 热图</a><ul>
+<li class="chapter" data-level="3.1" data-path="heatmap.html"><a href="heatmap.html#geneexprheatmap"><i class="fa fa-check"></i><b>3.1</b> 基因表达热图绘制</a><ul>
+<li class="chapter" data-level="3.1.1" data-path="heatmap.html"><a href="heatmap.html#geneexprclusterheatmap"><i class="fa fa-check"></i><b>3.1.1</b> 基因表达聚类热图绘制</a></li>
+<li class="chapter" data-level="3.1.2" data-path="heatmap.html"><a href="heatmap.html#rowcolanno"><i class="fa fa-check"></i><b>3.1.2</b> 增加列注释(也可同时或单独增加行注释)</a></li>
+<li class="chapter" data-level="3.1.3" data-path="heatmap.html"><a href="heatmap.html#修改热图和注释颜色"><i class="fa fa-check"></i><b>3.1.3</b> 修改热图和注释颜色</a></li>
+<li class="chapter" data-level="3.1.4" data-path="heatmap.html"><a href="heatmap.html#调整聚类分支的顺序"><i class="fa fa-check"></i><b>3.1.4</b> 调整聚类分支的顺序</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>4</b> Waiting for modification</a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="heatmap" class="section level1">
+<h1><span class="header-section-number">3</span> Heatmap 热图</h1>
+<p>热图是很常见的图形展示方式，在<a href="https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw">◾图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？</a>有详细描述。</p>
+<p>热图基本原则是用颜色代表数字，让数据呈现更直观、对比更明显。常用来表示不同样品组代表性基因的表达差异、不同样品组代表性化合物的含量差异、不同样品之间的两两相似性。实际上，任何一个表格数据都可以转换为热图展示。</p>
+<p>热图通过将数据矩阵中的各个值按一定规律映射为颜色展示，利用颜色变化来可视化比较数据。当应用于数值矩阵时，热图中每个单元格的颜色展示的是行变量和列变量交叉处的数据值的大小；若行为基因，列为样品，则是对应基因在对应样品的表达值；若行和列都为样品，展示的可能是对应的两个样品之间的相关性。</p>
+<p><strong>注意</strong>：正因为热图应用如此之广，又可以表示很多种不同类型数据。解读热图时不要先入为主，直接就给其定性为表达热图、相关性热图；而是要想看图例、横轴、纵轴，结合图形标题一起解读。</p>
+<div id="geneexprheatmap" class="section level2">
+<h2><span class="header-section-number">3.1</span> 基因表达热图绘制</h2>
+<p>使用的绘图数据是<code>DESeq2</code>标准化后的表达矩阵 <a href="data/ehbio.simplier.DESeq2.normalized.rlog.xls">ehbio.simplier.DESeq2.normalized.rlog.xls</a>。</p>
+<pre><code>##                id untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
+## 1 ENSG00000109906     5.268665      5.226571      5.085428      5.994250
+## 2 ENSG00000112936     8.629499      8.533432      9.712791      8.362987
+## 3 ENSG00000152583     6.986655      7.415962      7.198043      7.247240
+## 4 ENSG00000096060     8.746695      8.907472      9.345941      8.370004
+## 5 ENSG00000226715     8.958724      7.380031      4.706040      4.919761
+## 6 ENSG00000002933     9.763474      8.725505      6.187768      6.895360
+##   trt_N61311 trt_N052611 trt_N080611 trt_N061011
+## 1   9.185347    8.890379    8.364767    9.573464
+## 2  11.981758   10.559710   11.824015   10.842183
+## 3  10.578523   10.301892   10.031654   10.565346
+## 4  11.915752   12.050505   11.573491   11.709942
+## 5   8.968624    7.848349    4.628991    4.829325
+## 6  10.116160    8.948490    5.869693    7.194362</code></pre>
+<p>截取前15行粘贴进入热图 (<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Ng%3D%3D%27)绘制的文本域" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Ng%3D%3D%27)绘制的文本域</a>：</p>
+<p>每一行是一个基因，每一列是一个样品。</p>
+<p><img src="image/heatmapInputExpr15.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>点击<code>Check data</code>确认数据无误，点击<code>Submit</code>就可以出图了。</p>
+<p><img src="image/heatmapPreview1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>普普通通一张热图，横坐标重叠一起了，需要调整下，<code>Layout</code>面板下的<code>X-axis ticks rotation angle</code>设置为<code>45</code>度；</p>
+<p><img src="image/heatmapangle45.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>再次出图</p>
+<p><img src="image/heatmapangle45Preview1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>最左边的样本名字没有显示完整，调整下图形的宽和高</p>
+<p><img src="image/heatmapwidthheight.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后获得结果</p>
+<p><img src="image/heatmapangle45Preview2.png" width="100%" style="display: block; margin: auto;" /></p>
+<div id="geneexprclusterheatmap" class="section level3">
+<h3><span class="header-section-number">3.1.1</span> 基因表达聚类热图绘制</h3>
+<p>聚个类，可能模式更清晰一些。聚类参数有很多，如下图：按行聚类、按列聚类、行列聚类，聚类方法是什么，距离矩阵算法选哪个，我们提供了<code>21</code>种聚类算法，有通用的，有特异用于菌群数据的。</p>
+<p>在我们打开聚类之前，这些参数都是禁用状态。这是一个特有设计。在ImageGP中很多依赖性参数都是这么设置的，主要用途就是避免选错、减少选择的慌乱性。参数很多，如果不可选，说明你用不上，也就忽略就好。</p>
+<p><img src="image/heatmapClusterParameterLocked.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>我们选择层级聚类<code>Hierachical cluster</code>行列聚类<code>Column &amp; Row</code>，其它都默认.（选择聚类后，参数不再是灰色蒙版，而是可调了）</p>
+<p><img src="image/heatmapClusterParameterRowcolumn.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后获得结果</p>
+<p><img src="image/heatmapClusterPearson.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>换一种距离计算算法，默认是<code>Pearson</code>，换成<code>Spearman</code></p>
+<p><img src="image/spearmanHeatmapParameter.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后获得结果 (完全一样，这么一个距离方式，聚类无影响)</p>
+<p><img src="image/heatmapClusterPearson.png" width="100%" style="display: block; margin: auto;" /><img src="image/heatmapClusterSpearman.png" width="100%" style="display: block; margin: auto;" /><img src="image/heatmapClusterEuclidan.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="rowcolanno" class="section level3">
+<h3><span class="header-section-number">3.1.2</span> 增加列注释(也可同时或单独增加行注释)</h3>
+<p>数据格式和内容如下。</p>
+<pre><code>ID	conditions	individual	sizeFactor	SV1	SV2	SV3
+untrt_N61311	untrt	N61311	1.021132476	-0.101	-0.494	-0.316
+untrt_N052611	untrt	N052611	1.180398615	0.018	-0.170	0.588
+untrt_N080611	untrt	N080611	1.179608275	-0.429	0.376	-0.089
+untrt_N061011	untrt	N061011	0.923264178	0.535	0.241	-0.176
+trt_N61311	trt	N61311	0.893927524	-0.125	-0.496	-0.366
+trt_N052611	trt	N052611	0.670922884	0.036	-0.151	0.591
+trt_N080611	trt	N080611	1.396766501	-0.467	0.441	-0.070
+trt_N061011	trt	N061011	0.946230699	0.533	0.253	-0.162</code></pre>
+<p>既然是列注释，那么这个文件就得根表达矩阵的列名字有关系，不然怎么匹配起来呢？</p>
+<p>先看一个错误的例子，我们把这个数据粘贴到行注释处 <code>Paste row annotation matrix</code>，看看有什么问题？</p>
+<p><img src="image/colAnnoAsRowAnnoWrongTips.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>给我们弹出了一个提示<code>错误：Paste main heatmap data to text area的第一列不等于Paste row annotation matrix (first column must match first column of data matrix)的第一列</code>。 是说数据不匹配。如果您以后也遇到同样问题，就要好好看下是不是粘贴错位置了。</p>
+<p><img src="image/colAnnoInputHeatmap.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>没问题了，点击提交去看看结果</p>
+<p><img src="image/colAnnoClusterHeatmap.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>结果出来了，列注释加上了。不过图例没显示全，目前的策略只能是加大图片高度或下载<code>PDF</code>格式用<code>Adobe Illustrator</code>等软件修改。后续我们修复下，看是否可以多列显示图例。</p>
+</div>
+<div id="修改热图和注释颜色" class="section level3">
+<h3><span class="header-section-number">3.1.3</span> 修改热图和注释颜色</h3>
+<p><img src="image/heatmapColor.png" width="100%" style="display: block; margin: auto;" /></p>
+<p><img src="image/previewWhiteBlueHeatmap.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>五一假期了，来一点趣味性的。热图就是把数字转成颜色，我们去网上拿一张五一的图片，转成矩阵，存储到<code>wuyi.txt</code>文件。然后就可以用我们的热图工具或其它工具进行定制自己的“五一快乐了”。</p>
+<p><img src="image/wuyiData.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>隐去横轴和纵轴的标记，图例按说也应该隐去的，不过热图通常用不到这个功能，这里就不去改代码了，直接用起来。颜色自己随意设置。</p>
+<p><img src="image/wuyiParameter1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>结果出来了。多个颜色的版本。那么以后自己拿到某个图觉得分辨率低或颜色配色不喜欢，也可以拿来自己配色了。</p>
+<p><img src="image/wuyiPreview1.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiPink.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiRedGreen.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiSpectral.png" width="32%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="调整聚类分支的顺序" class="section level3">
+<h3><span class="header-section-number">3.1.4</span> 调整聚类分支的顺序</h3>
+<p>聚类热图根据不同的聚类算法和距离计算方式，获得的热图分支结构会有一些不同。有时，我们也希望能在不改变分支结构的基础上，对热图分支的顺序进行一些调整，这就是推文<a href="https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g">聚类热图怎么按自己的意愿调整分支的顺序？</a>的出发点。</p>
+<p>现在这个功能也搬到了BIC平台，具体怎么做呢？</p>
+<p>采用之前的绘图数据</p>
+<p><img src="image/heatmapcluster1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>采用默认的绘图参数</p>
+<p><img src="image/heatmapcluster1Defaultparameter.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>出来一个热图，看着还不错</p>
+<p><img src="image/heatmapcluster1Preview.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>现在我们想调整下列的顺序，习惯上对照组在前，处理组在后，我们加一列权重信息，在不影响层级聚类结构的基础上 （层级聚类中，哪两个/两组样品在同一分支下是不可以改变的，但同一分支下的两个/两组样品谁在左、谁在右是没关系的），权重大的列排在左侧，权重小的列排在右侧。</p>
+<p>在<code>colWright</code>列下，加了权重信息。</p>
+<pre><code>ID	conditions	individual	SV1	ColWeight
+untrt_N61311	untrt	N61311	-0.101	80
+untrt_N052611	untrt	N052611	0.018	100
+untrt_N080611	untrt	N080611	-0.429	70
+untrt_N061011	untrt	N061011	0.535	90
+trt_N61311	trt	N61311	-0.125	40
+trt_N052611	trt	N052611	0.036	60
+trt_N080611	trt	N080611	-0.467	70
+trt_N061011	trt	N061011	0.533	50</code></pre>
+<p>我们希望排序顺序为:</p>
+<pre><code>untrt_N052611
+untrt_N061011
+untrt_N61311
+untrt_N080611
+trt_N080611
+trt_N052611
+trt_N061011
+trt_N61311</code></pre>
+<p>拷贝数据、设置参数，主要是</p>
+<ol style="list-style-type: decimal">
+<li>Column used for reorder row cluster branches: 选择哪一列作为行聚类排序的权重列</li>
+<li>Column used for reorder column cluster branches：选择哪一列作为列聚类排序的权重列</li>
+<li>Exclude order variable from row annotation：这一列有时是自己编的值，只是拿来美化图，而不希望展示，可以通过该参数隐去</li>
+<li>Exclude order variable from column annotation：这一列有时是自己编的值，只是拿来美化图，而不希望展示，可以通过该参数隐去</li>
+</ol>
+<p><img src="image/heatmapColOrderRowOrder.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后获得结果，顺序如我们期望。</p>
+<p><img src="image/heatmapColOrderRowOrderPreview.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>调整时如果未达到预期效果，首先看下是不是你想要的顺序改变了分支结构；如果没有改变结构但却依然无效果，则可以尝试加大不同样品权重的差距，获得预期的排序效果。</p>
+<p>这是其中一种调整分支顺序的方式，在文章<a href="https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g">聚类热图怎么按自己的意愿调整分支的顺序？</a>还提供了很多种其它排序方式可供参考和使用。</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="volcanoplot.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="waiting-for-modification.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/lunr.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

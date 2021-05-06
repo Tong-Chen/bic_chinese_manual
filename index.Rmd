@@ -53,7 +53,7 @@ Some citation words for references:
 
 1. The bubble plots of GO analysis, bar plots, scatterplots, and boxplots were plotted using on-line imageGP (http://www.ehbio.com/ImageGP/) <https://www.nature.com/articles/s41467-020-20713-z>.
 2. All plots were generated using www.ehbio.com/ImageGP. <https://advances.sciencemag.org/content/5/3/eaau7887>.
-3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com /ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
+3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com/ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
 4. Scatter plots were graphed by ImageGP (http://www.ehbio.com/
 ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
