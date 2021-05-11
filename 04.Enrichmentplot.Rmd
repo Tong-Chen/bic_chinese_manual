@@ -1,0 +1,165 @@
+# Enrichment bubble plot 富集分析泡泡图  {#heatmap}
+
+富集分析是生物信息分析中快速了解目标基因或目标区域功能倾向性的最重要方法之一。其中代表性的计算方式有两种：
+
+一是基于筛选的差异基因，采用超几何检验判断上调或下调基因在哪些GO或KEGG或其它定义的通路富集。假设背景基因数目为`t`，背景基因中某一通路pathway中注释的基因有`m`个；上调基因有`k`个，上调基因中落于通路pathway的数目为`q`。简单来讲就是比较`q/k`是否显著高于`m/t`，即上调基因中落在通路pathway的比例是否高于背景基因在这一通路的比例。(实际计算时，是算的`odds ratio`的差异，`q/(k-q) vs (m-q)/(t-k-m+q))`。这就是常说的GO富集分析或KEGG富集分析，可以做的工具很多，[GOEAST](https://mp.weixin.qq.com/s?__biz=MzI5MTcwNjA4NQ==&mid=2247484456&idx=1&sn=bbcd0b5d10ba9312d92b7baae777ccde&scene=21#wechat_redirect)是其中一个最好用的在线功能富集分析工具，数据库更新实时，操作简单，并且可以直接用之前介绍的方法绘制[DotPlot](http://mp.weixin.qq.com/s?__biz=MzI5MTcwNjA4NQ==&mid=2247484063&idx=1&sn=f4e93d428e4910b4abbee9c0430cd170&scene=21#wechat_redirect)。
+
+另一种方式是不硬筛选差异基因，而是对其根据表达量或与表型的相关度排序，然后判断对应的基因集是否倾向于落在有序列表的顶部或底部，从而判断基因集合对表型差异的影响和筛选有影响的基因子集。这叫`GSEA`富集分析，注释信息可以是GO，KEGG，也可以是其它任何符合格式的信息。[GSEA富集分析 - 界面操作](https://mp.weixin.qq.com/s/5ZEuII6ccJZZFdCsj6f3kA)详细讲述了GSEA分析的原理、可视化操作和结果解读。
+
+具体原理解释见我们在B站的免费视频：[易生信转录组高级课程系列节选](https://www.bilibili.com/video/BV1rD4y1272a)
+
+## GOEAST结果绘制富集分析泡泡图 {#goeastenrichment}
+
+### 单个基因集富集结果展示 {#goeastsinglegeneset}
+
+在[去东方，最好用的在线GO富集分析工具](https://mp.weixin.qq.com/s/l6j2encDfEQkt2UeNCMFhg)一文中介绍了一款高引用、操作简单、数据库每周同步更新的在线富集工具GOEAST，很受好评。美中不足的是，这个工具不能输出泡泡图。下面我们展示下如何用GOEAST输出的富集结果表格自行筛选条目绘制富集分析泡泡图。
+
+GOEAST输出的表格内容如下 (`geneIDs`	`symbols` 列内容较长，此处没用到，故未展示)：
+
+```
+GOID	Ontology	Term	Level	q	m	t	k	log_odds_ratio	p
+GO:0006730	biological_process	one-carbon metabolic process	4	34	57	45240	13378	1.012309306	0.001481151
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.100137585	0.007326261
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.107606604	0.006325629
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.102820905	0.006590727
+GO:0044700	biological_process	single organism signaling	2	2100	6613	45240	13378	0.102820905	0.006590727
+GO:0050896	biological_process	response to stimulus	1	3251	10438	45240	13378	0.074846633	0.012472089
+GO:0005515	molecular_function	protein binding	1	3299	10399	45240	13378	0.101392361	3.32E-05
+GO:0005794	cellular_component	Golgi apparatus	6	611	1835	45240	13378	0.171200701	0.057432963
+GO:0012505	cellular_component	endomembrane system	2	1521	4648	45240	13378	0.146146563	0.000353056
+GO:0071944	cellular_component	cell periphery	2	2059	6559	45240	13378	0.086204434	0.065663723
+```
+
+我们先看下其中几列的含义是什么：
+
+* `q`: 用于分析的基因集中匹配到该通路的基因数目
+* `m`: 背景基因集中落在该通路的基因数目
+* `t`: 背景基因集中总的基因数目
+* `k`: 用于分析的基因集中总的基因数目
+* `p`: 富集显著性值(FDR，[多重假设检验](https://mp.weixin.qq.com/s/Kzj_qaI15pT4Gup_rVv1cA)校正后的p-value)
+* `log_odds_ratio`: 富集比，具体见上面基础部分
+
+富集分析泡泡图实际是一种散点图，这个图怎么绘制需要我们先理解这个图每一部分的含义。理解了图，剩下的就是把对应列的信息赋值到图上。
+
+我们先把数据导入平台，选择一些参数，体会下它们在图上的体现和意义。
+
+```{r}
+knitr::include_graphics("image/goeast_input.png")
+```
+
+然后选择参数
+
+* `log_odds_ratio`列作为横轴(`X-axis`)信息
+* `Term`列作为纵轴(`Y-axis`)信息
+
+这两列就确定了点的分布，下面三个参数是给点的属性赋值
+
+* 统计显著性`p`列作为`Color variable`，给每个点根据数值大小进行上色，从颜色上区分富集显著性
+* `q`列用于设置点的大小`Point size variable`，点越大表示目标基因集中落在对应通路的基因越多
+* `Neg log10 transform variable`是指定哪个变量进行对数转换，这是可选参数，但通常我们会对`p-value`列做这个转换。转换后越小的`p-value`值就会变得越大
+
+```{r}
+knitr::include_graphics("image/goeast_parameter1.png")
+```
+
+提交后，获得结果图如下：
+
+```{r}
+knitr::include_graphics("image/goeast_parameterView1.png")
+```
+
+
+图中每个点代表一个富集的条目，在`Y`轴有对应标记。这些条目按其`log_odds_ratio`的值排序后展示，`log_odds_ratio`高的条目在Y轴上方展示；每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。
+
+但这个图中，点的大小有些太分散，颜色是绿色饱和度越高表示富集越显著，可能跟常规认知不同。修改两个参数：
+
+* `Variable for be transformed in square root way`选择`q`，通过平方根降低数据之间的差距
+* 设置颜色 `Manual color vector (color set)`为`OrRd`
+
+```{r}
+knitr::include_graphics("image/goeastParameter2.png")
+```
+
+获得结果如下
+
+```{r}
+knitr::include_graphics("image/goeastParameter2view.png")
+```
+
+### 多个基因集富集结果展示 {#goeastmultiplegeneset}
+
+通常我们会同时对多个基因集分别进行富集分析，结果放在一起展示。这时我们需要在富集结果后面加一列，标记该结果是哪个基因集的富集，在`Excel`中可以很方便地操作。如下面动图所示，分组的名字自己根据实际取名即可。
+
+
+```{r}
+knitr::include_graphics("image/goeastmultipleGroup.gif")
+```
+
+
+有了这个多组基因富集后整合起来的数据，就可以用BIC绘图了。数据粘贴就不展示了，直接看参数选择。
+
+与单组富集结果相比，最大的改动就在：
+
+* 新增的`Group`列而非 `log_odds_ratio`列作为横轴(`X-axis`)信息
+
+```{r}
+knitr::include_graphics("image/goeastmultipleGroupParameter1.png")
+```
+
+
+提交后获得结果。图中每个点代表一个富集的条目，在`Y`轴有对应标记。每一列是一组基因的富集结果。三组共有的富集在最上面，2组共有的富集在中间，每组特有的富集在底部。每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。
+
+```{r}
+knitr::include_graphics("image/goeastmultipleGroupView1.png")
+```
+
+如果希望在显示多组时，依然保留`log_odds_ratio`的信息，也可以。
+
+这里换一套数据更好展示(因为Group2、Group3是模拟数据，直接从Group1中抽取出来的，所以绘制出来会存在重叠)
+
+```
+GOID	Ontology	Term	Level	q	m	t	k	log_odds_ratio	p	Group
+GO:0006730	biological_process	one-carbon metabolic process	4	340	57	45240	13378	1.012309306	0.001481151	Group1
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.100137585	0.007326261	Group1
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.107606604	0.006325629	Group1
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.102820905	0.006590727	Group1
+GO:0044700	biological_process	single organism signaling	2	2100	6613	45240	13378	0.102820905	0.006590727	Group1
+GO:0050896	biological_process	response to stimulus	1	3251	10438	45240	13378	0.074846633	0.012472089	Group1
+GO:0006730	biological_process	one-carbon metabolic process	4	340	57	45240	13378	1.212309306	0.001481151	Group2
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.200137585	0.007326261	Group2
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.207606604	0.006325629	Group2
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.302820905	0.006590727	Group2
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.307606604	0.006325629	Group3
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.202820905	0.006590727	Group3
+
+```
+
+* `log_odds_ratio`列依然作为横轴(`X-axis`)信息
+* 新增的`Group`列作为`Shape variable`，用不同的形状表示不同的组
+* `Shape variable order`是可选项，调节组的顺序，默认不填写或按需设置都可
+* 修改下颜色，用`colorPicker`设置，前面工具有介绍
+
+```{r}
+knitr::include_graphics("image/goeastmultipleGroupParameter2.png")
+```
+
+提交后获得结果。图中每个点代表一个富集的条目，在`Y`轴有对应标记。这些条目按其`log_odds_ratio`的值排序后展示，`log_odds_ratio`高的条目在Y轴上方展示；每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。点的形状则代表其所属的组信息。
+
+```{r}
+knitr::include_graphics("image/goeastmultipleGroupView2.png")
+```
+
+
+但是这个图出现了一个问题，图例显示不全。最简单的解决办法就是把图的宽度和高度调大。
+
+```{r}
+knitr::include_graphics("image/goeastEnlarge.png")
+```
+
+结果就正常了，可以下载PDF版、PPT版（如果选了参数）和对应的R代码
+
+```{r}
+knitr::include_graphics("image/goeastEnlargeView.png")
+```
+
+
