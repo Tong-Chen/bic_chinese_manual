@@ -5,7 +5,7 @@ author:
 - "New address: http://www.ehbio.com/Cloud_Platform/front/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2021-05-06"
+date: "2021-05-26"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -404,7 +404,7 @@ trt_N061011	trt	N061011	0.946230699	0.533	0.253	-0.162
 结果出来了，列注释加上了。不过图例没显示全，目前的策略只能是加大图片高度或下载`PDF`格式用`Adobe Illustrator`等软件修改。后续我们修复下，看是否可以多列显示图例。
 
 
-### 修改热图和注释颜色
+### 修改热图和注释颜色 {#heatmapcolor136}
 
 <img src="image/heatmapColor.png" width="100%" style="display: block; margin: auto;" />
 
@@ -424,7 +424,7 @@ trt_N061011	trt	N061011	0.946230699	0.533	0.253	-0.162
 
 <img src="image/wuyiPreview1.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiPink.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiRedGreen.png" width="32%" style="display: block; margin: auto;" /><img src="image/wuyiSpectral.png" width="32%" style="display: block; margin: auto;" />
 
-### 调整聚类分支的顺序
+### 调整聚类分支的顺序 {#heatmapclusterorder}
 
 聚类热图根据不同的聚类算法和距离计算方式，获得的热图分支结构会有一些不同。有时，我们也希望能在不改变分支结构的基础上，对热图分支的顺序进行一些调整，这就是推文[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)的出发点。
 
@@ -493,6 +493,300 @@ trt_N61311
 
 
 <!--chapter:end:03.heatmap.Rmd-->
+
+# Enrichment bubble plot 富集分析泡泡图  {#enrichment_bubbleplot}
+
+富集分析是生物信息分析中快速了解目标基因或目标区域功能倾向性的最重要方法之一。其中代表性的计算方式有两种：
+
+一是基于筛选的差异基因，采用超几何检验判断上调或下调基因在哪些GO或KEGG或其它定义的通路富集。假设背景基因数目为`t`，背景基因中某一通路pathway中注释的基因有`m`个；上调基因有`k`个，上调基因中落于通路pathway的数目为`q`。简单来讲就是比较`q/k`是否显著高于`m/t`，即上调基因中落在通路pathway的比例是否高于背景基因在这一通路的比例。(实际计算时，是算的`odds ratio`的差异，`q/(k-q) vs (m-q)/(t-k-m+q))`。这就是常说的GO富集分析或KEGG富集分析，可以做的工具很多，[GOEAST](https://mp.weixin.qq.com/s?__biz=MzI5MTcwNjA4NQ==&mid=2247484456&idx=1&sn=bbcd0b5d10ba9312d92b7baae777ccde&scene=21#wechat_redirect)是其中一个最好用的在线功能富集分析工具，数据库更新实时，操作简单，并且可以直接用之前介绍的方法绘制[DotPlot](http://mp.weixin.qq.com/s?__biz=MzI5MTcwNjA4NQ==&mid=2247484063&idx=1&sn=f4e93d428e4910b4abbee9c0430cd170&scene=21#wechat_redirect)。
+
+另一种方式是不硬筛选差异基因，而是对其根据表达量或与表型的相关度排序，然后判断对应的基因集是否倾向于落在有序列表的顶部或底部，从而判断基因集合对表型差异的影响和筛选有影响的基因子集。这叫`GSEA`富集分析，注释信息可以是GO，KEGG，也可以是其它任何符合格式的信息。[GSEA富集分析 - 界面操作](https://mp.weixin.qq.com/s/5ZEuII6ccJZZFdCsj6f3kA)详细讲述了GSEA分析的原理、可视化操作和结果解读。
+
+具体原理解释见我们在B站的免费视频：[易生信转录组高级课程系列节选](https://www.bilibili.com/video/BV1rD4y1272a)
+
+## GOEAST结果绘制富集分析泡泡图 {#goeastenrichment}
+
+### 单个基因集富集结果展示 {#goeastsinglegeneset}
+
+在[去东方，最好用的在线GO富集分析工具](https://mp.weixin.qq.com/s/l6j2encDfEQkt2UeNCMFhg)一文中介绍了一款高引用、操作简单、数据库每周同步更新的在线富集工具GOEAST，很受好评。美中不足的是，这个工具不能输出泡泡图。下面我们展示下如何用GOEAST输出的富集结果表格自行筛选条目绘制富集分析泡泡图。
+
+GOEAST输出的表格内容如下 (`geneIDs`	`symbols` 列内容较长，此处没用到，故未展示)：
+
+```
+GOID	Ontology	Term	Level	q	m	t	k	log_odds_ratio	p
+GO:0006730	biological_process	one-carbon metabolic process	4	34	57	45240	13378	1.012309306	0.001481151
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.100137585	0.007326261
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.107606604	0.006325629
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.102820905	0.006590727
+GO:0044700	biological_process	single organism signaling	2	2100	6613	45240	13378	0.102820905	0.006590727
+GO:0050896	biological_process	response to stimulus	1	3251	10438	45240	13378	0.074846633	0.012472089
+GO:0005515	molecular_function	protein binding	1	3299	10399	45240	13378	0.101392361	3.32E-05
+GO:0005794	cellular_component	Golgi apparatus	6	611	1835	45240	13378	0.171200701	0.057432963
+GO:0012505	cellular_component	endomembrane system	2	1521	4648	45240	13378	0.146146563	0.000353056
+GO:0071944	cellular_component	cell periphery	2	2059	6559	45240	13378	0.086204434	0.065663723
+```
+
+我们先看下其中几列的含义是什么：
+
+* `q`: 用于分析的基因集中匹配到该通路的基因数目
+* `m`: 背景基因集中落在该通路的基因数目
+* `t`: 背景基因集中总的基因数目
+* `k`: 用于分析的基因集中总的基因数目
+* `p`: 富集显著性值(FDR，[多重假设检验](https://mp.weixin.qq.com/s/Kzj_qaI15pT4Gup_rVv1cA)校正后的p-value)
+* `log_odds_ratio`: 富集比，具体见上面基础部分
+
+富集分析泡泡图实际是一种散点图，这个图怎么绘制需要我们先理解这个图每一部分的含义。理解了图，剩下的就是把对应列的信息赋值到图上。
+
+我们先把数据导入平台，选择一些参数，体会下它们在图上的体现和意义。
+
+<img src="image/goeast_input.png" width="100%" style="display: block; margin: auto;" />
+
+然后选择参数
+
+* `log_odds_ratio`列作为横轴(`X-axis`)信息
+* `Term`列作为纵轴(`Y-axis`)信息
+
+这两列就确定了点的分布，下面三个参数是给点的属性赋值
+
+* 统计显著性`p`列作为`Color variable`，给每个点根据数值大小进行上色，从颜色上区分富集显著性
+* `q`列用于设置点的大小`Point size variable`，点越大表示目标基因集中落在对应通路的基因越多
+* `Neg log10 transform variable`是指定哪个变量进行对数转换，这是可选参数，但通常我们会对`p-value`列做这个转换。转换后越小的`p-value`值就会变得越大
+
+<img src="image/goeast_parameter1.png" width="100%" style="display: block; margin: auto;" />
+
+提交后，获得结果图如下：
+
+<img src="image/goeast_parameterView1.png" width="100%" style="display: block; margin: auto;" />
+
+
+图中每个点代表一个富集的条目，在`Y`轴有对应标记。这些条目按其`log_odds_ratio`的值排序后展示，`log_odds_ratio`高的条目在Y轴上方展示；每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。
+
+但这个图中，点的大小有些太分散，颜色是绿色饱和度越高表示富集越显著，可能跟常规认知不同。修改两个参数：
+
+* `Variable for be transformed in square root way`选择`q`，通过平方根降低数据之间的差距
+* 设置颜色 `Manual color vector (color set)`为`OrRd`
+
+<img src="image/goeastParameter2.png" width="100%" style="display: block; margin: auto;" />
+
+获得结果如下
+
+<img src="image/goeastParameter2view.png" width="100%" style="display: block; margin: auto;" />
+
+### 多个基因集富集结果展示 {#goeastmultiplegeneset}
+
+通常我们会同时对多个基因集分别进行富集分析，结果放在一起展示。这时我们需要在富集结果后面加一列，标记该结果是哪个基因集的富集，在`Excel`中可以很方便地操作。如下面动图所示，分组的名字自己根据实际取名即可。
+
+
+<img src="image/goeastmultipleGroup.gif" width="100%" style="display: block; margin: auto;" />
+
+
+有了这个多组基因富集后整合起来的数据，就可以用BIC绘图了。数据粘贴就不展示了，直接看参数选择。
+
+与单组富集结果相比，最大的改动就在：
+
+* 新增的`Group`列而非 `log_odds_ratio`列作为横轴(`X-axis`)信息
+
+<img src="image/goeastmultipleGroupParameter1.png" width="100%" style="display: block; margin: auto;" />
+
+
+提交后获得结果。图中每个点代表一个富集的条目，在`Y`轴有对应标记。每一列是一组基因的富集结果。三组共有的富集在最上面，2组共有的富集在中间，每组特有的富集在底部。每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。
+
+<img src="image/goeastmultipleGroupView1.png" width="100%" style="display: block; margin: auto;" />
+
+如果希望在显示多组时，依然保留`log_odds_ratio`的信息，也可以。
+
+这里换一套数据更好展示(因为Group2、Group3是模拟数据，直接从Group1中抽取出来的，所以绘制出来会存在重叠)
+
+```
+GOID	Ontology	Term	Level	q	m	t	k	log_odds_ratio	p	Group
+GO:0006730	biological_process	one-carbon metabolic process	4	340	57	45240	13378	1.012309306	0.001481151	Group1
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.100137585	0.007326261	Group1
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.107606604	0.006325629	Group1
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.102820905	0.006590727	Group1
+GO:0044700	biological_process	single organism signaling	2	2100	6613	45240	13378	0.102820905	0.006590727	Group1
+GO:0050896	biological_process	response to stimulus	1	3251	10438	45240	13378	0.074846633	0.012472089	Group1
+GO:0006730	biological_process	one-carbon metabolic process	4	340	57	45240	13378	1.212309306	0.001481151	Group2
+GO:0007154	biological_process	cell communication	2	2169	6843	45240	13378	0.200137585	0.007326261	Group2
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.207606604	0.006325629	Group2
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.302820905	0.006590727	Group2
+GO:0007165	biological_process	signal transduction	5	1955	6136	45240	13378	0.307606604	0.006325629	Group3
+GO:0023052	biological_process	signaling	1	2100	6613	45240	13378	0.202820905	0.006590727	Group3
+
+```
+
+* `log_odds_ratio`列依然作为横轴(`X-axis`)信息
+* 新增的`Group`列作为`Shape variable`，用不同的形状表示不同的组
+* `Shape variable order`是可选项，调节组的顺序，默认不填写或按需设置都可
+* 修改下颜色，用`colorPicker`设置，前面工具有介绍
+
+<img src="image/goeastmultipleGroupParameter2.png" width="100%" style="display: block; margin: auto;" />
+
+提交后获得结果。图中每个点代表一个富集的条目，在`Y`轴有对应标记。这些条目按其`log_odds_ratio`的值排序后展示，`log_odds_ratio`高的条目在Y轴上方展示；每个点的大小代表用于分析的基因集中匹配到该通路的基因数目，颜色代表富集程度。点的形状则代表其所属的组信息。
+
+<img src="image/goeastmultipleGroupView2.png" width="100%" style="display: block; margin: auto;" />
+
+
+但是这个图出现了一个问题，图例显示不全。最简单的解决办法就是把图的宽度和高度调大。
+
+<img src="image/goeastEnlarge.png" width="100%" style="display: block; margin: auto;" />
+
+结果就正常了，可以下载PDF版、PPT版（如果选了参数）和对应的R代码
+
+<img src="image/goeastEnlargeView.png" width="100%" style="display: block; margin: auto;" />
+
+
+### Venn网络展示富集结果 {#govenn}
+
+前面讲述了富集分析泡泡图的绘制，富集分析结果也可以用网络形式同时展示富集的条目以及对应的基因。
+
+首先看下示例数据，列数可多可少，这里只用到`Description`列和`geneID`列。
+
+```
+ID	Description	GeneRatio	BgRatio	pvalue	p.adjust	qvalue	geneID	Count	Group
+HALLMARK_TNFA_SIGNALING_VIA_NFKB	HALLMARK_TNFA_SIGNALING_VIA_NFKB	26/156	200/4386	4.45471795944512e-09	2.09371744093921e-07	1.82877895177221e-07	PER1/DUSP1/IRS2/KLF9/CEBPD/DNAJB4/CFLAR/GADD45B/PDLIM5/SAT1/TSC22D1/KLF6/RHOB/MAFF/PTX3/NR4A3/MAP3K8/GCH1/NFIL3/CYR61/NR4A1/DUSP5/ATF3/GFPT2/RCAN1/PTPRE	26	trt._higherThan_.untrt
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION	18/156	200/4386	0.000216131430625001	0.00507908861968753	0.0044363819970395	NNMT/FZD8/GADD45B/SAT1/COL7A1/LAMA2/THBS1/RHOB/PTX3/COL4A1/ANPEP/FSTL3/CYR61/COL11A1/LAMA3/ACTA2/TAGLN/FBN2	18	trt._higherThan_.untrt
+HALLMARK_HYPOXIA	HALLMARK_HYPOXIA	17/156	200/4386	0.000638557923391064	0.0100040741331267	0.00873816105693035	DUSP1/MT2A/ERRFI1/IRS2/MT1E/FOXO3/SAP30/KLF6/GLRX/MAFF/UGP2/CITED2/NFIL3/CYR61/ATF3/STC1/GCNT2	17	trt._higherThan_.untrt
+HALLMARK_P53_PATHWAY	HALLMARK_P53_PATHWAY	16/156	200/4386	0.00176676135024713	0.0207594458654038	0.0181325506999047	STOM/ZBTB16/ABAT/ALOX15B/DCXR/FOXO3/SAT1/TSC22D1/CCND3/INHBB/TM4SF1/ATF3/CD82/PDGFA/SLC19A2/PTPRE	16	trt._higherThan_.untrt
+HALLMARK_UV_RESPONSE_DN	HALLMARK_UV_RESPONSE_DN	12/156	144/4386	0.00478020785355157	0.0449339538233847	0.0392480223765287	DUSP1/APBB2/MT1E/ANXA4/TGFBR2/PDLIM5/AMPH/CITED2/CYR61/COL11A1/DDAH1/PPARG	12	trt._higherThan_.untrt
+HALLMARK_ANDROGEN_RESPONSE	HALLMARK_ANDROGEN_RESPONSE	9/156	101/4386	0.00920383270379172	0.0720966895130351	0.0629735921838381	FKBP5/ADAMTS1/PDLIM5/SAT1/TSC22D1/CCND3/STEAP4/SLC38A2/PTK2B	9	trt._higherThan_.untrt
+```
+
+采用`BIC`的工具`Explode matrix` (<http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NDI%3D%27>)对矩阵进行转换，把`geneID`列的基因按行拆分开：
+
+1. 设置`geneID`列为`Column for exploding`
+2. 设置`/`为`Item separtor in exploding column`
+3. 设置只保留`geneID`和`Description`列，且`geneID`列在前 (`Specify columns to be included in final matrix`)
+
+<img src="image/explode_matrix_input.png" width="100%" style="display: block; margin: auto;" />
+
+点击提交，下载结果（如果结果直接在浏览器打开了，则**右键另存为**下载）
+
+<img src="image/explode_matrix_output.png" width="100%" style="display: block; margin: auto;" />
+
+
+获得转换后的数据格式如下 (两列文件，基因和其对应的富集条目)：
+
+```
+geneID	Description
+PER1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+DUSP1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+IRS2	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+KLF9	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+CEBPD	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+DNAJB4	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+CFLAR	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+GADD45B	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+PDLIM5	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+SAT1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+TSC22D1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+KLF6	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+RHOB	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+MAFF	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+PTX3	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+NR4A3	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+MAP3K8	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+GCH1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+NFIL3	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+CYR61	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+NR4A1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+DUSP5	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+ATF3	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+GFPT2	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+RCAN1	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+PTPRE	HALLMARK_TNFA_SIGNALING_VIA_NFKB
+NNMT	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+FZD8	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+GADD45B	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+SAT1	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+COL7A1	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+LAMA2	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+THBS1	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+RHOB	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+PTX3	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+COL4A1	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+ANPEP	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+FSTL3	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+CYR61	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+COL11A1	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+LAMA3	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+ACTA2	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+TAGLN	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+FBN2	HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+DUSP1	HALLMARK_HYPOXIA
+MT2A	HALLMARK_HYPOXIA
+ERRFI1	HALLMARK_HYPOXIA
+IRS2	HALLMARK_HYPOXIA
+MT1E	HALLMARK_HYPOXIA
+FOXO3	HALLMARK_HYPOXIA
+SAP30	HALLMARK_HYPOXIA
+KLF6	HALLMARK_HYPOXIA
+GLRX	HALLMARK_HYPOXIA
+MAFF	HALLMARK_HYPOXIA
+UGP2	HALLMARK_HYPOXIA
+CITED2	HALLMARK_HYPOXIA
+NFIL3	HALLMARK_HYPOXIA
+CYR61	HALLMARK_HYPOXIA
+ATF3	HALLMARK_HYPOXIA
+STC1	HALLMARK_HYPOXIA
+GCNT2	HALLMARK_HYPOXIA
+STOM	HALLMARK_P53_PATHWAY
+ZBTB16	HALLMARK_P53_PATHWAY
+ABAT	HALLMARK_P53_PATHWAY
+ALOX15B	HALLMARK_P53_PATHWAY
+DCXR	HALLMARK_P53_PATHWAY
+FOXO3	HALLMARK_P53_PATHWAY
+SAT1	HALLMARK_P53_PATHWAY
+TSC22D1	HALLMARK_P53_PATHWAY
+CCND3	HALLMARK_P53_PATHWAY
+INHBB	HALLMARK_P53_PATHWAY
+TM4SF1	HALLMARK_P53_PATHWAY
+ATF3	HALLMARK_P53_PATHWAY
+CD82	HALLMARK_P53_PATHWAY
+PDGFA	HALLMARK_P53_PATHWAY
+SLC19A2	HALLMARK_P53_PATHWAY
+PTPRE	HALLMARK_P53_PATHWAY
+DUSP1	HALLMARK_UV_RESPONSE_DN
+APBB2	HALLMARK_UV_RESPONSE_DN
+MT1E	HALLMARK_UV_RESPONSE_DN
+ANXA4	HALLMARK_UV_RESPONSE_DN
+TGFBR2	HALLMARK_UV_RESPONSE_DN
+PDLIM5	HALLMARK_UV_RESPONSE_DN
+AMPH	HALLMARK_UV_RESPONSE_DN
+CITED2	HALLMARK_UV_RESPONSE_DN
+CYR61	HALLMARK_UV_RESPONSE_DN
+COL11A1	HALLMARK_UV_RESPONSE_DN
+DDAH1	HALLMARK_UV_RESPONSE_DN
+PPARG	HALLMARK_UV_RESPONSE_DN
+FKBP5	HALLMARK_ANDROGEN_RESPONSE
+ADAMTS1	HALLMARK_ANDROGEN_RESPONSE
+PDLIM5	HALLMARK_ANDROGEN_RESPONSE
+SAT1	HALLMARK_ANDROGEN_RESPONSE
+TSC22D1	HALLMARK_ANDROGEN_RESPONSE
+CCND3	HALLMARK_ANDROGEN_RESPONSE
+STEAP4	HALLMARK_ANDROGEN_RESPONSE
+SLC38A2	HALLMARK_ANDROGEN_RESPONSE
+PTK2B	HALLMARK_ANDROGEN_RESPONSE
+```
+
+把这个文件粘贴到最全Venn图绘制工具`Evenn` (<http://www.ehbio.com/test/venn/#/>，更多功能见网站帮助)的`Venn network`处，直接点击`submit`。
+
+<img src="image/GOVennNetwork.png" width="100%" style="display: block; margin: auto;" />
+
+点击提交后，直接出来一张网络图
+
+<img src="image/GOVennNetwork2.png" width="100%" style="display: block; margin: auto;" />
+
+点击`Preferred layout`按钮，看动画，调布局 (具体操作可查看`EVenn`的`Help`帮助文档和对应的视频)。
+
+<img src="image/GOVennNetwork3.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+
+
+
+
+<!--chapter:end:04.Enrichmentplot.Rmd-->
 
 # Waiting for modification
 

@@ -133,7 +133,7 @@ knitr::include_graphics("image/colAnnoClusterHeatmap.png")
 结果出来了，列注释加上了。不过图例没显示全，目前的策略只能是加大图片高度或下载`PDF`格式用`Adobe Illustrator`等软件修改。后续我们修复下，看是否可以多列显示图例。
 
 
-### 修改热图和注释颜色
+### 修改热图和注释颜色 {#heatmapcolor136}
 
 ```{r}
 knitr::include_graphics("image/heatmapColor.png")
@@ -163,7 +163,7 @@ knitr::include_graphics("image/wuyiParameter1.png")
 knitr::include_graphics(c("image/wuyiPreview1.png","image/wuyiPink.png", "image/wuyiRedGreen.png","image/wuyiSpectral.png"))
 ```
 
-### 调整聚类分支的顺序
+### 调整聚类分支的顺序 {#heatmapclusterorder}
 
 聚类热图根据不同的聚类算法和距离计算方式，获得的热图分支结构会有一些不同。有时，我们也希望能在不改变分支结构的基础上，对热图分支的顺序进行一些调整，这就是推文[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)的出发点。
 
