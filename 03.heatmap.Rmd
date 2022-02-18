@@ -239,4 +239,78 @@ knitr::include_graphics("image/heatmapColOrderRowOrderPreview.png")
 
 这是其中一种调整分支顺序的方式，在文章[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)还提供了很多种其它排序方式可供参考和使用。
 
+### 提取聚类后的基因集
 
+有时在聚类热图中，看到某一个簇的基因有意思，想拿出具体的基因列表。
+
+1. 如果基因不是太多，可以增加出图的长度，让图变得很长，显示出每个基因的名字。
+2. 如果基因名字太多，图已经做到很长了，名字还是重叠在一起，怎么办呢？
+
+这里我们提供 2 个方案，供参考。
+
+#### 对层级聚类树进行模块分割，定位基因在哪个模块中
+
+拷贝数据([data/ehbio.simpler.DESeq2.untrt._vs_.trt.results.xls.top20DEgenes.exprmat.txt](data/ehbio.simpler.DESeq2.untrt._vs_.trt.results.xls.top20DEgenes.exprmat.txt))，设置参数.
+
+```{r}
+library(ImageGP)
+sp_readTable("data/ehbio.simpler.DESeq2.untrt._vs_.trt.results.xls.top20DEgenes.exprmat.txt", header=T)
+```
+
+核心参数：
+
+1. Cut tree (rows): 把行聚类结果切成几个类
+2. Cut tree (columns): 把列聚类结果切成几个类
+3. Row clustering cutree results as row annotations: 把行聚类的结果作为行注释标记在图上，这是为了后面更好的对应每个类
+4. Column clustering cutree results as column annotations: 把列聚类的结果作为列注释标记在图上，这是为了后面更好的对应每个类
+
+
+```{r}
+knitr::include_graphics("image/heatmapCutReeClusterAsRowAnno.png")
+```
+
+输出的结果除了图，还有几个表格，解释如下
+
+```{r}
+knitr::include_graphics("image/heatmapCutReeClusterAsRowAnnoAllResult.png")
+```
+
+打开`row-cluster`的表格，与图大体对齐，如下,想看哪一部分基因，看着更清楚了：
+
+```{r}
+knitr::include_graphics("image/heatmapCutReeClusterAsRowAnnoDuiqi.png")
+```
+
+手动定位，拷贝出这一部分基因。
+
+如果模块或基因太多，还是不好定位怎么办？
+
+设置参数:
+
+1. `Row labels only display row cluster boundary items`: 只标记每个行聚类的第一个基因。
+2. `Column labels only display column cluster boundary items`: 只标记每个列聚类的第一个样品。
+
+```{r}
+knitr::include_graphics("image/heatmapLabelBoundary.png")
+```
+
+结果如下，每个类的边界基因就定了，再去`row-cluster`的表格中去寻找基因就可以了。
+
+```{r}
+knitr::include_graphics("image/heatmapLabelBoundary.result.png")
+```
+
+如果不想聚类，或想标记更多基因，也可以使用下面这个功能，每隔多少位标记 1 个基因。
+
+1. `Label every n row items (n>1)`: 每 n 个基因标记一个，标记第 1 个，n+1个，2n+1个，。。。
+2. `Label every n column items (n>1)`: 同上
+
+```{r}
+knitr::include_graphics("image/heatmapLabelEveryN.png")
+```
+
+结果如下，定位基因就标记上了。
+
+```{r}
+knitr::include_graphics("image/heatmapLabelEveryN.result.png")
+```
