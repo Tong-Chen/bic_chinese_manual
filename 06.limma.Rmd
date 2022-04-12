@@ -67,6 +67,29 @@ head(sampleFile)
 
 ### 导入数据，设置参数 {#limma_reads_counts_normal-parameter}
 
+表达矩阵通常比较大，在1M左右或更大，直接粘贴进入浏览器的文本域会导致浏览器变卡。这不是网站速度慢的问题，是浏览器自身问题，不适合承载太大的数据。这里建议用上传的方式，免费注册一个账户，按下图所示上传数据。
+
+```{r}
+knitr::include_graphics("image/personal_center_file_upload.png")
+```
+
+数据上传好之后，需要刷新工具页面，才可以看到新上传的数据。
+
+依次设置参数：
+
+1. `Input way`设置为`Select uploaded file`
+2. `Upload main expression data (Gene X Sample)`选择上传的`reads-count`文件
+3. `Select sample attributes file (first column must match first row of expression data matrix)`选择上传的`sampleFile2.txt`文件
+4. 选择`Expression data type`为`Raw reads count`
+5. 选择`Group`为`conditions` (sampleFile2.txt中表示分组的列)
+
+其它参数可以暂时先不管。
+
+点击提交，获得结果。
+
+```{r}
+knitr::include_graphics("image/limma_result_1.png")
+```
 
 
 
