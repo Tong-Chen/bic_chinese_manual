@@ -1,28 +1,75 @@
----
-title: "Untitled"
-output: html_document
----
+# limma 差异分析 {#limma}
 
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
+差异基因表达是芯片、转录组分析的基本内容。R中的limma包 <https://bioconductor.org/packages/release/bioc/html/limma.html>是芯片差异分析的**金标准**，其优化后的`limma-voom`可用于处理转录组的`reads-count`数据。在后续的评估中，其鉴定差异基因的效果如果不说比`edgeR`, `DESEq2`好，也是结果相当。其作者 Gordon K Smyth长期活跃于Bioconductor的论坛里面。解读差异分析相关问题。
+
+```{r, fig.cap="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29"}
+knitr::include_graphics("image/limma_voom_genome_biology.png")
 ```
 
-## R Markdown
 
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-```{r cars}
-summary(cars)
+```{r, fig.cap="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)"}
+knitr::include_graphics("image/limma_voom_figure4.png")
 ```
 
-## Including Plots
 
-You can also embed plots, for example:
+在[39个转录组分析工具，120种组合评估(转录组分析工具哪家强-导读版)](http://mp.weixin.qq.com/s/NUEi6oRFL7B3f1FpCD4Xug)中，`limma`表现与`DESeq2`和`edgeR`相近。
 
-```{r pressure, echo=FALSE}
-plot(pressure)
+limma还有4个优势：
+
+1. 处理速度快。
+2. 支持芯片数据。
+3. (不推荐) 也支持转录组的TPM、FPKM数据 (虽然不推荐，若拿不到reads-count数据，也只能将就着用)。
+4. 支持复杂设计。
+
+## limma用于转录组reads-count数据差异基因分析 {#limma_reads_counts_normal}
+
+做转录组差异分析，我们通常是基于`reads-count`数据，这个数据可以来源于`Salmon`的结果、`STAR`的结果或从网上下载的数据。
+
+这个数据怎么获取，具体见下方的教程。
+
+* [基于Salmon的转录组批量定量流程和差异分析](https://mp.weixin.qq.com/s/F_m7tinYS3i_Hn7oWmWGgQ)
+* [STAR直接就可以输出readsCount，为什么还需要featurecounts？](https://mp.weixin.qq.com/s/OJ1MpHhW08BcZSjMvFs3eg)
+* [利用R代码从UCSC XENA下载mRNA, lncRNA, miRNA表达数据并匹配临床信息 ](https://mp.weixin.qq.com/s/l3JL8KBk-nivpwz3mC_jtQ)
+
+### 输入数据1： reads-count数据 {#limma_reads_counts_normal-readscounts}
+
+现在假如我们已经拿到了8个样品的`reads-count`数据。点击下载[ehbio_trans.Count_matrix.txt](data/ehbio_trans.Count_matrix.txt)。
+
+这是`TAB`键分割的文本文件：
+
+1. 第一列是基因名字，基因名可以是`ENSEMBL ID`、`Gene symbol`或任意其它`ID`，但不允许有重复的名字。
+2. 第一行除第一列`ENSG` (第一列的名字可以是任意字符，不影响)外，其它列都是样本名字。样本名字建议只包括`数字`，`字母`和`下划线`。尤其是不能有`-`，不能以数字开头，最好`下划线`都不要有。
+3. 数据矩阵中的其它内容都是整数。
+4. 从第二行起，每一行代表一个基因在每个样品里面的原始`reads-count`值。
+
+```{r}
+library(ImageGP)
+readscount <- sp_readTable("data/ehbio_trans.Count_matrix.txt", row.names=1)
+head(readscount)
 ```
 
-Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+### 输入数据2：样本分组信息 (sampleFile) {#limma_reads_counts_normal-samplefile}
+
+既然做差异基因分析，通常是2组或多组之间的比较。如果是多组，也是两两组之间的组合比较。在上面的`reads-count`矩阵中只有样本名称，但不知道哪些样本是来源于一个生物处理组的，如对照组或处理组等。所以需要提供这样一个文件，指示样本的属性信息，如所属组信息。这里有一个示例数据，[sampleFile2.txt](data/sampleFile2.txt):
+
+```{r}
+library(ImageGP)
+sampleFile <- sp_readTable("data/sampleFile2.txt", row.names=1)
+head(sampleFile)
+```
+
+需要注意的有一下几点：
+
+1. 样本分组信息`sampleFile`文件至少需要有`2`列。
+1. 第一列表示样本名字，需要与`reads-count`文件中的第一行中的样本名字能对应上。顺序没有关系。大小写要一致。比如在`sampleFile`中样本名写做`untrt_N61311`，而在`reas-count`文件中写做`UNtrt_N61311`或`untrt N61311`，大小写不一致是不对的。一定注意是完全一致。
+2. 第二列表示样本分组信息。示例中前4个文件属于`untrt`组，后4个文件属于`trt`组。一个组的样本不要求必须挨着。样本的组名不要有除`数字`，`字母`和`下划线`之外的字符。
+3. 其它列都是样本的属性信息，可有可无。有时也会用到，后面会有例子演示。
+
+### 导入数据，设置参数 {#limma_reads_counts_normal-parameter}
+
+
+
+
+
+
+
