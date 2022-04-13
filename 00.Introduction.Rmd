@@ -2,7 +2,7 @@
 
 在线平台BIC 是 [ImageGP](http://www.ehbio.com/ImageGP)的重构升级版，重构于2020年初。该平台采用配置文件快速部署工具、生成结果或结果报告。其绘图和分析基于 R 语言(ImageGP 包, 在早期ImageGP脚本的基础上重新进行了封装， [GitHub](https://github.com/Tong-Chen/ImageGP), [Gitee](https://gitee.com/ct5869/ImageGP))、Python 语言。
 
-左侧导航目前包括：1. Professional plots in seconds; 2. Data transform and extraction; 3. Bioinformatics analysis; 4. Phylogenetic tree view; 5. Resource.
+左侧导航目前包括：1. Professional plots in seconds; 2. Data transform and extraction; 3. Bioinformatics analysis; 4. Phylogenetic tree view; 5. Text and Video tutorial; 6. Bioinformatics resource
 
 ```{r, fig.caption="左侧导航"}
 knitr::include_graphics("image/left_navagation.png")
@@ -46,10 +46,13 @@ knitr::include_graphics("image/phylogenetics_tree.png")
 ```
 
 
-### Resource
+### Text and Video tutorial
 
-这里包括网站使用帮助、常用教程、经典书籍、网址导航等内容，正在陆续更新中。
+这里包括网站使用帮助、视频教程等内容，正在陆续更新中。
 
+### Bioinformatics resource
+
+这里包括常用教程、经典书籍、网址导航等内容，正在陆续更新中。
 
 
 ## 每个工具基本介绍
