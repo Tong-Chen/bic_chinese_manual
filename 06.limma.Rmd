@@ -96,12 +96,52 @@ knitr::include_graphics("image/limma_normal_input_parameter.png")
 
 点击提交，获得结果。
 
+### 差异分析结果报告 {#limma_reads_counts_normalresult}
+
+默认输出一个结果文档，`1`个大章节，`2`个小章节，分别是整体丰度图谱比较和差异分析结果。点击各个子章节可以展开查看具体内容。
+
 ```{r}
 knitr::include_graphics("image/limma_result_1.png")
 ```
 
 
+#### 1.1 所有样品丰度图谱展示 (聚类热图和PCA) {#limma_reads_counts_normalresultheatmappca}
+
+1.1.1 是样品表达图谱聚类热图，一幅下三角热图，一幅交互式热图。展示样本之间的相似性关系。标准化后的表达值也可从这下载。该工具主要定位是差异分析，可视化也有一些，不过都不能调整参数。如果需要进一步可视化，可以基于这里提供的表达数据，通过BIC的其它工具进行进一步可视化分析。后面我们会讲到。
+
+```{r, fig.cap="(ref:heatmaptuiwen)"}
+knitr::include_graphics("image/limma_normal_result_heatmap.png")
+```
+
+1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
+
+```{r, fig.cap="(ref:pcatuiwen)"}
+knitr::include_graphics("image/limma_normal_result_pca.png")
+```
 
 
+
+#### 1.2 差异分析结果 {#limma_reads_counts_normalresultDE}
+
+
+
+
+
+因为只有一个比较组，所以只有1.2.1的结果；如果有多个比较组，还会有`1.2.2 DE analysis results (A vs B)`, `1.2.3 DE analysis results (A vs C)`等。
+
+
+主要展现的是交互式差异火山图，鼠标悬浮可直接查看差异基因。 火山图的数据也可以拿下来用BIC绘图平台定制绘制。
+
+(ref:volcanoplot) [Volcano plot | 别再问我这为什么是火山图](https://mp.weixin.qq.com/s/TZDCFgBKu_G4gTMrK1rqIQ)
+
+```{r, fig.cap="(ref:volcanoplot)"}
+knitr::include_graphics("image/limma_normal_result_interactive_volcano.png")
+```
+
+差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。
+
+```{r}
+knitr::include_graphics("image/limma_normal_result_filedownload.png")
+```
 
 

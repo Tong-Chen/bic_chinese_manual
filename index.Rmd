@@ -61,9 +61,9 @@ knitr::include_graphics("image/imageGP_iMETA.png")
 
 
 
+(ref:heatmaptuiwen) 点击理解图形解读 1. [这个热图上面的树是根据系统发育关系画的吗？](https://mp.weixin.qq.com/s/jDpw7LAJILHi73AwPpBxOQ) 2. [图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？](https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw)
 
-
-
+(ref:pcatuiwen) 点击理解图形解读 1. [一文读懂PCA分析 （原理、算法、解释和可视化）](https://mp.weixin.qq.com/s/hDj8_72dBHGRhjZfD9H6Ww) 2. [一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化](一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化)
 
 
 
