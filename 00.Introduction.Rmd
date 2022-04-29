@@ -111,6 +111,54 @@ knitr::include_graphics("image/parameter_required_tooltips.png")
    3. 部分参数为下拉，主要是选择数据矩阵中的列名字、列的内容时会用到。这样一来可以避免输入错误，二来也给了一个提示这个参数应该提供什么信息。
    4. 颜色参数之间存在互斥。选择颜色集合和自定义取色两个只有一个处于可选状态，清空一个选项，另一个选项即可用。
    
+## 关于智能参数
+
+1. 颜色参数互斥
+
+颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非情况选择。反之亦然。
+
+```{r}
+knitr::include_graphics("image/color_set_mutate.png")
+```
+
+2. 参数依赖
+
+以聚类为例，如果不对热图进行聚类，那么聚类算法、聚类距离计算方法都是不可选的，因为选了也没用。如果做聚类，则聚类算法和相应的距离计算方法则可选。碰到这样的情况，如果看到一个参数不可选，向上追溯，其是否依赖于上面某个参数的控制。
+
+```{r}
+knitr::include_graphics("image/cluster_parameter_mutate.png")
+```
+
+3. 宽矩阵部分参数禁用
+
+部分工具支持宽矩阵输入，在输入了宽矩阵后，系统会自动转为长矩阵，生成新的列名字，所以这里就不需要用户自己选择列名字的用途了，如`X-axis variable`, `Color variable`就变成不可选的了。这时你就不用管，不可选岂不更省事，直接提交先看看结果，如有需要，再做其它美化。
+
+```{r}
+knitr::include_graphics("image/wide_parameter_mutate.png")
+```
+
+## 如何设置颜色
+
+一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。
+
+完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。
+
+颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
+
+## 关于参数里面的各种Variable
+
+绘图工具中的必选参数大部分都是各种`variable`，它们对应数据到图形的映射，如
+
+* `X-axis` variable 表示用哪一列的数据做横轴。
+* `Y-axis variable`表示用哪一列数据做纵轴。 
+* `Color variable`表示用哪一列数据做颜色映射。
+* `Point size variable`表示用哪一列数据做点的大小映射。
+* `Point shape variable`表示用哪一列数据做点的形状映射。
+
+`variable order`则是用来调整顺序的，顺带还能做数据筛选，具体见视频演示。
+
+
+   
 ## 数据格式效验
 
 数据格式效验主要包括几个内容：
@@ -125,7 +173,33 @@ knitr::include_graphics("image/parameter_required_tooltips.png")
 knitr::include_graphics("image/error_info1.png")
 ```
 
-检测不通过的都会给出提示，请仔细阅读提示信息，改正数据后再提交。
+检测不通过的都会给出提示，弹出提示不要惊慌。请仔细阅读提示信息，改正数据后再提交。如果描述不清楚，请到群里提问。
+
+> Error: The column delimiter of XXXX should be one <em>TAB</em>. <br/><br/>错误：XXXX中的数据列分隔符应该是<em>TAB</em>。
+
+> XXXX 代表某个输入框
+
+如果文件的列分隔符不是TAB键，则会弹出这个提示。
+
+> Error: <em>No</em> duplicate names are allowed in the <em>first</em> column of the data in <em>XXXX</em>. <br/><br/>错误：<em>XXXX</em>中的数据第一列不允许有重复值。'
+
+数据的第一列不允许有重复值。对于宽矩阵会有这个限制。
+
+> Error: For data in <em>XXXX/em>, column names should not contain characters other than <em>Numbers</em>, <em>Letters</em>, or <em>Underscores</em> (_), Numbers should not present as the first character of column names, and column name not be repeated' <br/><br/>错误：<em> XXXX </em>中的数据列名不能有数字，字母或下划线以外的字符，不能以数字开头，且不能重复。
+
+这是一个常见问题，列名字通常用来索引列的信息。为了避免后面程序出错，这里要求严格了一些。
+
+> Error: All value in <em>XXXX</em> should be <em>numbers</em> except for the first row and the first column when <em>Matrix format</em> is <em>Wide</em>. Column <em>{self.column_name}</em> contains non-numerical values. <br/><br/>错误：类型错误，当<em>Matrix format</em>是 <em>Wide</em>时，<em>XXXX</em>中的数据除第一行第一列外都是数值
+类型，列<em>{self.column_name}</em>包含非数字信息。
+
+提前判断数据中是否有非数值信息。
+
+> Error: Line <em>{self.line_index}</em> of your data in <em>{self.argument}</em> does not contain the same number of contents as the other lines (header line is the first line). <br/><br/>错误：<em>{self.argument}</em>中的数据的第 {self.line_index} 行的列数与其他行不同
+ (标题行记为第一行)。
+
+判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。
+
+
 
 ## 微信求助
 
