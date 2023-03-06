@@ -2,7 +2,8 @@
 title: "BIC: Bioinformatics intelligent cloud-platform"
 author: 
 - "Chen Tong"
-- "New address: http://www.ehbio.com/Cloud_Platform/front/"
+- "New address: https://www.bic.ac.cn/BIC/"
+- "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
 date: "`r Sys.Date()`"
