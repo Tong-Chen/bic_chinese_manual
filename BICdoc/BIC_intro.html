@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>1 BIC (Bioinfo Intelligent Cloud) (also known as ImageGP) | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="1 BIC (Bioinfo Intelligent Cloud) (also known as ImageGP) | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.25 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="1 BIC (Bioinfo Intelligent Cloud) (also known as ImageGP) | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="1 BIC (Bioinfo Intelligent Cloud) (also known as ImageGP) | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: http://www.ehbio.com/Cloud_Platform/front/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2022-04-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="index.html"/>
+<link rel="next" href="boxplot.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="index.html#overview-of-bic">Overview of BIC<span></span></a></li>
+<li class="chapter" data-level="1" data-path="BIC_intro.html"><a href="BIC_intro.html"><i class="fa fa-check"></i><b>1</b> BIC (Bioinfo Intelligent Cloud) (also known as ImageGP)<span></span></a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#functionList"><i class="fa fa-check"></i><b>1.1</b> 功能部分<span></span></a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>1.1.1</b> Professional plots in seconds<span></span></a></li>
+<li class="chapter" data-level="1.1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>1.1.2</b> Data transform and extraction<span></span></a></li>
+<li class="chapter" data-level="1.1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>1.1.3</b> Bioinformatics analysis<span></span></a></li>
+<li class="chapter" data-level="1.1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#phylogenetic-tree-view"><i class="fa fa-check"></i><b>1.1.4</b> Phylogenetic tree view<span></span></a></li>
+<li class="chapter" data-level="1.1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#text-and-video-tutorial"><i class="fa fa-check"></i><b>1.1.5</b> Text and Video tutorial<span></span></a></li>
+<li class="chapter" data-level="1.1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-resource"><i class="fa fa-check"></i><b>1.1.6</b> Bioinformatics resource<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#每个工具基本介绍"><i class="fa fa-check"></i><b>1.2</b> 每个工具基本介绍<span></span></a></li>
+<li class="chapter" data-level="1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#参数的控制"><i class="fa fa-check"></i><b>1.3</b> 参数的控制<span></span></a></li>
+<li class="chapter" data-level="1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#关于智能参数"><i class="fa fa-check"></i><b>1.4</b> 关于智能参数<span></span></a></li>
+<li class="chapter" data-level="1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#如何设置颜色"><i class="fa fa-check"></i><b>1.5</b> 如何设置颜色<span></span></a></li>
+<li class="chapter" data-level="1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#关于参数里面的各种variable"><i class="fa fa-check"></i><b>1.6</b> 关于参数里面的各种Variable<span></span></a></li>
+<li class="chapter" data-level="1.7" data-path="BIC_intro.html"><a href="BIC_intro.html#数据格式效验"><i class="fa fa-check"></i><b>1.7</b> 数据格式效验<span></span></a></li>
+<li class="chapter" data-level="1.8" data-path="BIC_intro.html"><a href="BIC_intro.html#微信求助"><i class="fa fa-check"></i><b>1.8</b> 微信求助<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>2</b> Boxplot 箱线图<span></span></a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制基因表达箱线图<span></span></a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>2.1.1</b> 获取示例数据<span></span></a></li>
+<li class="chapter" data-level="2.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>2.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格<span></span></a></li>
+<li class="chapter" data-level="2.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>2.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表<span></span></a></li>
+<li class="chapter" data-level="2.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>2.1.4</b> 绘制样本整体表达箱线图<span></span></a></li>
+<li class="chapter" data-level="2.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>2.1.5</b> 绘制单个/多个基因表达小提琴图<span></span></a></li>
+<li class="chapter" data-level="2.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>2.1.6</b> 绘制单个基因表达小提琴图<span></span></a></li>
+<li class="chapter" data-level="2.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>2.1.7</b> 绘制单个/多个基因表达小提琴图(分面)<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>3</b> Volcano plot 火山图<span></span></a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>3.1</b> 无代码绘制差异基因火山图<span></span></a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>3.1.1</b> 上传文件<span></span></a></li>
+<li class="chapter" data-level="3.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>3.1.2</b> 绘制火山图<span></span></a></li>
+<li class="chapter" data-level="3.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>3.1.3</b> 火山图标记基因<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="heatmap.html"><a href="heatmap.html"><i class="fa fa-check"></i><b>4</b> Heatmap 热图<span></span></a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="heatmap.html"><a href="heatmap.html#geneexprheatmap"><i class="fa fa-check"></i><b>4.1</b> 基因表达热图绘制<span></span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="heatmap.html"><a href="heatmap.html#geneexprclusterheatmap"><i class="fa fa-check"></i><b>4.1.1</b> 基因表达聚类热图绘制<span></span></a></li>
+<li class="chapter" data-level="4.1.2" data-path="heatmap.html"><a href="heatmap.html#rowcolanno"><i class="fa fa-check"></i><b>4.1.2</b> 增加列注释(也可同时或单独增加行注释)<span></span></a></li>
+<li class="chapter" data-level="4.1.3" data-path="heatmap.html"><a href="heatmap.html#heatmapcolor136"><i class="fa fa-check"></i><b>4.1.3</b> 修改热图和注释颜色<span></span></a></li>
+<li class="chapter" data-level="4.1.4" data-path="heatmap.html"><a href="heatmap.html#heatmapclusterorder"><i class="fa fa-check"></i><b>4.1.4</b> 调整聚类分支的顺序<span></span></a></li>
+<li class="chapter" data-level="4.1.5" data-path="heatmap.html"><a href="heatmap.html#提取聚类后的基因集"><i class="fa fa-check"></i><b>4.1.5</b> 提取聚类后的基因集<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html"><i class="fa fa-check"></i><b>5</b> Enrichment bubble plot 富集分析泡泡图<span></span></a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastenrichment"><i class="fa fa-check"></i><b>5.1</b> GOEAST结果绘制富集分析泡泡图<span></span></a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastsinglegeneset"><i class="fa fa-check"></i><b>5.1.1</b> 单个基因集富集结果展示<span></span></a></li>
+<li class="chapter" data-level="5.1.2" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastmultiplegeneset"><i class="fa fa-check"></i><b>5.1.2</b> 多个基因集富集结果展示<span></span></a></li>
+<li class="chapter" data-level="5.1.3" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#govenn"><i class="fa fa-check"></i><b>5.1.3</b> Venn网络展示富集结果<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="pcoa.html"><a href="pcoa.html"><i class="fa fa-check"></i><b>6</b> PCoA分析<span></span></a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputdata"><i class="fa fa-check"></i><b>6.1</b> 输入数据<span></span></a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputotu"><i class="fa fa-check"></i><b>6.1.1</b> OTU 表<span></span></a></li>
+<li class="chapter" data-level="6.1.2" data-path="pcoa.html"><a href="pcoa.html#pcoainputdist"><i class="fa fa-check"></i><b>6.1.2</b> 距离矩阵<span></span></a></li>
+<li class="chapter" data-level="6.1.3" data-path="pcoa.html"><a href="pcoa.html#metadata"><i class="fa fa-check"></i><b>6.1.3</b> 实验设计信息<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="pcoa.html"><a href="pcoa.html#pcoaessentialparameter"><i class="fa fa-check"></i><b>6.2</b> 必选参数<span></span></a></li>
+<li class="chapter" data-level="6.3" data-path="pcoa.html"><a href="pcoa.html#aestheticpcoa"><i class="fa fa-check"></i><b>6.3</b> 美化参数、统计参数<span></span></a></li>
+<li class="chapter" data-level="6.4" data-path="pcoa.html"><a href="pcoa.html#pcoaresult"><i class="fa fa-check"></i><b>6.4</b> 查看结果<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="limma.html"><a href="limma.html"><i class="fa fa-check"></i><b>7</b> limma 差异分析<span></span></a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal"><i class="fa fa-check"></i><b>7.1</b> limma用于转录组reads-count数据差异基因分析<span></span></a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-readscounts"><i class="fa fa-check"></i><b>7.1.1</b> 输入数据1： reads-count数据<span></span></a></li>
+<li class="chapter" data-level="7.1.2" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-samplefile"><i class="fa fa-check"></i><b>7.1.2</b> 输入数据2：样本分组信息 (sampleFile)<span></span></a></li>
+<li class="chapter" data-level="7.1.3" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-parameter"><i class="fa fa-check"></i><b>7.1.3</b> 导入数据，设置参数<span></span></a></li>
+<li class="chapter" data-level="7.1.4" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresult"><i class="fa fa-check"></i><b>7.1.4</b> 差异分析结果报告<span></span></a></li>
+<li class="chapter" data-level="7.1.5" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresultvisual"><i class="fa fa-check"></i><b>7.1.5</b> 差异分析结果可视化<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>8</b> Waiting for modification<span></span></a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="BIC_intro" class="section level1 hasAnchor" number="1">
+<h1><span class="header-section-number">1</span> BIC (Bioinfo Intelligent Cloud) (also known as ImageGP)<a href="BIC_intro.html#BIC_intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>在线平台BIC 是 <a href="http://www.ehbio.com/ImageGP">ImageGP</a>的重构升级版，重构于2020年初。该平台采用配置文件快速部署工具、生成结果或结果报告。其绘图和分析基于 R 语言(ImageGP 包, 在早期ImageGP脚本的基础上重新进行了封装， <a href="https://github.com/Tong-Chen/ImageGP">GitHub</a>, <a href="https://gitee.com/ct5869/ImageGP">Gitee</a>)、Python 语言。</p>
+<p>左侧导航目前包括：1. Professional plots in seconds; 2. Data transform and extraction; 3. Bioinformatics analysis; 4. Phylogenetic tree view; 5. Text and Video tutorial; 6. Bioinformatics resource</p>
+<p><img src="image/left_navagation.png" width="100%" style="display: block; margin: auto;" /></p>
+<div id="functionList" class="section level2 hasAnchor" number="1.1">
+<h2><span class="header-section-number">1.1</span> 功能部分<a href="BIC_intro.html#functionList" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="professional-plots-in-seconds" class="section level3 hasAnchor" number="1.1.1">
+<h3><span class="header-section-number">1.1.1</span> Professional plots in seconds<a href="BIC_intro.html#professional-plots-in-seconds" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>目前支持 16 种基本图形，包括热图、箱线图、富集分析泡泡图、柱状图、火山图、PcOA 分析、Venn 图、直方图、线图等。每种图根据复杂度不同，有数目不一的可调节参数，可组合出很多复合图形。</p>
+<p><img src="image/professional_plots_in_seconds.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="data-transform-and-extraction" class="section level3 hasAnchor" number="1.1.2">
+<h3><span class="header-section-number">1.1.2</span> Data transform and extraction<a href="BIC_intro.html#data-transform-and-extraction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>常见数据格式转换，如宽矩阵转长矩阵、长矩阵转宽矩阵、合并矩阵、矩阵膨胀等功能。</p>
+<p><img src="image/Data_transform_and_extraction.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="bioinformatics-analysis" class="section level3 hasAnchor" number="1.1.3">
+<h3><span class="header-section-number">1.1.3</span> Bioinformatics analysis<a href="BIC_intro.html#bioinformatics-analysis" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>生物信息分析部分包括常见的分析工具如 WGCNA共表达网络分析、LEfSe 特征物种鉴定、Limma 差异基因/物种分析、多序列比对、FASTA 处理、RNA 翻译、正则匹配和空间关系等工具，更多工具也在不断完善中。</p>
+<p><img src="image/bioinformatics_tools.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="phylogenetic-tree-view" class="section level3 hasAnchor" number="1.1.4">
+<h3><span class="header-section-number">1.1.4</span> Phylogenetic tree view<a href="BIC_intro.html#phylogenetic-tree-view" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>这是最近尝试的基于 D3.js 的交互式图系列，目前只有进化树展示和多序列比对展示，后面会陆续更新更多交互式图。</p>
+<p><img src="image/phylogenetics_tree.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="text-and-video-tutorial" class="section level3 hasAnchor" number="1.1.5">
+<h3><span class="header-section-number">1.1.5</span> Text and Video tutorial<a href="BIC_intro.html#text-and-video-tutorial" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>这里包括网站使用帮助、视频教程等内容，正在陆续更新中。</p>
+</div>
+<div id="bioinformatics-resource" class="section level3 hasAnchor" number="1.1.6">
+<h3><span class="header-section-number">1.1.6</span> Bioinformatics resource<a href="BIC_intro.html#bioinformatics-resource" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>这里包括常用教程、经典书籍、网址导航等内容，正在陆续更新中。</p>
+</div>
+</div>
+<div id="每个工具基本介绍" class="section level2 hasAnchor" number="1.2">
+<h2><span class="header-section-number">1.2</span> 每个工具基本介绍<a href="BIC_intro.html#每个工具基本介绍" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>以热图为例，介绍下各个工具页面的组成部分。</p>
+<p>第一部分是轮播图，展现每个工具能产生的代表性图、示例数据和参数；给定符合格式的数据、设置指定的参数，即可获得右侧的可视化结果。</p>
+<p>第二部分是引用信息。<code>BIC</code> 目前还是 <code>Beta</code> 版，尚未发表，其前身 ImageGP 已发表到 iMeta (<a href="https://doi.org/10.1002/imt2.5" class="uri">https://doi.org/10.1002/imt2.5</a>) 杂志，使用后请引用，支持工具的进一步发展。</p>
+<p>第三部分是 Demo 按钮。通常 Demo 按钮的数目和顺序是跟轮播图一致的，点击 Demo 按钮后，会填入相应的数据、选择相应的参数，直接点击提交就可以获得可视化结果。</p>
+<p><img src="image/lunbo_citation_demo.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>第四部分是 Input data参数。支持直接粘贴矩阵到对应的文本框 （不需要注册）或先注册后上传文件再选择已上传的文件 （适合数据比较大，直接粘贴进来会把浏览器卡住的情形；或者多个工具都会用到的数据，上传一次多次使用）。</p>
+<p><img src="image/Paste_input_data.png" width="46%" style="display: block; margin: auto;" /><img src="image/use_already_uploaded_file.png" width="46%" style="display: block; margin: auto;" /></p>
+<p>第五部分是 更多参数如 Cluster parameters, Data preprocess, Layout等。每个手风琴里面有更多参数可以设置，如果该手风琴里面有必选参数，通常是打开的；如果没有必选参数，默认是收起的。工具为了灵活性供更多人使用，参数比较多，但不是每次分析都会用到这么多参数，常用的只有少部分。</p>
+<p>第六部分是 Submit，提交。等待出结果。</p>
+<p>第七部分是结果显示，PNG 图，PDF 图，绘图脚本，其它辅助数据。单纯可视化的工具显示简单，分析的工具显示复杂。</p>
+<p><img src="image/heatmap_demo_result.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="参数的控制" class="section level2 hasAnchor" number="1.3">
+<h2><span class="header-section-number">1.3</span> 参数的控制<a href="BIC_intro.html#参数的控制" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li><p>参数前面如果有一个红色的星号 (*)表示是必选或必填参数。如果必选或必填参数为空，则不能提交；或提交时也会弹出信息，不允许提交。</p></li>
+<li><p>参数后面都有一个符号 (i)，鼠标放上去后会悬浮显示这个参数的解释。这是了解这个参数的关键信息。</p></li>
+<li><p>凡是有改动的参数，都会添加黄色背景以示区别。比如点击 Demo后，会看的一些参数飘黄了，不要害怕，只是提示你 Demo 对这些参数做了修改。</p></li>
+</ol>
+<p><img src="image/parameter_required_tooltips.png" width="100%" style="display: block; margin: auto;" /></p>
+<ol start="4" style="list-style-type: decimal">
+<li>参数的智能控制：
+<ol style="list-style-type: decimal">
+<li>点击<code>Check data</code>之前，所有下方参数都不可用。需要先确保数据格式无误、<code>Check data</code> 通过后，才可以选择更多参数。</li>
+<li>点击<code>Check data</code>后，也会存在部分参数不可用的情况。这是因为参数之间存在着级联控制。如热图聚类，如果没有选要做聚类、则聚类方法、距离计算方法不可选，选了也没用。看到一个参数不可用，如果不知道是做啥的或用不到，就可以大胆的忽略。如果想用，却发现用不了，就要找下其相关参数有没有设置。</li>
+<li>部分参数为下拉，主要是选择数据矩阵中的列名字、列的内容时会用到。这样一来可以避免输入错误，二来也给了一个提示这个参数应该提供什么信息。</li>
+<li>颜色参数之间存在互斥。选择颜色集合和自定义取色两个只有一个处于可选状态，清空一个选项，另一个选项即可用。</li>
+</ol></li>
+</ol>
+</div>
+<div id="关于智能参数" class="section level2 hasAnchor" number="1.4">
+<h2><span class="header-section-number">1.4</span> 关于智能参数<a href="BIC_intro.html#关于智能参数" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<ol style="list-style-type: decimal">
+<li>颜色参数互斥</li>
+</ol>
+<p>颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非情况选择。反之亦然。</p>
+<p><img src="image/color_set_mutate.png" width="100%" style="display: block; margin: auto;" /></p>
+<ol start="2" style="list-style-type: decimal">
+<li>参数依赖</li>
+</ol>
+<p>以聚类为例，如果不对热图进行聚类，那么聚类算法、聚类距离计算方法都是不可选的，因为选了也没用。如果做聚类，则聚类算法和相应的距离计算方法则可选。碰到这样的情况，如果看到一个参数不可选，向上追溯，其是否依赖于上面某个参数的控制。</p>
+<p><img src="image/cluster_parameter_mutate.png" width="100%" style="display: block; margin: auto;" /></p>
+<ol start="3" style="list-style-type: decimal">
+<li>宽矩阵部分参数禁用</li>
+</ol>
+<p>部分工具支持宽矩阵输入，在输入了宽矩阵后，系统会自动转为长矩阵，生成新的列名字，所以这里就不需要用户自己选择列名字的用途了，如<code>X-axis variable</code>, <code>Color variable</code>就变成不可选的了。这时你就不用管，不可选岂不更省事，直接提交先看看结果，如有需要，再做其它美化。</p>
+<p><img src="image/wide_parameter_mutate.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="如何设置颜色" class="section level2 hasAnchor" number="1.5">
+<h2><span class="header-section-number">1.5</span> 如何设置颜色<a href="BIC_intro.html#如何设置颜色" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>一般在<code>Layout and colors</code>里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。</p>
+<p>完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。</p>
+<p>颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。</p>
+</div>
+<div id="关于参数里面的各种variable" class="section level2 hasAnchor" number="1.6">
+<h2><span class="header-section-number">1.6</span> 关于参数里面的各种Variable<a href="BIC_intro.html#关于参数里面的各种variable" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>绘图工具中的必选参数大部分都是各种<code>variable</code>，它们对应数据到图形的映射，如</p>
+<ul>
+<li><code>X-axis</code> variable 表示用哪一列的数据做横轴。</li>
+<li><code>Y-axis variable</code>表示用哪一列数据做纵轴。</li>
+<li><code>Color variable</code>表示用哪一列数据做颜色映射。</li>
+<li><code>Point size variable</code>表示用哪一列数据做点的大小映射。</li>
+<li><code>Point shape variable</code>表示用哪一列数据做点的形状映射。</li>
+</ul>
+<p><code>variable order</code>则是用来调整顺序的，顺带还能做数据筛选，具体见视频演示。</p>
+</div>
+<div id="数据格式效验" class="section level2 hasAnchor" number="1.7">
+<h2><span class="header-section-number">1.7</span> 数据格式效验<a href="BIC_intro.html#数据格式效验" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>数据格式效验主要包括几个内容：</p>
+<ol style="list-style-type: decimal">
+<li>数据矩阵的列分割符是否为单个<code>TAB</code>键。</li>
+<li>数据矩阵的每一行列数是否相等。这也是常见问题。</li>
+<li>矩阵的列名字是否有特殊字符。</li>
+<li>两个数据矩阵的信息是否匹配。</li>
+<li>宽矩阵是否第一列有无重复值、除了第一行和第一列其它元素是否都为数字。</li>
+</ol>
+<p><img src="image/error_info1.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>检测不通过的都会给出提示，弹出提示不要惊慌。请仔细阅读提示信息，改正数据后再提交。如果描述不清楚，请到群里提问。</p>
+<blockquote>
+<p>Error: The column delimiter of XXXX should be one <em>TAB</em>. <br/><br/>错误：XXXX中的数据列分隔符应该是<em>TAB</em>。</p>
+</blockquote>
+<blockquote>
+<p>XXXX 代表某个输入框</p>
+</blockquote>
+<p>如果文件的列分隔符不是TAB键，则会弹出这个提示。</p>
+<blockquote>
+<p>Error: <em>No</em> duplicate names are allowed in the <em>first</em> column of the data in <em>XXXX</em>. <br/><br/>错误：<em>XXXX</em>中的数据第一列不允许有重复值。’</p>
+</blockquote>
+<p>数据的第一列不允许有重复值。对于宽矩阵会有这个限制。</p>
+<blockquote>
+<p>Error: For data in <em>XXXX/em&gt;, column names should not contain characters other than <em>Numbers</em>, <em>Letters</em>, or <em>Underscores</em> (_), Numbers should not present as the first character of column names, and column name not be repeated’ <br/><br/>错误：<em> XXXX </em>中的数据列名不能有数字，字母或下划线以外的字符，不能以数字开头，且不能重复。</p>
+</blockquote>
+<p>这是一个常见问题，列名字通常用来索引列的信息。为了避免后面程序出错，这里要求严格了一些。</p>
+<blockquote>
+<p>Error: All value in <em>XXXX</em> should be <em>numbers</em> except for the first row and the first column when <em>Matrix format</em> is <em>Wide</em>. Column <em>{self.column_name}</em> contains non-numerical values. <br/><br/>错误：类型错误，当<em>Matrix format</em>是 <em>Wide</em>时，<em>XXXX</em>中的数据除第一行第一列外都是数值
+类型，列<em>{self.column_name}</em>包含非数字信息。</p>
+</blockquote>
+<p>提前判断数据中是否有非数值信息。</p>
+<blockquote>
+<p>Error: Line <em>{self.line_index}</em> of your data in <em>{self.argument}</em> does not contain the same number of contents as the other lines (header line is the first line). <br/><br/>错误：<em>{self.argument}</em>中的数据的第 {self.line_index} 行的列数与其他行不同
+(标题行记为第一行)。</p>
+</blockquote>
+<p>判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。</p>
+</div>
+<div id="微信求助" class="section level2 hasAnchor" number="1.8">
+<h2><span class="header-section-number">1.8</span> 微信求助<a href="BIC_intro.html#微信求助" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>加微信 shengxinbaodian 为好友，备注 ImageGP，加入 ImageGP 讨论群，更方便解决遇到的问题。</p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="index.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="boxplot.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

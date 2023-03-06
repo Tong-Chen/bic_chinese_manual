@@ -5,7 +5,7 @@ author:
 - "New address: http://www.ehbio.com/Cloud_Platform/front/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2021-05-26"
+date: "2022-04-29"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -24,29 +24,214 @@ ImageGP is freely accessible at http://www.ehbio.com/Cloud_Platform/front/#/. R 
 
 **How to cite?**
 
-ImagGP has served 267,964 individual visits since year 2017 (https://www.revolvermaps.com/livestats/5nn5d3nw217/ ). Searching  www.ehbio.com/ImageGP (old version web sites) in Google Scholar shows that ImageGP has been cited by 160 academic articles in biology fields, including 108 citations since 2020.
+ImagGP has served 406,076 individual visits since year 2017 (https://www.revolvermaps.com/livestats/5nn5d3nw217/ ). Searching  www.ehbio.com/ImageGP (old version web sites) in Google Scholar shows that ImageGP has been cited by 160 academic articles in biology fields, including 108 citations since 2020.
 
-Searching www.ehbio.com/Cloud_Platform/front in Google Scholar show that BIC has been cited by 3 academic articles since 2021. 
+<img src="image/BIC_access.png" width="100%" style="display: block; margin: auto;" />
 
+[ImageGP: An easy-to-use data visualization web server for scientific researchers. iMeta 1: e5.](https://doi.org/10.1002/imt2.5)
 
-Some citation words for references:
+Download citation in [RIS](http://www.ehbio.com/ImageGP/ImageGP.ris) format. 
 
-1. The bubble plots of GO analysis, bar plots, scatterplots, and boxplots were plotted using on-line imageGP (http://www.ehbio.com/ImageGP/) <https://www.nature.com/articles/s41467-020-20713-z>.
-2. All plots were generated using www.ehbio.com/ImageGP. <https://advances.sciencemag.org/content/5/3/eaau7887>.
-3. Moreover, after downloading the correlative data of TXT les, we employed visual hierarchical cluster analysis to show the heatmap and volcano plot of AR and no rejection samples via ImageGP (http://www.ehbio.com/ImageGP/index.php/Home/Imdex/index.html) <https://www.researchsquare.com/article/rs-34209/latest.pdf>.
-4. Scatter plots were graphed by ImageGP (http://www.ehbio.com/
-ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
-
-
+<div class="figure" style="text-align: center">
+<img src="image/imageGP_iMETA.png" alt="Published in iMETA." width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-2)Published in iMETA.</p>
+</div>
 
 
 
+
+(ref:heatmaptuiwen) 点击理解图形解读 1. [这个热图上面的树是根据系统发育关系画的吗？](https://mp.weixin.qq.com/s/jDpw7LAJILHi73AwPpBxOQ) 2. [图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？](https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw)
+
+(ref:pcatuiwen) 点击理解图形解读 1. [一文读懂PCA分析 （原理、算法、解释和可视化）](https://mp.weixin.qq.com/s/hDj8_72dBHGRhjZfD9H6Ww) 2. [一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化](一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化)
 
 
 
 
 
 <!--chapter:end:index.Rmd-->
+
+# BIC (Bioinfo Intelligent Cloud) (also known as ImageGP) {#BIC_intro}
+
+在线平台BIC 是 [ImageGP](http://www.ehbio.com/ImageGP)的重构升级版，重构于2020年初。该平台采用配置文件快速部署工具、生成结果或结果报告。其绘图和分析基于 R 语言(ImageGP 包, 在早期ImageGP脚本的基础上重新进行了封装， [GitHub](https://github.com/Tong-Chen/ImageGP), [Gitee](https://gitee.com/ct5869/ImageGP))、Python 语言。
+
+左侧导航目前包括：1. Professional plots in seconds; 2. Data transform and extraction; 3. Bioinformatics analysis; 4. Phylogenetic tree view; 5. Text and Video tutorial; 6. Bioinformatics resource
+
+<img src="image/left_navagation.png" width="100%" style="display: block; margin: auto;" />
+
+## 功能部分 {#functionList}
+
+### Professional plots in seconds
+
+目前支持 16 种基本图形，包括热图、箱线图、富集分析泡泡图、柱状图、火山图、PcOA 分析、Venn 图、直方图、线图等。每种图根据复杂度不同，有数目不一的可调节参数，可组合出很多复合图形。
+
+<img src="image/professional_plots_in_seconds.png" width="100%" style="display: block; margin: auto;" />
+
+### Data transform and extraction
+
+常见数据格式转换，如宽矩阵转长矩阵、长矩阵转宽矩阵、合并矩阵、矩阵膨胀等功能。
+
+<img src="image/Data_transform_and_extraction.png" width="100%" style="display: block; margin: auto;" />
+
+
+### Bioinformatics analysis
+
+生物信息分析部分包括常见的分析工具如 WGCNA共表达网络分析、LEfSe 特征物种鉴定、Limma 差异基因/物种分析、多序列比对、FASTA 处理、RNA 翻译、正则匹配和空间关系等工具，更多工具也在不断完善中。
+
+<img src="image/bioinformatics_tools.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+### Phylogenetic tree view
+
+这是最近尝试的基于 D3.js 的交互式图系列，目前只有进化树展示和多序列比对展示，后面会陆续更新更多交互式图。
+
+<img src="image/phylogenetics_tree.png" width="100%" style="display: block; margin: auto;" />
+
+
+### Text and Video tutorial
+
+这里包括网站使用帮助、视频教程等内容，正在陆续更新中。
+
+### Bioinformatics resource
+
+这里包括常用教程、经典书籍、网址导航等内容，正在陆续更新中。
+
+
+## 每个工具基本介绍
+
+以热图为例，介绍下各个工具页面的组成部分。
+
+第一部分是轮播图，展现每个工具能产生的代表性图、示例数据和参数；给定符合格式的数据、设置指定的参数，即可获得右侧的可视化结果。
+
+第二部分是引用信息。`BIC` 目前还是 `Beta` 版，尚未发表，其前身 ImageGP 已发表到 iMeta (<https://doi.org/10.1002/imt2.5>) 杂志，使用后请引用，支持工具的进一步发展。
+
+第三部分是 Demo 按钮。通常 Demo 按钮的数目和顺序是跟轮播图一致的，点击 Demo 按钮后，会填入相应的数据、选择相应的参数，直接点击提交就可以获得可视化结果。
+
+<img src="image/lunbo_citation_demo.png" width="100%" style="display: block; margin: auto;" />
+
+
+第四部分是 Input data参数。支持直接粘贴矩阵到对应的文本框 （不需要注册）或先注册后上传文件再选择已上传的文件 （适合数据比较大，直接粘贴进来会把浏览器卡住的情形；或者多个工具都会用到的数据，上传一次多次使用）。
+
+
+<img src="image/Paste_input_data.png" width="46%" style="display: block; margin: auto;" /><img src="image/use_already_uploaded_file.png" width="46%" style="display: block; margin: auto;" />
+
+
+第五部分是 更多参数如 Cluster parameters, Data preprocess, Layout等。每个手风琴里面有更多参数可以设置，如果该手风琴里面有必选参数，通常是打开的；如果没有必选参数，默认是收起的。工具为了灵活性供更多人使用，参数比较多，但不是每次分析都会用到这么多参数，常用的只有少部分。
+
+
+
+
+第六部分是 Submit，提交。等待出结果。
+
+第七部分是结果显示，PNG 图，PDF 图，绘图脚本，其它辅助数据。单纯可视化的工具显示简单，分析的工具显示复杂。
+
+<img src="image/heatmap_demo_result.png" width="100%" style="display: block; margin: auto;" />
+
+
+## 参数的控制
+
+1. 参数前面如果有一个红色的星号 (*)表示是必选或必填参数。如果必选或必填参数为空，则不能提交；或提交时也会弹出信息，不允许提交。
+
+2. 参数后面都有一个符号 (i)，鼠标放上去后会悬浮显示这个参数的解释。这是了解这个参数的关键信息。
+
+3. 凡是有改动的参数，都会添加黄色背景以示区别。比如点击 Demo后，会看的一些参数飘黄了，不要害怕，只是提示你 Demo 对这些参数做了修改。
+
+
+<img src="image/parameter_required_tooltips.png" width="100%" style="display: block; margin: auto;" />
+
+4. 参数的智能控制：
+   1. 点击`Check data`之前，所有下方参数都不可用。需要先确保数据格式无误、`Check data` 通过后，才可以选择更多参数。
+   2. 点击`Check data`后，也会存在部分参数不可用的情况。这是因为参数之间存在着级联控制。如热图聚类，如果没有选要做聚类、则聚类方法、距离计算方法不可选，选了也没用。看到一个参数不可用，如果不知道是做啥的或用不到，就可以大胆的忽略。如果想用，却发现用不了，就要找下其相关参数有没有设置。
+   3. 部分参数为下拉，主要是选择数据矩阵中的列名字、列的内容时会用到。这样一来可以避免输入错误，二来也给了一个提示这个参数应该提供什么信息。
+   4. 颜色参数之间存在互斥。选择颜色集合和自定义取色两个只有一个处于可选状态，清空一个选项，另一个选项即可用。
+   
+## 关于智能参数
+
+1. 颜色参数互斥
+
+颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非情况选择。反之亦然。
+
+<img src="image/color_set_mutate.png" width="100%" style="display: block; margin: auto;" />
+
+2. 参数依赖
+
+以聚类为例，如果不对热图进行聚类，那么聚类算法、聚类距离计算方法都是不可选的，因为选了也没用。如果做聚类，则聚类算法和相应的距离计算方法则可选。碰到这样的情况，如果看到一个参数不可选，向上追溯，其是否依赖于上面某个参数的控制。
+
+<img src="image/cluster_parameter_mutate.png" width="100%" style="display: block; margin: auto;" />
+
+3. 宽矩阵部分参数禁用
+
+部分工具支持宽矩阵输入，在输入了宽矩阵后，系统会自动转为长矩阵，生成新的列名字，所以这里就不需要用户自己选择列名字的用途了，如`X-axis variable`, `Color variable`就变成不可选的了。这时你就不用管，不可选岂不更省事，直接提交先看看结果，如有需要，再做其它美化。
+
+<img src="image/wide_parameter_mutate.png" width="100%" style="display: block; margin: auto;" />
+
+## 如何设置颜色
+
+一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。
+
+完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。
+
+颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
+
+## 关于参数里面的各种Variable
+
+绘图工具中的必选参数大部分都是各种`variable`，它们对应数据到图形的映射，如
+
+* `X-axis` variable 表示用哪一列的数据做横轴。
+* `Y-axis variable`表示用哪一列数据做纵轴。 
+* `Color variable`表示用哪一列数据做颜色映射。
+* `Point size variable`表示用哪一列数据做点的大小映射。
+* `Point shape variable`表示用哪一列数据做点的形状映射。
+
+`variable order`则是用来调整顺序的，顺带还能做数据筛选，具体见视频演示。
+
+
+   
+## 数据格式效验
+
+数据格式效验主要包括几个内容：
+
+1. 数据矩阵的列分割符是否为单个`TAB`键。
+2. 数据矩阵的每一行列数是否相等。这也是常见问题。
+3. 矩阵的列名字是否有特殊字符。
+3. 两个数据矩阵的信息是否匹配。
+4. 宽矩阵是否第一列有无重复值、除了第一行和第一列其它元素是否都为数字。
+
+<img src="image/error_info1.png" width="100%" style="display: block; margin: auto;" />
+
+检测不通过的都会给出提示，弹出提示不要惊慌。请仔细阅读提示信息，改正数据后再提交。如果描述不清楚，请到群里提问。
+
+> Error: The column delimiter of XXXX should be one <em>TAB</em>. <br/><br/>错误：XXXX中的数据列分隔符应该是<em>TAB</em>。
+
+> XXXX 代表某个输入框
+
+如果文件的列分隔符不是TAB键，则会弹出这个提示。
+
+> Error: <em>No</em> duplicate names are allowed in the <em>first</em> column of the data in <em>XXXX</em>. <br/><br/>错误：<em>XXXX</em>中的数据第一列不允许有重复值。'
+
+数据的第一列不允许有重复值。对于宽矩阵会有这个限制。
+
+> Error: For data in <em>XXXX/em>, column names should not contain characters other than <em>Numbers</em>, <em>Letters</em>, or <em>Underscores</em> (_), Numbers should not present as the first character of column names, and column name not be repeated' <br/><br/>错误：<em> XXXX </em>中的数据列名不能有数字，字母或下划线以外的字符，不能以数字开头，且不能重复。
+
+这是一个常见问题，列名字通常用来索引列的信息。为了避免后面程序出错，这里要求严格了一些。
+
+> Error: All value in <em>XXXX</em> should be <em>numbers</em> except for the first row and the first column when <em>Matrix format</em> is <em>Wide</em>. Column <em>{self.column_name}</em> contains non-numerical values. <br/><br/>错误：类型错误，当<em>Matrix format</em>是 <em>Wide</em>时，<em>XXXX</em>中的数据除第一行第一列外都是数值
+类型，列<em>{self.column_name}</em>包含非数字信息。
+
+提前判断数据中是否有非数值信息。
+
+> Error: Line <em>{self.line_index}</em> of your data in <em>{self.argument}</em> does not contain the same number of contents as the other lines (header line is the first line). <br/><br/>错误：<em>{self.argument}</em>中的数据的第 {self.line_index} 行的列数与其他行不同
+ (标题行记为第一行)。
+
+判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。
+
+
+
+## 微信求助
+
+加微信 shengxinbaodian 为好友，备注 ImageGP，加入 ImageGP 讨论群，更方便解决遇到的问题。
+
+<!--chapter:end:00.Introduction.Rmd-->
 
 # Boxplot 箱线图 {#boxplot}
 
@@ -60,30 +245,30 @@ ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
 ```
 ##                id untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
-## 1 ENSG00000109906     5.268665      5.226571      5.085428      5.994250
-## 2 ENSG00000112936     8.629499      8.533432      9.712791      8.362987
-## 3 ENSG00000152583     6.986655      7.415962      7.198043      7.247240
-## 4 ENSG00000096060     8.746695      8.907472      9.345941      8.370004
-## 5 ENSG00000226715     8.958724      7.380031      4.706040      4.919761
-## 6 ENSG00000002933     9.763474      8.725505      6.187768      6.895360
+## 1 ENSG00000109906          5.3           5.2           5.1           6.0
+## 2 ENSG00000112936          8.6           8.5           9.7           8.4
+## 3 ENSG00000152583          7.0           7.4           7.2           7.2
+## 4 ENSG00000096060          8.7           8.9           9.3           8.4
+## 5 ENSG00000226715          9.0           7.4           4.7           4.9
+## 6 ENSG00000002933          9.8           8.7           6.2           6.9
 ##   trt_N61311 trt_N052611 trt_N080611 trt_N061011
-## 1   9.185347    8.890379    8.364767    9.573464
-## 2  11.981758   10.559710   11.824015   10.842183
-## 3  10.578523   10.301892   10.031654   10.565346
-## 4  11.915752   12.050505   11.573491   11.709942
-## 5   8.968624    7.848349    4.628991    4.829325
-## 6  10.116160    8.948490    5.869693    7.194362
+## 1        9.2         8.9         8.4         9.6
+## 2       12.0        10.6        11.8        10.8
+## 3       10.6        10.3        10.0        10.6
+## 4       11.9        12.1        11.6        11.7
+## 5        9.0         7.8         4.6         4.8
+## 6       10.1         8.9         5.9         7.2
 ```
 
 
 ```
-##            Samp conditions individual
-## 1  untrt_N61311      untrt     N61311
-## 2 untrt_N052611      untrt    N052611
-## 3 untrt_N080611      untrt    N080611
-## 4 untrt_N061011      untrt    N061011
-## 5    trt_N61311        trt     N61311
-## 6   trt_N052611        trt    N052611
+##              ID conditions individual    SV1
+## 1  untrt_N61311      untrt     N61311 -0.101
+## 2 untrt_N052611      untrt    N052611  0.018
+## 3 untrt_N080611      untrt    N080611 -0.429
+## 4 untrt_N061011      untrt    N061011  0.535
+## 5    trt_N61311        trt     N61311 -0.125
+## 6   trt_N052611        trt    N052611  0.036
 ```
 
 ### 获取示例数据 {#geneexprboxplotdata}
@@ -303,19 +488,19 @@ ImageGP). <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7541017/>
 
 ```
 ##                id untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
-## 1 ENSG00000109906     5.268665      5.226571      5.085428      5.994250
-## 2 ENSG00000112936     8.629499      8.533432      9.712791      8.362987
-## 3 ENSG00000152583     6.986655      7.415962      7.198043      7.247240
-## 4 ENSG00000096060     8.746695      8.907472      9.345941      8.370004
-## 5 ENSG00000226715     8.958724      7.380031      4.706040      4.919761
-## 6 ENSG00000002933     9.763474      8.725505      6.187768      6.895360
+## 1 ENSG00000109906          5.3           5.2           5.1           6.0
+## 2 ENSG00000112936          8.6           8.5           9.7           8.4
+## 3 ENSG00000152583          7.0           7.4           7.2           7.2
+## 4 ENSG00000096060          8.7           8.9           9.3           8.4
+## 5 ENSG00000226715          9.0           7.4           4.7           4.9
+## 6 ENSG00000002933          9.8           8.7           6.2           6.9
 ##   trt_N61311 trt_N052611 trt_N080611 trt_N061011
-## 1   9.185347    8.890379    8.364767    9.573464
-## 2  11.981758   10.559710   11.824015   10.842183
-## 3  10.578523   10.301892   10.031654   10.565346
-## 4  11.915752   12.050505   11.573491   11.709942
-## 5   8.968624    7.848349    4.628991    4.829325
-## 6  10.116160    8.948490    5.869693    7.194362
+## 1        9.2         8.9         8.4         9.6
+## 2       12.0        10.6        11.8        10.8
+## 3       10.6        10.3        10.0        10.6
+## 4       11.9        12.1        11.6        11.7
+## 5        9.0         7.8         4.6         4.8
+## 6       10.1         8.9         5.9         7.2
 ```
 截取前15行粘贴进入热图 (http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27Ng%3D%3D%27)绘制的文本域：
 
@@ -490,7 +675,64 @@ trt_N61311
 
 这是其中一种调整分支顺序的方式，在文章[聚类热图怎么按自己的意愿调整分支的顺序？](https://mp.weixin.qq.com/s/otGujyM1J3HPwtBTLdba-g)还提供了很多种其它排序方式可供参考和使用。
 
+### 提取聚类后的基因集
 
+有时在聚类热图中，看到某一个簇的基因有意思，想拿出具体的基因列表。
+
+1. 如果基因不是太多，可以增加出图的长度，让图变得很长，显示出每个基因的名字。
+2. 如果基因名字太多，图已经做到很长了，名字还是重叠在一起，怎么办呢？
+
+这里我们提供 2 个方案，供参考。
+
+#### 对层级聚类树进行模块分割，定位基因在哪个模块中
+
+拷贝数据([data/ehbio.simpler.DESeq2.untrt._vs_.trt.results.xls.top20DEgenes.exprmat.txt](data/ehbio.simpler.DESeq2.untrt._vs_.trt.results.xls.top20DEgenes.exprmat.txt))，设置参数.
+
+
+
+核心参数：
+
+1. Cut tree (rows): 把行聚类结果切成几个类
+2. Cut tree (columns): 把列聚类结果切成几个类
+3. Row clustering cutree results as row annotations: 把行聚类的结果作为行注释标记在图上，这是为了后面更好的对应每个类
+4. Column clustering cutree results as column annotations: 把列聚类的结果作为列注释标记在图上，这是为了后面更好的对应每个类
+
+
+<img src="image/heatmapCutReeClusterAsRowAnno.png" width="100%" style="display: block; margin: auto;" />
+
+输出的结果除了图，还有几个表格，解释如下
+
+<img src="image/heatmapCutReeClusterAsRowAnnoAllResult.png" width="100%" style="display: block; margin: auto;" />
+
+打开`row-cluster`的表格，与图大体对齐，如下,想看哪一部分基因，看着更清楚了：
+
+<img src="image/heatmapCutReeClusterAsRowAnnoDuiqi.png" width="100%" style="display: block; margin: auto;" />
+
+手动定位，拷贝出这一部分基因。
+
+如果模块或基因太多，还是不好定位怎么办？
+
+设置参数:
+
+1. `Row labels only display row cluster boundary items`: 只标记每个行聚类的第一个基因。
+2. `Column labels only display column cluster boundary items`: 只标记每个列聚类的第一个样品。
+
+<img src="image/heatmapLabelBoundary.png" width="100%" style="display: block; margin: auto;" />
+
+结果如下，每个类的边界基因就定了，再去`row-cluster`的表格中去寻找基因就可以了。
+
+<img src="image/heatmapLabelBoundary.result.png" width="100%" style="display: block; margin: auto;" />
+
+如果不想聚类，或想标记更多基因，也可以使用下面这个功能，每隔多少位标记 1 个基因。
+
+1. `Label every n row items (n>1)`: 每 n 个基因标记一个，标记第 1 个，n+1个，2n+1个，。。。
+2. `Label every n column items (n>1)`: 同上
+
+<img src="image/heatmapLabelEveryN.png" width="100%" style="display: block; margin: auto;" />
+
+结果如下，定位基因就标记上了。
+
+<img src="image/heatmapLabelEveryN.result.png" width="100%" style="display: block; margin: auto;" />
 
 <!--chapter:end:03.heatmap.Rmd-->
 
@@ -787,6 +1029,343 @@ PTK2B	HALLMARK_ANDROGEN_RESPONSE
 
 
 <!--chapter:end:04.Enrichmentplot.Rmd-->
+
+# PCoA分析  {#pcoa}
+
+[一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化 ](https://mp.weixin.qq.com/s/v8gbmaFwkrDCe9EeJeNABA)详细论述了PERMANOVA 检验（也包括最基本的方差检验基础），PERMANOVA检验的问题，并提供了代码生成 PCoA+统计结果。
+
+下面我们看下如何在线完成这个操作。
+
+## 输入数据 {#pcoainputdata}
+
+输入数据支持 2 种，一种是标准化后的 OTU 表([太愁了！这个分析需要哪种数据？原始count？标准化？抽平？FPKM？TPM？](https://mp.weixin.qq.com/s/_zmBNNH_lNaKXPlvkxUftw))，一种是计算好的距离矩阵。
+
+### OTU 表 {#pcoainputotu}
+
+每一行为一个`OTU`，每一列为一个样品。
+
+```
+ID	Sample1	Sample2	Sample3	Sample4	Sample5	Sample6	Sample7	Sample8	Sample9	Sample10	Sample11	Sample12	Sample13	Sample14	Sample15	Sample16	Sample17	Sample18	Sample19	Sample20
+OTU_1	1	3	0	0	2	2	2	0	0	4	0	0	0	0	0	0	2	0	0	0
+OTU_2	0	0	4	8	0	0	0	4	3	0	0	4	5	4	4	7	0	0	0	5
+OTU_3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	3	0
+OTU_4	0	2	7	2	0	0	0	5	3	0	0	8	5	0	0	4	0	0	0	0
+```
+
+如果给定 OTU 表，还可以进一步选择数据归一化方式、距离计算算法和是否加权等。
+
+<img src="image/pcoa_distance_parameter.png" width="100%" style="display: block; margin: auto;" />
+
+### 距离矩阵 {#pcoainputdist}
+
+每一行和每一列都是样品之间的距离。
+
+```
+bray_curtis	KO1	KO2	KO3	KO4	KO5	KO6	OE1	OE2	OE3	OE4	OE5	OE6	WT1	WT2	WT3	WT4	WT5	WT6
+KO1	0	0.282	0.317	0.267	0.332	0.253	0.327	0.357	0.319	0.288	0.292	0.311	0.310	0.319	0.301	0.311	0.326	0.283
+KO2	0.282	0	0.355	0.338	0.432	0.308	0.331	0.331	0.332	0.326	0.297	0.325	0.298	0.339	0.283	0.295	0.342	0.295
+KO3	0.317	0.355	0	0.314	0.331	0.316	0.422	0.398	0.357	0.355	0.358	0.407	0.375	0.364	0.365	0.351	0.355	0.324
+KO4	0.267	0.338	0.314	0	0.325	0.262	0.397	0.401	0.347	0.334	0.332	0.386	0.333	0.335	0.347	0.344	0.337	0.323
+```
+
+### 实验设计信息 {#metadata}
+
+至少 2 列，第一列为样本名字，系统会检测与数据表是否一致；第二列为样本属性，一般是分组信息。在线平台设置了该信息为必选项。
+
+```
+ID	A1	Moisture	Management	Use	Manure
+Sample1	2.8	1	SF	Haypastu	4
+Sample2	3.5	1	BF	Haypastu	2
+Sample3	4.3	2	SF	Haypastu	4
+Sample4	4.2	2	SF	Haypastu	4
+```
+
+
+## 必选参数 {#pcoaessentialparameter}
+
+把数据粘贴或上传后，点击`Check data`核对数据是否有问题。
+
+为了避免一般性错误，在线平台设置了一个必选项`Color variable`。该选项有 2 个用途：
+
+1. 设置样本点的颜色
+2. 设置样本点的分组信息 (如果 `Group variable`没设置的情况下)
+
+之所以这么设计，是习惯上样本点的颜色属性一般等同于分组属性。
+
+## 美化参数、统计参数 {#aestheticpcoa}
+
+与其它工具类似，不再赘述。
+
+## 查看结果 {#pcoaresult}
+
+<img src="image/pcoaResult.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+
+
+
+<!--chapter:end:05.PCoA.Rmd-->
+
+# limma 差异分析 {#limma}
+
+差异基因表达是芯片、转录组分析的基本内容。R中的limma包 <https://bioconductor.org/packages/release/bioc/html/limma.html>是芯片差异分析的**金标准**，其优化后的`limma-voom`可用于处理转录组的`reads-count`数据。在后续的评估中，其鉴定差异基因的效果如果不说比`edgeR`, `DESEq2`好，也是结果相当。其作者 Gordon K Smyth长期活跃于Bioconductor的论坛里面。解读差异分析相关问题。
+
+<div class="figure" style="text-align: center">
+<img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-99)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
+</div>
+
+
+<div class="figure" style="text-align: center">
+<img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-100)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
+</div>
+
+
+在[39个转录组分析工具，120种组合评估(转录组分析工具哪家强-导读版)](http://mp.weixin.qq.com/s/NUEi6oRFL7B3f1FpCD4Xug)中，`limma`表现与`DESeq2`和`edgeR`相近。
+
+limma还有4个优势：
+
+1. 处理速度快。
+2. 支持芯片数据。
+3. (不推荐) 也支持转录组的TPM、FPKM数据 (虽然不推荐，若拿不到reads-count数据，也只能将就着用)。
+4. 支持复杂设计。
+
+## limma用于转录组reads-count数据差异基因分析 {#limma_reads_counts_normal}
+
+做转录组差异分析，我们通常是基于`reads-count`数据，这个数据可以来源于`Salmon`的结果、`STAR`的结果或从网上下载的数据。
+
+这个数据怎么获取，具体见下方的教程。
+
+* [基于Salmon的转录组批量定量流程和差异分析](https://mp.weixin.qq.com/s/F_m7tinYS3i_Hn7oWmWGgQ)
+* [STAR直接就可以输出readsCount，为什么还需要featurecounts？](https://mp.weixin.qq.com/s/OJ1MpHhW08BcZSjMvFs3eg)
+* [利用R代码从UCSC XENA下载mRNA, lncRNA, miRNA表达数据并匹配临床信息 ](https://mp.weixin.qq.com/s/l3JL8KBk-nivpwz3mC_jtQ)
+
+### 输入数据1： reads-count数据 {#limma_reads_counts_normal-readscounts}
+
+现在假如我们已经拿到了8个样品的`reads-count`数据。点击下载[ehbio_trans.Count_matrix.txt](data/ehbio_trans.Count_matrix.txt)。
+
+这是`TAB`键分割的文本文件：
+
+1. 第一列是基因名字，基因名可以是`ENSEMBL ID`、`Gene symbol`或任意其它`ID`，但不允许有重复的名字。
+2. 第一行除第一列`ENSG` (第一列的名字可以是任意字符，不影响)外，其它列都是样本名字。样本名字建议只包括`数字`，`字母`和`下划线`。尤其是不能有`-`，不能以数字开头，最好`下划线`都不要有。
+3. 数据矩阵中的其它内容都是整数。
+4. 从第二行起，每一行代表一个基因在每个样品里面的原始`reads-count`值。
+
+
+```
+##                 untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
+## ENSG00000227232           13            25            23            24
+## ENSG00000278267            0             5             3             4
+## ENSG00000241860            3            11             1             5
+## ENSG00000279457           46            90            73            49
+## ENSG00000228463            5             4            13             6
+## ENSG00000237094            0            16             7             2
+##                 trt_N61311 trt_N052611 trt_N080611 trt_N061011
+## ENSG00000227232         12          12          22          22
+## ENSG00000278267          2           4           3           1
+## ENSG00000241860          3           2           0           2
+## ENSG00000279457         52          46          89          31
+## ENSG00000228463          5           0          11           4
+## ENSG00000237094          1           3           3           2
+```
+
+### 输入数据2：样本分组信息 (sampleFile) {#limma_reads_counts_normal-samplefile}
+
+既然做差异基因分析，通常是2组或多组之间的比较。如果是多组，也是两两组之间的组合比较。在上面的`reads-count`矩阵中只有样本名称，但不知道哪些样本是来源于一个生物处理组的，如对照组或处理组等。所以需要提供这样一个文件，指示样本的属性信息，如所属组信息。这里有一个示例数据，[sampleFile2.txt](data/sampleFile2.txt):
+
+
+```
+##               conditions individual sizeFactor    SV1    SV2    SV3
+## untrt_N61311       untrt     N61311  1.0211325 -0.101 -0.494 -0.316
+## untrt_N052611      untrt    N052611  1.1803986  0.018 -0.170  0.588
+## untrt_N080611      untrt    N080611  1.1796083 -0.429  0.376 -0.089
+## untrt_N061011      untrt    N061011  0.9232642  0.535  0.241 -0.176
+## trt_N61311           trt     N61311  0.8939275 -0.125 -0.496 -0.366
+## trt_N052611          trt    N052611  0.6709229  0.036 -0.151  0.591
+```
+
+需要注意的有一下几点：
+
+1. 样本分组信息`sampleFile`文件至少需要有`2`列。
+1. 第一列表示样本名字，需要与`reads-count`文件中的第一行中的样本名字能对应上。顺序没有关系。大小写要一致。比如在`sampleFile`中样本名写做`untrt_N61311`，而在`reas-count`文件中写做`UNtrt_N61311`或`untrt N61311`，大小写不一致是不对的。一定注意是完全一致。
+2. 第二列表示样本分组信息。示例中前4个文件属于`untrt`组，后4个文件属于`trt`组。一个组的样本不要求必须挨着。样本的组名不要有除`数字`，`字母`和`下划线`之外的字符。
+3. 其它列都是样本的属性信息，可有可无。有时也会用到，后面会有例子演示。
+
+### 导入数据，设置参数 {#limma_reads_counts_normal-parameter}
+
+表达矩阵通常比较大，在1M左右或更大，直接粘贴进入浏览器的文本域会导致浏览器变卡。这不是网站速度慢的问题，是浏览器自身问题，不适合承载太大的数据。这里建议用上传的方式，免费注册一个账户，按下图所示上传数据。
+
+<img src="image/personal_center_file_upload.png" width="100%" style="display: block; margin: auto;" />
+
+数据上传好之后，需要刷新工具页面，才可以看到新上传的数据。选择相应的数据，如下图
+
+<img src="image/limma_normal_input.png" width="100%" style="display: block; margin: auto;" />
+
+
+依次设置参数：
+
+1. `Input way`设置为`Select uploaded file`
+2. `Upload main expression data (Gene X Sample)`选择上传的`reads-count`文件
+3. `Select sample attributes file (first column must match first row of expression data matrix)`选择上传的`sampleFile2.txt`文件
+4. 选择`Expression data type`为`Raw reads count`
+5. 选择`Group`为`conditions` (sampleFile2.txt中表示分组的列)
+
+<img src="image/limma_normal_input_parameter.png" width="100%" style="display: block; margin: auto;" />
+
+其它参数可以暂时先不管。
+
+点击提交，获得结果。
+
+### 差异分析结果报告 {#limma_reads_counts_normalresult}
+
+默认输出一个结果文档，`1`个大章节，`2`个小章节，分别是整体丰度图谱比较和差异分析结果。点击各个子章节可以展开查看具体内容。
+
+<img src="image/limma_result_1.png" width="100%" style="display: block; margin: auto;" />
+
+
+#### 1.1 所有样品丰度图谱展示 (聚类热图和PCA) {#limma_reads_counts_normalresultheatmappca}
+
+1.1.1 是样品表达图谱聚类热图，一幅下三角热图，一幅交互式热图。展示样本之间的相似性关系。标准化后的表达值也可从这下载。该工具主要定位是差异分析，可视化也有一些，不过都不能调整参数。如果需要进一步可视化，可以基于这里提供的表达数据，通过BIC的其它工具进行进一步可视化分析。后面我们会讲到。
+
+<div class="figure" style="text-align: center">
+<img src="image/limma_normal_result_heatmap.png" alt="(ref:heatmaptuiwen)" width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-107)(ref:heatmaptuiwen)</p>
+</div>
+
+1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
+
+<div class="figure" style="text-align: center">
+<img src="image/limma_normal_result_pca.png" alt="(ref:pcatuiwen)" width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-108)(ref:pcatuiwen)</p>
+</div>
+
+
+
+#### 1.2 差异分析结果 {#limma_reads_counts_normalresultDE}
+
+
+
+
+
+因为只有一个比较组，所以只有1.2.1的结果；如果有多个比较组，还会有`1.2.2 DE analysis results (A vs B)`, `1.2.3 DE analysis results (A vs C)`等。
+
+
+主要展现的是交互式差异火山图，鼠标悬浮可直接查看差异基因。 火山图的数据也可以拿下来用BIC绘图平台定制绘制。
+
+(ref:volcanoplot) [Volcano plot | 别再问我这为什么是火山图](https://mp.weixin.qq.com/s/TZDCFgBKu_G4gTMrK1rqIQ)
+
+<div class="figure" style="text-align: center">
+<img src="image/limma_normal_result_interactive_volcano.png" alt="(ref:volcanoplot)" width="100%" />
+<p class="caption">(\#fig:unnamed-chunk-109)(ref:volcanoplot)</p>
+</div>
+
+差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。
+
+<img src="image/limma_normal_result_filedownload.png" width="100%" style="display: block; margin: auto;" />
+
+### 差异分析结果可视化 {#limma_reads_counts_normalresultvisual}
+
+#### 差异基因热图 {#limma_reads_counts_normalresultdegeneheatmap}
+
+在热图部分有详细的图文介绍见章节\@ref(heatmap)。
+
+#### 差异基因转换ID后绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+
+表达矩阵中`Gene ID`为`Ensembl ID`，通常我们可视化时希望展示`Gene Symbol`更为直观一些，我们可以通过`Ensembl`网站的 BioMart (<http://www.ensembl.org/biomart/martview/>)获取`Ensembl ID`与`Gene Symbol`的对应关系。操作见下图。
+
+<img src="image/biomartID.png" width="100%" style="display: block; margin: auto;" />
+
+获得三种ID之间的映射关系，存储为[GRCh38.idmap.txt](data/GRCh38.idmap.txt)，文件内容预览如下：
+
+```
+ENSG	Symbol	Entrez
+ENSG00000081181	ARG2	384
+ENSG00000081189	MEF2C	4208
+ENSG00000019505	SYT13	57586
+ENSG00000062524	LTK	4058
+ENSG00000170004	CHD3	1107
+ENSG00000284010	MIR675	100033819
+ENSG00000170006	TMEM154	201799
+ENSG00000284011	MIR6502	102465249
+ENSG00000158014	SLC30A2	7780
+ENSG00000284012	MIR6840	102466747
+ENSG00000284013	KIR2DL4	112268354
+ENSG00000284014	AL353997.6	
+```
+
+借助ImageGP平台的`Merge Matrix`功能 (<http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27>)合并limma输出的表达矩阵和`GRCh38.idmap.txt`文件。
+
+<img src="image/mergeMatrixInput.png" width="100%" style="display: block; margin: auto;" />
+
+设置参数：
+
+两个矩阵要合并，那么就得有一列共同列作为参照进行合并，具体是哪两列，就得靠下面这两个参数指定：
+
+1. Column used for merging in left matrix (matrix 1): 选择第一个矩阵中包含匹配信息的列。
+2. Column used for merging in right matrix (matrix 2): 选择第二个矩阵中包含匹配信息的列。
+
+合并矩阵时就会出现几种情况，两个矩阵参考列内容完全一样直接合并即可，如果内容不完全一致，是取交集 (inner)，并集 (outer)，还是保留其中一个矩阵里面的值 (left, right)在此设置，具体见示意图 <http://www.ehbio.com/Cloud_Platform/Picture_list/MargeMatrxiDemo.png>。
+
+3. Combined type：选择矩阵合并方式。
+
+<img src="image/mergeMatrixParameterSelection.png" width="100%" style="display: block; margin: auto;" />
+
+点击提交，即可下载合并后的结果矩阵。如果有必要，还需要在Excel中打开调整列的顺序。
+
+使用Excel时一定要注意，[Excel改变了你的基因名，30% 相关Nature文章受影响，NCBI也受波及](https://mp.weixin.qq.com/s/eVCGmlUvB36Pehpv_tompg)。我们在视频中也演示了如何处理这个问题。
+
+#### 提取部分差异基因绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+
+我们看到`Merge matrix`功能还可以进行数据提取。`Combined type`设置为`Inner`模式，即可完成提取。
+
+前面差异基因获得的文件中有一个上下调基因的列表，如果想获取这些基因的表达量怎么操作呢？
+
+[8de1bd28-4bb7-453e-a335-c95721aadbbb.all.DE](data/Degene/8de1bd28-4bb7-453e-a335-c95721aadbbb.all.DE.txt)文件内容如下（这是一个文本文件，只是默认没有加后缀，可以自己手动加一下后缀；另外这个文件没有列名，需要自己加一下,下面的`ID\tType`列是打开文件后手动加的）
+
+```
+ID    Type
+ENSG00000196517	untrt._higherThan_.trt
+ENSG00000178695	untrt._higherThan_.trt
+ENSG00000144369	untrt._higherThan_.trt
+ENSG00000116584	untrt._higherThan_.trt
+ENSG00000181467	untrt._higherThan_.trt
+ENSG00000206190	untrt._lowerThan_.trt
+ENSG00000230018	untrt._lowerThan_.trt
+ENSG00000197381	untrt._lowerThan_.trt
+ENSG00000198108	untrt._lowerThan_.trt
+ENSG00000241399	untrt._lowerThan_.trt
+```
+
+把修改后的`all.DE`文件和[8de1bd28-4bb7-453e-a335-c95721aadbbb.normalized.rlog.txt](data/Degene/8de1bd28-4bb7-453e-a335-c95721aadbbb.normalized.rlog.txt)上传到个人中心。
+
+操作如下图，选择2个输入文件，设置相应参数，提交获得提取出的结果。
+
+<img src="image/mergeMatrixSubstract.png" width="100%" style="display: block; margin: auto;" />
+
+#### 提取特定通路的基因 {#limma_reads_counts_normalresultdegenepathway}
+
+通过Biomart (<http://www.ensembl.org/biomart/martview/>)选择下载如下信息，获得基因的Symbol、类型、GO注释信息等。文件比较大，下载需要一些时间。
+
+<img src="image/BiomartGO.png" width="100%" style="display: block; margin: auto;" />
+
+下载后，打开文件内容大体如下：
+
+```
+Gene stable ID	Gene name	NCBI gene (formerly Entrezgene) ID	Gene type	GO term accession	GO term name
+ENSG00000210049	MT-TF		Mt_tRNA	GO:0030533	triplet codon-amino acid adaptor activity
+ENSG00000210049	MT-TF		Mt_tRNA	GO:0006412	translation
+ENSG00000209082	MT-TL1		Mt_tRNA	GO:0030533	triplet codon-amino acid adaptor activity
+ENSG00000209082	MT-TL1		Mt_tRNA	GO:0006412	translation
+ENSG00000198888	MT-ND1	4535	protein_coding	GO:0016020	membrane
+ENSG00000198888	MT-ND1	4535	protein_coding	GO:0016021	integral component of membrane
+ENSG00000198888	MT-ND1	4535	protein_coding	GO:0005739	mitochondrion
+```
+
+
+
+<!--chapter:end:06.limma.Rmd-->
 
 # Waiting for modification
 

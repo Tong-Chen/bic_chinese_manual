@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.25 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: http://www.ehbio.com/Cloud_Platform/front/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2022-04-29" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="pcoa.html"/>
+<link rel="next" href="waiting-for-modification.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="index.html#overview-of-bic">Overview of BIC<span></span></a></li>
+<li class="chapter" data-level="1" data-path="BIC_intro.html"><a href="BIC_intro.html"><i class="fa fa-check"></i><b>1</b> BIC (Bioinfo Intelligent Cloud) (also known as ImageGP)<span></span></a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#functionList"><i class="fa fa-check"></i><b>1.1</b> 功能部分<span></span></a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>1.1.1</b> Professional plots in seconds<span></span></a></li>
+<li class="chapter" data-level="1.1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>1.1.2</b> Data transform and extraction<span></span></a></li>
+<li class="chapter" data-level="1.1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>1.1.3</b> Bioinformatics analysis<span></span></a></li>
+<li class="chapter" data-level="1.1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#phylogenetic-tree-view"><i class="fa fa-check"></i><b>1.1.4</b> Phylogenetic tree view<span></span></a></li>
+<li class="chapter" data-level="1.1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#text-and-video-tutorial"><i class="fa fa-check"></i><b>1.1.5</b> Text and Video tutorial<span></span></a></li>
+<li class="chapter" data-level="1.1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-resource"><i class="fa fa-check"></i><b>1.1.6</b> Bioinformatics resource<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#每个工具基本介绍"><i class="fa fa-check"></i><b>1.2</b> 每个工具基本介绍<span></span></a></li>
+<li class="chapter" data-level="1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#参数的控制"><i class="fa fa-check"></i><b>1.3</b> 参数的控制<span></span></a></li>
+<li class="chapter" data-level="1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#关于智能参数"><i class="fa fa-check"></i><b>1.4</b> 关于智能参数<span></span></a></li>
+<li class="chapter" data-level="1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#如何设置颜色"><i class="fa fa-check"></i><b>1.5</b> 如何设置颜色<span></span></a></li>
+<li class="chapter" data-level="1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#关于参数里面的各种variable"><i class="fa fa-check"></i><b>1.6</b> 关于参数里面的各种Variable<span></span></a></li>
+<li class="chapter" data-level="1.7" data-path="BIC_intro.html"><a href="BIC_intro.html#数据格式效验"><i class="fa fa-check"></i><b>1.7</b> 数据格式效验<span></span></a></li>
+<li class="chapter" data-level="1.8" data-path="BIC_intro.html"><a href="BIC_intro.html#微信求助"><i class="fa fa-check"></i><b>1.8</b> 微信求助<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>2</b> Boxplot 箱线图<span></span></a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制基因表达箱线图<span></span></a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>2.1.1</b> 获取示例数据<span></span></a></li>
+<li class="chapter" data-level="2.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>2.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格<span></span></a></li>
+<li class="chapter" data-level="2.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>2.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表<span></span></a></li>
+<li class="chapter" data-level="2.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>2.1.4</b> 绘制样本整体表达箱线图<span></span></a></li>
+<li class="chapter" data-level="2.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>2.1.5</b> 绘制单个/多个基因表达小提琴图<span></span></a></li>
+<li class="chapter" data-level="2.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>2.1.6</b> 绘制单个基因表达小提琴图<span></span></a></li>
+<li class="chapter" data-level="2.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>2.1.7</b> 绘制单个/多个基因表达小提琴图(分面)<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>3</b> Volcano plot 火山图<span></span></a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>3.1</b> 无代码绘制差异基因火山图<span></span></a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>3.1.1</b> 上传文件<span></span></a></li>
+<li class="chapter" data-level="3.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>3.1.2</b> 绘制火山图<span></span></a></li>
+<li class="chapter" data-level="3.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>3.1.3</b> 火山图标记基因<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="heatmap.html"><a href="heatmap.html"><i class="fa fa-check"></i><b>4</b> Heatmap 热图<span></span></a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="heatmap.html"><a href="heatmap.html#geneexprheatmap"><i class="fa fa-check"></i><b>4.1</b> 基因表达热图绘制<span></span></a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="heatmap.html"><a href="heatmap.html#geneexprclusterheatmap"><i class="fa fa-check"></i><b>4.1.1</b> 基因表达聚类热图绘制<span></span></a></li>
+<li class="chapter" data-level="4.1.2" data-path="heatmap.html"><a href="heatmap.html#rowcolanno"><i class="fa fa-check"></i><b>4.1.2</b> 增加列注释(也可同时或单独增加行注释)<span></span></a></li>
+<li class="chapter" data-level="4.1.3" data-path="heatmap.html"><a href="heatmap.html#heatmapcolor136"><i class="fa fa-check"></i><b>4.1.3</b> 修改热图和注释颜色<span></span></a></li>
+<li class="chapter" data-level="4.1.4" data-path="heatmap.html"><a href="heatmap.html#heatmapclusterorder"><i class="fa fa-check"></i><b>4.1.4</b> 调整聚类分支的顺序<span></span></a></li>
+<li class="chapter" data-level="4.1.5" data-path="heatmap.html"><a href="heatmap.html#提取聚类后的基因集"><i class="fa fa-check"></i><b>4.1.5</b> 提取聚类后的基因集<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html"><i class="fa fa-check"></i><b>5</b> Enrichment bubble plot 富集分析泡泡图<span></span></a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastenrichment"><i class="fa fa-check"></i><b>5.1</b> GOEAST结果绘制富集分析泡泡图<span></span></a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastsinglegeneset"><i class="fa fa-check"></i><b>5.1.1</b> 单个基因集富集结果展示<span></span></a></li>
+<li class="chapter" data-level="5.1.2" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastmultiplegeneset"><i class="fa fa-check"></i><b>5.1.2</b> 多个基因集富集结果展示<span></span></a></li>
+<li class="chapter" data-level="5.1.3" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#govenn"><i class="fa fa-check"></i><b>5.1.3</b> Venn网络展示富集结果<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="pcoa.html"><a href="pcoa.html"><i class="fa fa-check"></i><b>6</b> PCoA分析<span></span></a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputdata"><i class="fa fa-check"></i><b>6.1</b> 输入数据<span></span></a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputotu"><i class="fa fa-check"></i><b>6.1.1</b> OTU 表<span></span></a></li>
+<li class="chapter" data-level="6.1.2" data-path="pcoa.html"><a href="pcoa.html#pcoainputdist"><i class="fa fa-check"></i><b>6.1.2</b> 距离矩阵<span></span></a></li>
+<li class="chapter" data-level="6.1.3" data-path="pcoa.html"><a href="pcoa.html#metadata"><i class="fa fa-check"></i><b>6.1.3</b> 实验设计信息<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="pcoa.html"><a href="pcoa.html#pcoaessentialparameter"><i class="fa fa-check"></i><b>6.2</b> 必选参数<span></span></a></li>
+<li class="chapter" data-level="6.3" data-path="pcoa.html"><a href="pcoa.html#aestheticpcoa"><i class="fa fa-check"></i><b>6.3</b> 美化参数、统计参数<span></span></a></li>
+<li class="chapter" data-level="6.4" data-path="pcoa.html"><a href="pcoa.html#pcoaresult"><i class="fa fa-check"></i><b>6.4</b> 查看结果<span></span></a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="limma.html"><a href="limma.html"><i class="fa fa-check"></i><b>7</b> limma 差异分析<span></span></a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal"><i class="fa fa-check"></i><b>7.1</b> limma用于转录组reads-count数据差异基因分析<span></span></a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-readscounts"><i class="fa fa-check"></i><b>7.1.1</b> 输入数据1： reads-count数据<span></span></a></li>
+<li class="chapter" data-level="7.1.2" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-samplefile"><i class="fa fa-check"></i><b>7.1.2</b> 输入数据2：样本分组信息 (sampleFile)<span></span></a></li>
+<li class="chapter" data-level="7.1.3" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-parameter"><i class="fa fa-check"></i><b>7.1.3</b> 导入数据，设置参数<span></span></a></li>
+<li class="chapter" data-level="7.1.4" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresult"><i class="fa fa-check"></i><b>7.1.4</b> 差异分析结果报告<span></span></a></li>
+<li class="chapter" data-level="7.1.5" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresultvisual"><i class="fa fa-check"></i><b>7.1.5</b> 差异分析结果可视化<span></span></a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>8</b> Waiting for modification<span></span></a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="limma" class="section level1 hasAnchor" number="7">
+<h1><span class="header-section-number">7</span> limma 差异分析<a href="limma.html#limma" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>差异基因表达是芯片、转录组分析的基本内容。R中的limma包 <a href="https://bioconductor.org/packages/release/bioc/html/limma.html" class="uri">https://bioconductor.org/packages/release/bioc/html/limma.html</a>是芯片差异分析的<strong>金标准</strong>，其优化后的<code>limma-voom</code>可用于处理转录组的<code>reads-count</code>数据。在后续的评估中，其鉴定差异基因的效果如果不说比<code>edgeR</code>, <code>DESEq2</code>好，也是结果相当。其作者 Gordon K Smyth长期活跃于Bioconductor的论坛里面。解读差异分析相关问题。</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-99"></span>
+<img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
+<p class="caption">
+Figure 7.1: <a href="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" class="uri">https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</a>
+</p>
+</div>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-100"></span>
+<img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
+<p class="caption">
+Figure 7.2: Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)
+</p>
+</div>
+<p>在<a href="http://mp.weixin.qq.com/s/NUEi6oRFL7B3f1FpCD4Xug">39个转录组分析工具，120种组合评估(转录组分析工具哪家强-导读版)</a>中，<code>limma</code>表现与<code>DESeq2</code>和<code>edgeR</code>相近。</p>
+<p>limma还有4个优势：</p>
+<ol style="list-style-type: decimal">
+<li>处理速度快。</li>
+<li>支持芯片数据。</li>
+<li>(不推荐) 也支持转录组的TPM、FPKM数据 (虽然不推荐，若拿不到reads-count数据，也只能将就着用)。</li>
+<li>支持复杂设计。</li>
+</ol>
+<div id="limma_reads_counts_normal" class="section level2 hasAnchor" number="7.1">
+<h2><span class="header-section-number">7.1</span> limma用于转录组reads-count数据差异基因分析<a href="limma.html#limma_reads_counts_normal" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>做转录组差异分析，我们通常是基于<code>reads-count</code>数据，这个数据可以来源于<code>Salmon</code>的结果、<code>STAR</code>的结果或从网上下载的数据。</p>
+<p>这个数据怎么获取，具体见下方的教程。</p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/F_m7tinYS3i_Hn7oWmWGgQ">基于Salmon的转录组批量定量流程和差异分析</a></li>
+<li><a href="https://mp.weixin.qq.com/s/OJ1MpHhW08BcZSjMvFs3eg">STAR直接就可以输出readsCount，为什么还需要featurecounts？</a></li>
+<li><a href="https://mp.weixin.qq.com/s/l3JL8KBk-nivpwz3mC_jtQ">利用R代码从UCSC XENA下载mRNA, lncRNA, miRNA表达数据并匹配临床信息</a></li>
+</ul>
+<div id="limma_reads_counts_normal-readscounts" class="section level3 hasAnchor" number="7.1.1">
+<h3><span class="header-section-number">7.1.1</span> 输入数据1： reads-count数据<a href="limma.html#limma_reads_counts_normal-readscounts" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>现在假如我们已经拿到了8个样品的<code>reads-count</code>数据。点击下载<a href="data/ehbio_trans.Count_matrix.txt">ehbio_trans.Count_matrix.txt</a>。</p>
+<p>这是<code>TAB</code>键分割的文本文件：</p>
+<ol style="list-style-type: decimal">
+<li>第一列是基因名字，基因名可以是<code>ENSEMBL ID</code>、<code>Gene symbol</code>或任意其它<code>ID</code>，但不允许有重复的名字。</li>
+<li>第一行除第一列<code>ENSG</code> (第一列的名字可以是任意字符，不影响)外，其它列都是样本名字。样本名字建议只包括<code>数字</code>，<code>字母</code>和<code>下划线</code>。尤其是不能有<code>-</code>，不能以数字开头，最好<code>下划线</code>都不要有。</li>
+<li>数据矩阵中的其它内容都是整数。</li>
+<li>从第二行起，每一行代表一个基因在每个样品里面的原始<code>reads-count</code>值。</li>
+</ol>
+<pre><code>##                 untrt_N61311 untrt_N052611 untrt_N080611 untrt_N061011
+## ENSG00000227232           13            25            23            24
+## ENSG00000278267            0             5             3             4
+## ENSG00000241860            3            11             1             5
+## ENSG00000279457           46            90            73            49
+## ENSG00000228463            5             4            13             6
+## ENSG00000237094            0            16             7             2
+##                 trt_N61311 trt_N052611 trt_N080611 trt_N061011
+## ENSG00000227232         12          12          22          22
+## ENSG00000278267          2           4           3           1
+## ENSG00000241860          3           2           0           2
+## ENSG00000279457         52          46          89          31
+## ENSG00000228463          5           0          11           4
+## ENSG00000237094          1           3           3           2</code></pre>
+</div>
+<div id="limma_reads_counts_normal-samplefile" class="section level3 hasAnchor" number="7.1.2">
+<h3><span class="header-section-number">7.1.2</span> 输入数据2：样本分组信息 (sampleFile)<a href="limma.html#limma_reads_counts_normal-samplefile" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>既然做差异基因分析，通常是2组或多组之间的比较。如果是多组，也是两两组之间的组合比较。在上面的<code>reads-count</code>矩阵中只有样本名称，但不知道哪些样本是来源于一个生物处理组的，如对照组或处理组等。所以需要提供这样一个文件，指示样本的属性信息，如所属组信息。这里有一个示例数据，<a href="data/sampleFile2.txt">sampleFile2.txt</a>:</p>
+<pre><code>##               conditions individual sizeFactor    SV1    SV2    SV3
+## untrt_N61311       untrt     N61311  1.0211325 -0.101 -0.494 -0.316
+## untrt_N052611      untrt    N052611  1.1803986  0.018 -0.170  0.588
+## untrt_N080611      untrt    N080611  1.1796083 -0.429  0.376 -0.089
+## untrt_N061011      untrt    N061011  0.9232642  0.535  0.241 -0.176
+## trt_N61311           trt     N61311  0.8939275 -0.125 -0.496 -0.366
+## trt_N052611          trt    N052611  0.6709229  0.036 -0.151  0.591</code></pre>
+<p>需要注意的有一下几点：</p>
+<ol style="list-style-type: decimal">
+<li>样本分组信息<code>sampleFile</code>文件至少需要有<code>2</code>列。</li>
+<li>第一列表示样本名字，需要与<code>reads-count</code>文件中的第一行中的样本名字能对应上。顺序没有关系。大小写要一致。比如在<code>sampleFile</code>中样本名写做<code>untrt_N61311</code>，而在<code>reas-count</code>文件中写做<code>UNtrt_N61311</code>或<code>untrt N61311</code>，大小写不一致是不对的。一定注意是完全一致。</li>
+<li>第二列表示样本分组信息。示例中前4个文件属于<code>untrt</code>组，后4个文件属于<code>trt</code>组。一个组的样本不要求必须挨着。样本的组名不要有除<code>数字</code>，<code>字母</code>和<code>下划线</code>之外的字符。</li>
+<li>其它列都是样本的属性信息，可有可无。有时也会用到，后面会有例子演示。</li>
+</ol>
+</div>
+<div id="limma_reads_counts_normal-parameter" class="section level3 hasAnchor" number="7.1.3">
+<h3><span class="header-section-number">7.1.3</span> 导入数据，设置参数<a href="limma.html#limma_reads_counts_normal-parameter" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>表达矩阵通常比较大，在1M左右或更大，直接粘贴进入浏览器的文本域会导致浏览器变卡。这不是网站速度慢的问题，是浏览器自身问题，不适合承载太大的数据。这里建议用上传的方式，免费注册一个账户，按下图所示上传数据。</p>
+<p><img src="image/personal_center_file_upload.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>数据上传好之后，需要刷新工具页面，才可以看到新上传的数据。选择相应的数据，如下图</p>
+<p><img src="image/limma_normal_input.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>依次设置参数：</p>
+<ol style="list-style-type: decimal">
+<li><code>Input way</code>设置为<code>Select uploaded file</code></li>
+<li><code>Upload main expression data (Gene X Sample)</code>选择上传的<code>reads-count</code>文件</li>
+<li><code>Select sample attributes file (first column must match first row of expression data matrix)</code>选择上传的<code>sampleFile2.txt</code>文件</li>
+<li>选择<code>Expression data type</code>为<code>Raw reads count</code></li>
+<li>选择<code>Group</code>为<code>conditions</code> (sampleFile2.txt中表示分组的列)</li>
+</ol>
+<p><img src="image/limma_normal_input_parameter.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>其它参数可以暂时先不管。</p>
+<p>点击提交，获得结果。</p>
+</div>
+<div id="limma_reads_counts_normalresult" class="section level3 hasAnchor" number="7.1.4">
+<h3><span class="header-section-number">7.1.4</span> 差异分析结果报告<a href="limma.html#limma_reads_counts_normalresult" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>默认输出一个结果文档，<code>1</code>个大章节，<code>2</code>个小章节，分别是整体丰度图谱比较和差异分析结果。点击各个子章节可以展开查看具体内容。</p>
+<p><img src="image/limma_result_1.png" width="100%" style="display: block; margin: auto;" /></p>
+<div id="limma_reads_counts_normalresultheatmappca" class="section level4 hasAnchor" number="7.1.4.1">
+<h4><span class="header-section-number">7.1.4.1</span> 1.1 所有样品丰度图谱展示 (聚类热图和PCA)<a href="limma.html#limma_reads_counts_normalresultheatmappca" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>1.1.1 是样品表达图谱聚类热图，一幅下三角热图，一幅交互式热图。展示样本之间的相似性关系。标准化后的表达值也可从这下载。该工具主要定位是差异分析，可视化也有一些，不过都不能调整参数。如果需要进一步可视化，可以基于这里提供的表达数据，通过BIC的其它工具进行进一步可视化分析。后面我们会讲到。</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-107"></span>
+<img src="image/limma_normal_result_heatmap.png" alt="点击理解图形解读 1. 这个热图上面的树是根据系统发育关系画的吗？ 2. 图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？" width="100%" />
+<p class="caption">
+Figure 7.3: 点击理解图形解读 1. <a href="https://mp.weixin.qq.com/s/jDpw7LAJILHi73AwPpBxOQ">这个热图上面的树是根据系统发育关系画的吗？</a> 2. <a href="https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw">图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？</a>
+</p>
+</div>
+<p>1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下<a href="https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ">高通量数据中批次效应的鉴定和处理 - 系列总结和更新</a>）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。</p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-108"></span>
+<img src="image/limma_normal_result_pca.png" alt="点击理解图形解读 1. 一文读懂PCA分析 （原理、算法、解释和可视化） 2. 一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化" width="100%" />
+<p class="caption">
+Figure 7.4: 点击理解图形解读 1. <a href="https://mp.weixin.qq.com/s/hDj8_72dBHGRhjZfD9H6Ww">一文读懂PCA分析 （原理、算法、解释和可视化）</a> 2. <a href="一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化">一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化</a>
+</p>
+</div>
+</div>
+<div id="limma_reads_counts_normalresultDE" class="section level4 hasAnchor" number="7.1.4.2">
+<h4><span class="header-section-number">7.1.4.2</span> 1.2 差异分析结果<a href="limma.html#limma_reads_counts_normalresultDE" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>因为只有一个比较组，所以只有1.2.1的结果；如果有多个比较组，还会有<code>1.2.2 DE analysis results (A vs B)</code>, <code>1.2.3 DE analysis results (A vs C)</code>等。</p>
+<p>主要展现的是交互式差异火山图，鼠标悬浮可直接查看差异基因。 火山图的数据也可以拿下来用BIC绘图平台定制绘制。</p>
+
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-109"></span>
+<img src="image/limma_normal_result_interactive_volcano.png" alt="Volcano plot | 别再问我这为什么是火山图" width="100%" />
+<p class="caption">
+Figure 7.5: <a href="https://mp.weixin.qq.com/s/TZDCFgBKu_G4gTMrK1rqIQ">Volcano plot | 别再问我这为什么是火山图</a>
+</p>
+</div>
+<p>差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。</p>
+<p><img src="image/limma_normal_result_filedownload.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+</div>
+<div id="limma_reads_counts_normalresultvisual" class="section level3 hasAnchor" number="7.1.5">
+<h3><span class="header-section-number">7.1.5</span> 差异分析结果可视化<a href="limma.html#limma_reads_counts_normalresultvisual" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="limma_reads_counts_normalresultdegeneheatmap" class="section level4 hasAnchor" number="7.1.5.1">
+<h4><span class="header-section-number">7.1.5.1</span> 差异基因热图<a href="limma.html#limma_reads_counts_normalresultdegeneheatmap" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>在热图部分有详细的图文介绍见章节<a href="heatmap.html#heatmap">4</a>。</p>
+</div>
+<div id="limma_reads_counts_normalresultdegeneheatmap" class="section level4 hasAnchor" number="7.1.5.2">
+<h4><span class="header-section-number">7.1.5.2</span> 差异基因转换ID后绘制热图<a href="limma.html#limma_reads_counts_normalresultdegeneheatmap" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>表达矩阵中<code>Gene ID</code>为<code>Ensembl ID</code>，通常我们可视化时希望展示<code>Gene Symbol</code>更为直观一些，我们可以通过<code>Ensembl</code>网站的 BioMart (<a href="http://www.ensembl.org/biomart/martview/" class="uri">http://www.ensembl.org/biomart/martview/</a>)获取<code>Ensembl ID</code>与<code>Gene Symbol</code>的对应关系。操作见下图。</p>
+<p><img src="image/biomartID.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>获得三种ID之间的映射关系，存储为<a href="data/GRCh38.idmap.txt">GRCh38.idmap.txt</a>，文件内容预览如下：</p>
+<pre><code>ENSG    Symbol  Entrez
+ENSG00000081181 ARG2    384
+ENSG00000081189 MEF2C   4208
+ENSG00000019505 SYT13   57586
+ENSG00000062524 LTK 4058
+ENSG00000170004 CHD3    1107
+ENSG00000284010 MIR675  100033819
+ENSG00000170006 TMEM154 201799
+ENSG00000284011 MIR6502 102465249
+ENSG00000158014 SLC30A2 7780
+ENSG00000284012 MIR6840 102466747
+ENSG00000284013 KIR2DL4 112268354
+ENSG00000284014 AL353997.6  </code></pre>
+<p>借助ImageGP平台的<code>Merge Matrix</code>功能 (<a href="http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27" class="uri">http://www.ehbio.com/Cloud_Platform/front/#/analysis?page=b%27NQ%3D%3D%27</a>)合并limma输出的表达矩阵和<code>GRCh38.idmap.txt</code>文件。</p>
+<p><img src="image/mergeMatrixInput.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>设置参数：</p>
+<p>两个矩阵要合并，那么就得有一列共同列作为参照进行合并，具体是哪两列，就得靠下面这两个参数指定：</p>
+<ol style="list-style-type: decimal">
+<li>Column used for merging in left matrix (matrix 1): 选择第一个矩阵中包含匹配信息的列。</li>
+<li>Column used for merging in right matrix (matrix 2): 选择第二个矩阵中包含匹配信息的列。</li>
+</ol>
+<p>合并矩阵时就会出现几种情况，两个矩阵参考列内容完全一样直接合并即可，如果内容不完全一致，是取交集 (inner)，并集 (outer)，还是保留其中一个矩阵里面的值 (left, right)在此设置，具体见示意图 <a href="http://www.ehbio.com/Cloud_Platform/Picture_list/MargeMatrxiDemo.png" class="uri">http://www.ehbio.com/Cloud_Platform/Picture_list/MargeMatrxiDemo.png</a>。</p>
+<ol start="3" style="list-style-type: decimal">
+<li>Combined type：选择矩阵合并方式。</li>
+</ol>
+<p><img src="image/mergeMatrixParameterSelection.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>点击提交，即可下载合并后的结果矩阵。如果有必要，还需要在Excel中打开调整列的顺序。</p>
+<p>使用Excel时一定要注意，<a href="https://mp.weixin.qq.com/s/eVCGmlUvB36Pehpv_tompg">Excel改变了你的基因名，30% 相关Nature文章受影响，NCBI也受波及</a>。我们在视频中也演示了如何处理这个问题。</p>
+</div>
+<div id="limma_reads_counts_normalresultdegeneheatmap" class="section level4 hasAnchor" number="7.1.5.3">
+<h4><span class="header-section-number">7.1.5.3</span> 提取部分差异基因绘制热图<a href="limma.html#limma_reads_counts_normalresultdegeneheatmap" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>我们看到<code>Merge matrix</code>功能还可以进行数据提取。<code>Combined type</code>设置为<code>Inner</code>模式，即可完成提取。</p>
+<p>前面差异基因获得的文件中有一个上下调基因的列表，如果想获取这些基因的表达量怎么操作呢？</p>
+<p><a href="data/Degene/8de1bd28-4bb7-453e-a335-c95721aadbbb.all.DE.txt">8de1bd28-4bb7-453e-a335-c95721aadbbb.all.DE</a>文件内容如下（这是一个文本文件，只是默认没有加后缀，可以自己手动加一下后缀；另外这个文件没有列名，需要自己加一下,下面的<code>ID\tType</code>列是打开文件后手动加的）</p>
+<pre><code>ID    Type
+ENSG00000196517 untrt._higherThan_.trt
+ENSG00000178695 untrt._higherThan_.trt
+ENSG00000144369 untrt._higherThan_.trt
+ENSG00000116584 untrt._higherThan_.trt
+ENSG00000181467 untrt._higherThan_.trt
+ENSG00000206190 untrt._lowerThan_.trt
+ENSG00000230018 untrt._lowerThan_.trt
+ENSG00000197381 untrt._lowerThan_.trt
+ENSG00000198108 untrt._lowerThan_.trt
+ENSG00000241399 untrt._lowerThan_.trt</code></pre>
+<p>把修改后的<code>all.DE</code>文件和<a href="data/Degene/8de1bd28-4bb7-453e-a335-c95721aadbbb.normalized.rlog.txt">8de1bd28-4bb7-453e-a335-c95721aadbbb.normalized.rlog.txt</a>上传到个人中心。</p>
+<p>操作如下图，选择2个输入文件，设置相应参数，提交获得提取出的结果。</p>
+<p><img src="image/mergeMatrixSubstract.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="limma_reads_counts_normalresultdegenepathway" class="section level4 hasAnchor" number="7.1.5.4">
+<h4><span class="header-section-number">7.1.5.4</span> 提取特定通路的基因<a href="limma.html#limma_reads_counts_normalresultdegenepathway" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>通过Biomart (<a href="http://www.ensembl.org/biomart/martview/" class="uri">http://www.ensembl.org/biomart/martview/</a>)选择下载如下信息，获得基因的Symbol、类型、GO注释信息等。文件比较大，下载需要一些时间。</p>
+<p><img src="image/BiomartGO.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>下载后，打开文件内容大体如下：</p>
+<pre><code>Gene stable ID  Gene name   NCBI gene (formerly Entrezgene) ID  Gene type   GO term accession   GO term name
+ENSG00000210049 MT-TF       Mt_tRNA GO:0030533  triplet codon-amino acid adaptor activity
+ENSG00000210049 MT-TF       Mt_tRNA GO:0006412  translation
+ENSG00000209082 MT-TL1      Mt_tRNA GO:0030533  triplet codon-amino acid adaptor activity
+ENSG00000209082 MT-TL1      Mt_tRNA GO:0006412  translation
+ENSG00000198888 MT-ND1  4535    protein_coding  GO:0016020  membrane
+ENSG00000198888 MT-ND1  4535    protein_coding  GO:0016021  integral component of membrane
+ENSG00000198888 MT-ND1  4535    protein_coding  GO:0005739  mitochondrion</code></pre>
+
+</div>
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="pcoa.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="waiting-for-modification.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>
