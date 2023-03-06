@@ -145,6 +145,17 @@ knitr::include_graphics("image/wide_parameter_mutate.png")
 
 颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
 
+### 存储自定义颜色
+
+用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
+
+```{r}
+knitr::include_graphics("image/save_self_defined_colot.png")
+```
+
+
+
+
 ## 关于参数里面的各种Variable
 
 绘图工具中的必选参数大部分都是各种`variable`，它们对应数据到图形的映射，如

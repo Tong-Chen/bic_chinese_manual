@@ -39,7 +39,7 @@ pipeline {
 
       steps {
                 sh """
-                make back_deploy
+                make back_deploy -f Makefile_jenkins
                 """
             }
 

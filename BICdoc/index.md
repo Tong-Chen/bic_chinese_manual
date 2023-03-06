@@ -5,7 +5,7 @@ author:
 - "New address: http://www.ehbio.com/Cloud_Platform/front/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2022-04-29"
+date: "2023-03-06"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -172,6 +172,15 @@ Download citation in [RIS](http://www.ehbio.com/ImageGP/ImageGP.ris) format.
 完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。
 
 颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
+
+### 存储自定义颜色
+
+用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
+
+<img src="image/save_self_defined_colot.png" width="100%" style="display: block; margin: auto;" />
+
+
+
 
 ## 关于参数里面的各种Variable
 
@@ -1113,13 +1122,13 @@ Sample4	4.2	2	SF	Haypastu	4
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-99)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
+<p class="caption">(\#fig:unnamed-chunk-100)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
 </div>
 
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-100)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
+<p class="caption">(\#fig:unnamed-chunk-101)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
 </div>
 
 
@@ -1231,14 +1240,14 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_heatmap.png" alt="(ref:heatmaptuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-107)(ref:heatmaptuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-108)(ref:heatmaptuiwen)</p>
 </div>
 
 1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_pca.png" alt="(ref:pcatuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-108)(ref:pcatuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-109)(ref:pcatuiwen)</p>
 </div>
 
 
@@ -1258,7 +1267,7 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_interactive_volcano.png" alt="(ref:volcanoplot)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-109)(ref:volcanoplot)</p>
+<p class="caption">(\#fig:unnamed-chunk-110)(ref:volcanoplot)</p>
 </div>
 
 差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。

@@ -1,9 +1,9 @@
 fig:unnamed-chunk-2
-fig:unnamed-chunk-99
 fig:unnamed-chunk-100
-fig:unnamed-chunk-107
+fig:unnamed-chunk-101
 fig:unnamed-chunk-108
 fig:unnamed-chunk-109
+fig:unnamed-chunk-110
 BIC_intro
 functionList
 professional-plots-in-seconds
@@ -16,6 +16,7 @@ bioinformatics-resource
 参数的控制
 关于智能参数
 如何设置颜色
+存储自定义颜色
 关于参数里面的各种variable
 数据格式效验
 微信求助
