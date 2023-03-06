@@ -2,7 +2,7 @@ back_deploy:
 	# /bin/cp -u -r API/* /var/www/html/ehbio_api/API/
 	# /bin/cp -rf ehbio_api/* /var/www/html/ehbio_api/ehbio_api/
 	/bin/rm -rf /var/www/html/Cloud_Platform/BICdoc/*
-	/bin/cp -rf BICdoc/* /var/www/html/Cloud_Platform/BICdoc/*
+	/bin/cp -rf BICdoc/* /var/www/html/Cloud_Platform/BICdoc/
 	# rsync -azp --exclude public  -e 'ssh -p 53832' -r * xuepu@dc41686955.zicp.vip:/var/www/html/HybridRice/HybridRice/
 
 
