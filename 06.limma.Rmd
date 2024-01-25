@@ -150,7 +150,7 @@ knitr::include_graphics("image/limma_normal_result_filedownload.png")
 
 在热图部分有详细的图文介绍见章节\@ref(heatmap)。
 
-#### 差异基因转换ID后绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+#### 差异基因转换ID后绘制热图 {#limma_reads_counts_normalresultdegeneheatmapidmap}
 
 表达矩阵中`Gene ID`为`Ensembl ID`，通常我们可视化时希望展示`Gene Symbol`更为直观一些，我们可以通过`Ensembl`网站的 BioMart (<http://www.ensembl.org/biomart/martview/>)获取`Ensembl ID`与`Gene Symbol`的对应关系。操作见下图。
 
@@ -201,7 +201,7 @@ knitr::include_graphics("image/mergeMatrixParameterSelection.png")
 
 使用Excel时一定要注意，[Excel改变了你的基因名，30% 相关Nature文章受影响，NCBI也受波及](https://mp.weixin.qq.com/s/eVCGmlUvB36Pehpv_tompg)。我们在视频中也演示了如何处理这个问题。
 
-#### 提取部分差异基因绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+#### 提取部分差异基因绘制热图 {#limma_reads_counts_normalresultdegeneheatmappartid}
 
 我们看到`Merge matrix`功能还可以进行数据提取。`Combined type`设置为`Inner`模式，即可完成提取。
 

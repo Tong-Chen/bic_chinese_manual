@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>8 柱状图 | BIC: Bioinformatics intelligent cloud-platform</title>
+  <meta name="description" content="8 柱状图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="8 柱状图 | BIC: Bioinformatics intelligent cloud-platform" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="8 柱状图 | BIC: Bioinformatics intelligent cloud-platform" />
+  
+  
+  
+
+<meta name="author" content="Chen Tong" />
+<meta name="author" content="New address: https://www.bic.ac.cn/BIC/" />
+<meta name="author" content="New address (ImageGP): https://www.bic.ac.cn/ImageGP/" />
+<meta name="author" content="Old address (ImageGP): http://www.ehbio.com/ImageGP/" />
+<meta name="author" content="chent@nrc.ac.cn" />
+
+
+<meta name="date" content="2024-01-25" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="limma.html"/>
+<link rel="next" href="waiting-for-modification.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Overview of BIC</a></li>
+<li class="chapter" data-level="1" data-path="BIC_intro.html"><a href="BIC_intro.html"><i class="fa fa-check"></i><b>1</b> BIC (Bioinfo Intelligent Cloud) (also known as ImageGP)</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#functionList"><i class="fa fa-check"></i><b>1.1</b> 功能部分</a>
+<ul>
+<li class="chapter" data-level="1.1.1" data-path="BIC_intro.html"><a href="BIC_intro.html#professional-plots-in-seconds"><i class="fa fa-check"></i><b>1.1.1</b> Professional plots in seconds</a></li>
+<li class="chapter" data-level="1.1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#data-transform-and-extraction"><i class="fa fa-check"></i><b>1.1.2</b> Data transform and extraction</a></li>
+<li class="chapter" data-level="1.1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-analysis"><i class="fa fa-check"></i><b>1.1.3</b> Bioinformatics analysis</a></li>
+<li class="chapter" data-level="1.1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#phylogenetic-tree-view"><i class="fa fa-check"></i><b>1.1.4</b> Phylogenetic tree view</a></li>
+<li class="chapter" data-level="1.1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#text-and-video-tutorial"><i class="fa fa-check"></i><b>1.1.5</b> Text and Video tutorial</a></li>
+<li class="chapter" data-level="1.1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#bioinformatics-resource"><i class="fa fa-check"></i><b>1.1.6</b> Bioinformatics resource</a></li>
+</ul></li>
+<li class="chapter" data-level="1.2" data-path="BIC_intro.html"><a href="BIC_intro.html#每个工具基本介绍"><i class="fa fa-check"></i><b>1.2</b> 每个工具基本介绍</a></li>
+<li class="chapter" data-level="1.3" data-path="BIC_intro.html"><a href="BIC_intro.html#参数的控制"><i class="fa fa-check"></i><b>1.3</b> 参数的控制</a></li>
+<li class="chapter" data-level="1.4" data-path="BIC_intro.html"><a href="BIC_intro.html#关于智能参数"><i class="fa fa-check"></i><b>1.4</b> 关于智能参数</a></li>
+<li class="chapter" data-level="1.5" data-path="BIC_intro.html"><a href="BIC_intro.html#如何设置颜色"><i class="fa fa-check"></i><b>1.5</b> 如何设置颜色</a>
+<ul>
+<li class="chapter" data-level="1.5.1" data-path="BIC_intro.html"><a href="BIC_intro.html#存储自定义颜色"><i class="fa fa-check"></i><b>1.5.1</b> 存储自定义颜色</a></li>
+</ul></li>
+<li class="chapter" data-level="1.6" data-path="BIC_intro.html"><a href="BIC_intro.html#关于参数里面的各种variable"><i class="fa fa-check"></i><b>1.6</b> 关于参数里面的各种Variable</a></li>
+<li class="chapter" data-level="1.7" data-path="BIC_intro.html"><a href="BIC_intro.html#数据格式效验"><i class="fa fa-check"></i><b>1.7</b> 数据格式效验</a></li>
+<li class="chapter" data-level="1.8" data-path="BIC_intro.html"><a href="BIC_intro.html#微信求助"><i class="fa fa-check"></i><b>1.8</b> 微信求助</a></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="boxplot.html"><a href="boxplot.html"><i class="fa fa-check"></i><b>2</b> Boxplot 箱线图</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplot"><i class="fa fa-check"></i><b>2.1</b> 无代码绘制基因表达箱线图</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotdata"><i class="fa fa-check"></i><b>2.1.1</b> 获取示例数据</a></li>
+<li class="chapter" data-level="2.1.2" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotwidetolog"><i class="fa fa-check"></i><b>2.1.2</b> 利用工具Wide to Long把表达矩阵转换为长表格</a></li>
+<li class="chapter" data-level="2.1.3" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplotmergematrix"><i class="fa fa-check"></i><b>2.1.3</b> 利用工具Merge Matrixes合并表达信息和样本表</a></li>
+<li class="chapter" data-level="2.1.4" data-path="boxplot.html"><a href="boxplot.html#geneexprboxplottotal"><i class="fa fa-check"></i><b>2.1.4</b> 绘制样本整体表达箱线图</a></li>
+<li class="chapter" data-level="2.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>2.1.5</b> 绘制单个/多个基因表达小提琴图</a></li>
+<li class="chapter" data-level="2.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>2.1.6</b> 绘制单个基因表达小提琴图</a></li>
+<li class="chapter" data-level="2.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>2.1.7</b> 绘制单个/多个基因表达小提琴图(分面)</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>3</b> Volcano plot 火山图</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="volcanoplot.html"><a href="volcanoplot.html#geneexprvolcano"><i class="fa fa-check"></i><b>3.1</b> 无代码绘制差异基因火山图</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoPlotUploadFile"><i class="fa fa-check"></i><b>3.1.1</b> 上传文件</a></li>
+<li class="chapter" data-level="3.1.2" data-path="volcanoplot.html"><a href="volcanoplot.html#volcanoSelectUploadFile"><i class="fa fa-check"></i><b>3.1.2</b> 绘制火山图</a></li>
+<li class="chapter" data-level="3.1.3" data-path="volcanoplot.html"><a href="volcanoplot.html#VolcanoPlotLabelGene"><i class="fa fa-check"></i><b>3.1.3</b> 火山图标记基因</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="heatmap.html"><a href="heatmap.html"><i class="fa fa-check"></i><b>4</b> Heatmap 热图</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="heatmap.html"><a href="heatmap.html#geneexprheatmap"><i class="fa fa-check"></i><b>4.1</b> 基因表达热图绘制</a>
+<ul>
+<li class="chapter" data-level="4.1.1" data-path="heatmap.html"><a href="heatmap.html#geneexprclusterheatmap"><i class="fa fa-check"></i><b>4.1.1</b> 基因表达聚类热图绘制</a></li>
+<li class="chapter" data-level="4.1.2" data-path="heatmap.html"><a href="heatmap.html#rowcolanno"><i class="fa fa-check"></i><b>4.1.2</b> 增加列注释(也可同时或单独增加行注释)</a></li>
+<li class="chapter" data-level="4.1.3" data-path="heatmap.html"><a href="heatmap.html#heatmapcolor136"><i class="fa fa-check"></i><b>4.1.3</b> 修改热图和注释颜色</a></li>
+<li class="chapter" data-level="4.1.4" data-path="heatmap.html"><a href="heatmap.html#heatmapclusterorder"><i class="fa fa-check"></i><b>4.1.4</b> 调整聚类分支的顺序</a></li>
+<li class="chapter" data-level="4.1.5" data-path="heatmap.html"><a href="heatmap.html#提取聚类后的基因集"><i class="fa fa-check"></i><b>4.1.5</b> 提取聚类后的基因集</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html"><i class="fa fa-check"></i><b>5</b> Enrichment bubble plot 富集分析泡泡图</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastenrichment"><i class="fa fa-check"></i><b>5.1</b> GOEAST结果绘制富集分析泡泡图</a>
+<ul>
+<li class="chapter" data-level="5.1.1" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastsinglegeneset"><i class="fa fa-check"></i><b>5.1.1</b> 单个基因集富集结果展示</a></li>
+<li class="chapter" data-level="5.1.2" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#goeastmultiplegeneset"><i class="fa fa-check"></i><b>5.1.2</b> 多个基因集富集结果展示</a></li>
+<li class="chapter" data-level="5.1.3" data-path="enrichment_bubbleplot.html"><a href="enrichment_bubbleplot.html#govenn"><i class="fa fa-check"></i><b>5.1.3</b> Venn网络展示富集结果</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="6" data-path="pcoa.html"><a href="pcoa.html"><i class="fa fa-check"></i><b>6</b> PCoA分析</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputdata"><i class="fa fa-check"></i><b>6.1</b> 输入数据</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="pcoa.html"><a href="pcoa.html#pcoainputotu"><i class="fa fa-check"></i><b>6.1.1</b> OTU 表</a></li>
+<li class="chapter" data-level="6.1.2" data-path="pcoa.html"><a href="pcoa.html#pcoainputdist"><i class="fa fa-check"></i><b>6.1.2</b> 距离矩阵</a></li>
+<li class="chapter" data-level="6.1.3" data-path="pcoa.html"><a href="pcoa.html#metadata"><i class="fa fa-check"></i><b>6.1.3</b> 实验设计信息</a></li>
+</ul></li>
+<li class="chapter" data-level="6.2" data-path="pcoa.html"><a href="pcoa.html#pcoaessentialparameter"><i class="fa fa-check"></i><b>6.2</b> 必选参数</a></li>
+<li class="chapter" data-level="6.3" data-path="pcoa.html"><a href="pcoa.html#aestheticpcoa"><i class="fa fa-check"></i><b>6.3</b> 美化参数、统计参数</a></li>
+<li class="chapter" data-level="6.4" data-path="pcoa.html"><a href="pcoa.html#pcoaresult"><i class="fa fa-check"></i><b>6.4</b> 查看结果</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="limma.html"><a href="limma.html"><i class="fa fa-check"></i><b>7</b> limma 差异分析</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal"><i class="fa fa-check"></i><b>7.1</b> limma用于转录组reads-count数据差异基因分析</a>
+<ul>
+<li class="chapter" data-level="7.1.1" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-readscounts"><i class="fa fa-check"></i><b>7.1.1</b> 输入数据1： reads-count数据</a></li>
+<li class="chapter" data-level="7.1.2" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-samplefile"><i class="fa fa-check"></i><b>7.1.2</b> 输入数据2：样本分组信息 (sampleFile)</a></li>
+<li class="chapter" data-level="7.1.3" data-path="limma.html"><a href="limma.html#limma_reads_counts_normal-parameter"><i class="fa fa-check"></i><b>7.1.3</b> 导入数据，设置参数</a></li>
+<li class="chapter" data-level="7.1.4" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresult"><i class="fa fa-check"></i><b>7.1.4</b> 差异分析结果报告</a></li>
+<li class="chapter" data-level="7.1.5" data-path="limma.html"><a href="limma.html#limma_reads_counts_normalresultvisual"><i class="fa fa-check"></i><b>7.1.5</b> 差异分析结果可视化</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="barplot.html"><a href="barplot.html"><i class="fa fa-check"></i><b>8</b> 柱状图</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="barplot.html"><a href="barplot.html#singgroupbarplot"><i class="fa fa-check"></i><b>8.1</b> 单组柱状图</a></li>
+<li class="chapter" data-level="8.2" data-path="barplot.html"><a href="barplot.html#stackbarplot"><i class="fa fa-check"></i><b>8.2</b> 堆积柱状图</a></li>
+<li class="chapter" data-level="8.3" data-path="barplot.html"><a href="barplot.html#stackfillbarplot"><i class="fa fa-check"></i><b>8.3</b> 百分比堆积柱状图</a></li>
+<li class="chapter" data-level="8.4" data-path="barplot.html"><a href="barplot.html#dodgebarplot"><i class="fa fa-check"></i><b>8.4</b> 并排柱状图</a></li>
+<li class="chapter" data-level="8.5" data-path="barplot.html"><a href="barplot.html#facetbarplot"><i class="fa fa-check"></i><b>8.5</b> 分面柱状图</a></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>9</b> Waiting for modification</a></li>
+<li class="divider"></li>
+<li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">BIC: Bioinformatics intelligent cloud-platform</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="barplot" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">8</span> 柱状图<a href="barplot.html#barplot" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>柱状图是比较常见的一种展示基因表达、物种丰度信息的一种图示，简单、直观，便于理解。</p>
+<div id="singgroupbarplot" class="section level2 hasAnchor" number="8.1">
+<h2><span class="header-section-number">8.1</span> 单组柱状图<a href="barplot.html#singgroupbarplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>假设有个数据集如下：</p>
+<pre><code>Gene    Expression
+BOLD    36.22
+PG1 29.93
+PG1+BOLD    49.42</code></pre>
+<p>如何绘制一个简单的柱状图？</p>
+<p><img src="image/singlebarplot.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>首先看下对应关系：</p>
+<ol style="list-style-type: decimal">
+<li>图中横轴标题是<code>Gene</code>，有 2 个柱子标记了<code>BOLD</code>、<code>PG1</code>和<code>BOLD+PG1</code>。回看数据集，这个信息来源于数据的<code>Gene</code>列。</li>
+<li>图中纵轴标题是<code>Expression</code>，仔细看下，是数值的累加，应该对应于数据的<code>Expression</code>列。</li>
+<li>每个柱子 颜色不同，对应图例(Legend)来看，分别是不同的基因，应该对应于数据的<code>Gene</code>列。</li>
+</ol>
+<p>根据上面的对应关系，我们就可以粘贴数据，选择参数了，如下表：</p>
+<p><img src="image/singlebarplot_form.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>得到结果，如下：</p>
+<p><img src="image/singlebarplot_result.png" width="100%" style="display: block; margin: auto;" /></p>
+<ol style="list-style-type: decimal">
+<li>可以右键下载 png 图。</li>
+<li>可以点击按钮下载 PDF 格式的图。</li>
+<li>可以下载绘图脚本。</li>
+<li>可以分享绘制结果。</li>
+<li>如果你登录了，可以分享你的绘图过程（包括数据和参数）。</li>
+</ol>
+</div>
+<div id="stackbarplot" class="section level2 hasAnchor" number="8.2">
+<h2><span class="header-section-number">8.2</span> 堆积柱状图<a href="barplot.html#stackbarplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>假设有个数据集如下：</p>
+<pre><code>ID  Gene    Expression
+Dlang   BOLD    36.22
+Dlang   PG1 29.93
+Dlang   PG1+BOLD    49.42
+FCC BOLD    21.26
+FCC PG1 15.73
+FCC PG1+BOLD    24.35</code></pre>
+<p>如果想绘制一个堆积柱状图，如下，</p>
+<p><img src="image/stackbarplot.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>怎么操作呢？</p>
+<p>首先看下对应关系：</p>
+<ol style="list-style-type: decimal">
+<li>图中横轴标题是<code>ID</code>，有 2 个柱子标记了<code>Dlang</code>和<code>FCC</code>。回看数据集，这个信息来源于数据的<code>ID</code>列。</li>
+<li>图中纵轴标题是<code>Expression</code>，仔细看下，是数值的累加，应该对应于数据的<code>Expression</code>列。</li>
+<li>每个柱子都由 3 块不同颜色的长方形组成，对应图例(Legend)来看，分别是不同的基因，应该对应于数据的<code>Gene</code>列。</li>
+</ol>
+<p>根据上面的对应关系，我们就可以粘贴数据，选择参数了，如下表：</p>
+<p><img src="image/stackbarplot_form.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>粘贴一个数据框，设置这 3 个必填参数（把数据中的列分配到不同的轴或映射到不同的属性），点击提交，就可以获得上面的结果。</p>
+<p><img src="image/stackbarplot_result.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="stackfillbarplot" class="section level2 hasAnchor" number="8.3">
+<h2><span class="header-section-number">8.3</span> 百分比堆积柱状图<a href="barplot.html#stackfillbarplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>假如我们的数据可以计算其相对含量，那我们改一个参数<code>Bar placement</code>从<code>Stack</code>变为<code>Fill</code>，就可以出现百分比堆积柱状图。</p>
+<p><img src="image/fillbarplot_form.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>结果如下</p>
+<p><img src="image/fillbarplot_result.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="dodgebarplot" class="section level2 hasAnchor" number="8.4">
+<h2><span class="header-section-number">8.4</span> 并排柱状图<a href="barplot.html#dodgebarplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p><img src="image/dodgebarplot_form.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>修改同一个参数<code>Bar placement</code>从<code>Fill</code>变为<code>Dodge</code>，并通过<code>Variable order</code>修改柱子的排列顺序，可以获得如下的结果：</p>
+<p><img src="image/dodgebarplot_result.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="facetbarplot" class="section level2 hasAnchor" number="8.5">
+<h2><span class="header-section-number">8.5</span> 分面柱状图<a href="barplot.html#facetbarplot" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>也可以通过设置<code>Facet variable</code>绘制分面的柱状图，所有修改过的参数都用黄色高亮显示，参数和结果见下图：</p>
+<p><img src="image/facet_barplot.png" width="100%" style="display: block; margin: auto;" /></p>
+
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="limma.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="waiting-for-modification.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+"sharing": {
+"github": false,
+"facebook": false,
+"twitter": false,
+"linkedin": false,
+"weibo": false,
+"instapaper": false,
+"vk": false,
+"whatsapp": false,
+"all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+},
+"fontsettings": {
+"theme": "white",
+"family": "sans",
+"size": 2
+},
+"edit": {
+"link": null,
+"text": null
+},
+"history": {
+"link": null,
+"text": null
+},
+"view": {
+"link": null,
+"text": null
+},
+"download": ["BICdoc.pdf"],
+"search": {
+"engine": "fuse",
+"options": null
+},
+"toc": {
+"collapse": "subsection"
+}
+});
+});
+</script>
+
+</body>
+
+</html>

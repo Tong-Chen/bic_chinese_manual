@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2023-03-06"
+date: "2024-01-25"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -1281,7 +1281,7 @@ limma还有4个优势：
 
 在热图部分有详细的图文介绍见章节\@ref(heatmap)。
 
-#### 差异基因转换ID后绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+#### 差异基因转换ID后绘制热图 {#limma_reads_counts_normalresultdegeneheatmapidmap}
 
 表达矩阵中`Gene ID`为`Ensembl ID`，通常我们可视化时希望展示`Gene Symbol`更为直观一些，我们可以通过`Ensembl`网站的 BioMart (<http://www.ensembl.org/biomart/martview/>)获取`Ensembl ID`与`Gene Symbol`的对应关系。操作见下图。
 
@@ -1326,7 +1326,7 @@ ENSG00000284014	AL353997.6
 
 使用Excel时一定要注意，[Excel改变了你的基因名，30% 相关Nature文章受影响，NCBI也受波及](https://mp.weixin.qq.com/s/eVCGmlUvB36Pehpv_tompg)。我们在视频中也演示了如何处理这个问题。
 
-#### 提取部分差异基因绘制热图 {#limma_reads_counts_normalresultdegeneheatmap}
+#### 提取部分差异基因绘制热图 {#limma_reads_counts_normalresultdegeneheatmappartid}
 
 我们看到`Merge matrix`功能还可以进行数据提取。`Combined type`设置为`Inner`模式，即可完成提取。
 
@@ -1376,6 +1376,117 @@ ENSG00000198888	MT-ND1	4535	protein_coding	GO:0005739	mitochondrion
 
 
 <!--chapter:end:06.limma.Rmd-->
+
+# 柱状图 {#barplot}
+
+柱状图是比较常见的一种展示基因表达、物种丰度信息的一种图示，简单、直观，便于理解。
+
+## 单组柱状图 {#singgroupbarplot}
+
+假设有个数据集如下：
+
+```
+Gene	Expression
+BOLD	36.22
+PG1	29.93
+PG1+BOLD	49.42
+```
+
+如何绘制一个简单的柱状图？
+
+
+<img src="image/singlebarplot.png" width="100%" style="display: block; margin: auto;" />
+
+
+首先看下对应关系：
+
+1. 图中横轴标题是`Gene`，有 2 个柱子标记了`BOLD`、`PG1`和`BOLD+PG1`。回看数据集，这个信息来源于数据的`Gene`列。
+2. 图中纵轴标题是`Expression`，仔细看下，是数值的累加，应该对应于数据的`Expression`列。
+3. 每个柱子 颜色不同，对应图例(Legend)来看，分别是不同的基因，应该对应于数据的`Gene`列。
+
+根据上面的对应关系，我们就可以粘贴数据，选择参数了，如下表：
+
+<img src="image/singlebarplot_form.png" width="100%" style="display: block; margin: auto;" />
+
+
+得到结果，如下：
+
+<img src="image/singlebarplot_result.png" width="100%" style="display: block; margin: auto;" />
+
+
+1. 可以右键下载 png 图。
+2. 可以点击按钮下载 PDF 格式的图。
+3. 可以下载绘图脚本。
+4. 可以分享绘制结果。
+5. 如果你登录了，可以分享你的绘图过程（包括数据和参数）。
+
+## 堆积柱状图 {#stackbarplot}
+
+假设有个数据集如下：
+
+```
+ID	Gene	Expression
+Dlang	BOLD	36.22
+Dlang	PG1	29.93
+Dlang	PG1+BOLD	49.42
+FCC	BOLD	21.26
+FCC	PG1	15.73
+FCC	PG1+BOLD	24.35
+```
+
+如果想绘制一个堆积柱状图，如下，
+
+<img src="image/stackbarplot.png" width="100%" style="display: block; margin: auto;" />
+
+
+怎么操作呢？
+
+首先看下对应关系：
+
+1. 图中横轴标题是`ID`，有 2 个柱子标记了`Dlang`和`FCC`。回看数据集，这个信息来源于数据的`ID`列。
+2. 图中纵轴标题是`Expression`，仔细看下，是数值的累加，应该对应于数据的`Expression`列。
+3. 每个柱子都由 3 块不同颜色的长方形组成，对应图例(Legend)来看，分别是不同的基因，应该对应于数据的`Gene`列。
+
+根据上面的对应关系，我们就可以粘贴数据，选择参数了，如下表：
+
+<img src="image/stackbarplot_form.png" width="100%" style="display: block; margin: auto;" />
+
+粘贴一个数据框，设置这 3 个必填参数（把数据中的列分配到不同的轴或映射到不同的属性），点击提交，就可以获得上面的结果。
+
+<img src="image/stackbarplot_result.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+## 百分比堆积柱状图 {#stackfillbarplot}
+
+假如我们的数据可以计算其相对含量，那我们改一个参数`Bar placement`从`Stack`变为`Fill`，就可以出现百分比堆积柱状图。
+
+<img src="image/fillbarplot_form.png" width="100%" style="display: block; margin: auto;" />
+
+
+结果如下
+
+<img src="image/fillbarplot_result.png" width="100%" style="display: block; margin: auto;" />
+
+## 并排柱状图 {#dodgebarplot}
+
+
+
+<img src="image/dodgebarplot_form.png" width="100%" style="display: block; margin: auto;" />
+
+修改同一个参数`Bar placement`从`Fill`变为`Dodge`，并通过`Variable order`修改柱子的排列顺序，可以获得如下的结果：
+
+
+<img src="image/dodgebarplot_result.png" width="100%" style="display: block; margin: auto;" />
+
+## 分面柱状图 {#facetbarplot}
+
+也可以通过设置`Facet variable`绘制分面的柱状图，所有修改过的参数都用黄色高亮显示，参数和结果见下图：
+
+
+<img src="image/facet_barplot.png" width="100%" style="display: block; margin: auto;" />
+
+<!--chapter:end:07.barplot.Rmd-->
 
 # Waiting for modification
 
