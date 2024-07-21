@@ -1,0 +1,104 @@
+# Scatter plot {#scatterplot}
+
+散点图页面: [点击我](https://www.bic.ac.cn/BIC/#/analysis?page=b%27MTI%3D%27&tool_type=tool)
+
+## 分组散点图绘制 {#scatterplotgroup}
+
+假设有下面一组差异基因数据（基因的名字列没有展示），前两列显示的是表达倍数差异，第三列显示的是基因的分组信息。表头可以是任意合法的字符串，列的顺序也没有限制。
+
+
+```{r}
+data <- read.table("data/scatterplot_xiangxian.txt", header = T, row.names = NULL)
+head(data)
+```
+
+用这个数据绘制散点图，应该怎么做呢？
+
+按下图粘贴数据、点击 `Check Data`，选择参数
+
+```{r}
+knitr::include_graphics("image/scatterplot_parameter1.png")
+```
+
+点击提交，获得结果
+
+```{r}
+knitr::include_graphics("image/scatterplot_result1.png")
+```
+
+
+这个图有 2 个问题：
+
+1. 图例里面多了一个 NA，说明我们的分组有一个或多个数据为空。这个可以在 Excel 中查看，如下图
+
+```{r}
+knitr::include_graphics("image/excel_data_filter_NA.png")
+```
+
+2. 紫色的点覆盖了其它颜色的点，掩盖住了信息。
+
+这个怎么解决呢？
+
+### 给点设置透明色 {#pointcoloralpha}
+
+单独给第一个点设置颜色，给透明度看看效果。
+
+为了保持颜色统一，我们通过[取色器](https://mp.weixin.qq.com/s/76fodQ0Wg3xLm403wcghUw)获得这些颜色。
+
+第一张图是设置第一个颜色为透明色，第二个颜色是正常颜色，后面的颜色设置没有展示，也都是正常颜色。
+
+```{r}
+knitr::include_graphics(c("image/scatterplot_alpha.png.png", "image/scatterplot_alpha16jinzhi.png"))
+```
+
+为了方便设置颜色的顺序，这里首先选择了`Color variable order`，也顺便把 NA 值的数据给过滤掉了；然后设置了 5 个颜色，如图，第一个颜色明显的浅很多。
+
+```{r}
+knitr::include_graphics("image/scatterplot_variableorder_color.png")
+```
+
+
+提交后获得结果如下，从图中可以看到确实 `Diff_0`组的点盖住了其它点，那能不能调下顺序，把`Diff_0`组的点调到最下面呢？
+
+```{r}
+knitr::include_graphics("image/scatterplot_alpha5.png")
+```
+
+
+### 控制不同组的点绘制的顺序 {#pointcoloralphaorder}
+
+绘图时默认每个组绘制的顺序取决于组第一次出现的顺序，如我们示例数据`Diff_0`是第 1 条，则这个组的点出现在图的最上面，覆盖其它点；然后是`Diff_1`, `Diff_3`, `Diff_2`, `Diff_4`。如果你想让`Diff_0`出现在最底部，把第一行数据后移，保证前面的行中`Diff_1`, `Diff_3`, `Diff_2`, `Diff_4`都出现过 1 次。这是一个方法。
+
+
+不过我们对程序做了更新，可以通过`Color variable order`来控制点的绘制顺序，与图例的顺序保持一致。图例中第一组点出现在最上面，然后是第二、三、四组点。
+
+在`Color variable order`下拉框中，按顺序选择`Diff_1`, `Diff_2`, `Diff_3`, `Diff_4`, `Diff_0`，最终效果如下图：
+
+```{r}
+knitr::include_graphics("image/scatterplot_colororder.png")
+```
+
+
+然后点击提交，看到不一样的模式出来了。`Diff_1`, `Diff_2`, `Diff_3`, `Diff_4` 4 组的模式呈现了出来。`Diff_0`放到了最下面。
+
+```{r}
+knitr::include_graphics("image/scatterplot_legendorder.png")
+```
+
+### 通过分面解决点的重合 {#facetpointcoloralphaorder}
+
+有时如果你不知道数据是不是被覆盖了，怎么办？
+
+我们也可以设置分面，看下每一组数据的分布规律，再决定绘制顺序。
+
+黄色高亮的参数是我们设置的参数，如下图：
+
+```{r}
+knitr::include_graphics("image/scatter_facet_parameter.png")
+```
+
+点击提交后，看结果，整体分布模式与把`Diff_0`放在最下面出现的分布模式是一致的。
+
+```{r}
+knitr::include_graphics("image/scatter_facet.png")
+```

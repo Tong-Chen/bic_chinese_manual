@@ -1,9 +1,9 @@
 fig:unnamed-chunk-2
-fig:unnamed-chunk-100
-fig:unnamed-chunk-101
-fig:unnamed-chunk-108
-fig:unnamed-chunk-109
-fig:unnamed-chunk-110
+fig:unnamed-chunk-105
+fig:unnamed-chunk-106
+fig:unnamed-chunk-113
+fig:unnamed-chunk-114
+fig:unnamed-chunk-115
 BIC_intro
 functionList
 professional-plots-in-seconds
@@ -74,4 +74,9 @@ stackbarplot
 stackfillbarplot
 dodgebarplot
 facetbarplot
+scatterplot
+scatterplotgroup
+pointcoloralpha
+pointcoloralphaorder
+facetpointcoloralphaorder
 waiting-for-modification

@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2024-01-25"
+date: "2024-07-21"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -21,7 +21,7 @@ Data visualization plays crucial roles in illustrating results and sharing knowl
 
 Input data would be first format checked and required information would be filled in drop-down menu for selection to avoid typo errors. Pasting data tables larger than 1 Mb to text-area of web pages normally would freeze the web browsers. Then the file uploading and management module is developed and uploaded files could be selected and part of contents could be previewed when plotting. The R codes used to generate each plot could be downloaded for reproducible research. Professional users could also tailor the codes for in-depth customization. ImageGP supports data visualization for wet-lab experiment results as well as various types of omics results like scRNA-seq, metagenome, RNA-seq, metabolome with a broad range of users. 
 
-ImageGP is freely accessible at http://www.ehbio.com/Cloud_Platform/front/#/. R package with all codes, documentations and demo files are also available in the GitHub repository (https://github.com/Tong-Chen/ImageGP).
+ImageGP is freely accessible at https://www.bic.ac.cn/ImageGP/ or <https://www.bic.ac.cn/BIC/#/>. R package with all codes, documentations and demo files are also available in the GitHub repository (https://github.com/Tong-Chen/ImageGP).
 
 **How to cite?**
 
@@ -168,19 +168,36 @@ Download citation in [RIS](http://www.ehbio.com/ImageGP/ImageGP.ris) format.
 
 ## 如何设置颜色
 
-一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。
+一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。**如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。**
 
-完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。
+下图展示了如何清空颜色：
+
+<img src="image/clear_color.png" width="100%" style="display: block; margin: auto;" />
+
+颜色集合增加了 ggsci 里面的配色，也包括传统配色。鼠标放在每个颜色块上会显示颜色的 16 进制代码，也可以复制这个代码，组合自定义颜色集合。
+
+<img src="image/color_set.png" width="100%" style="display: block; margin: auto;" />
+
+完整颜色集合见下面 2 张图。
+
+<img src="image/ggsci1_colorset.png" width="100%" style="display: block; margin: auto;" />
+
+<img src="image/ggsci2_colorset.png" width="100%" style="display: block; margin: auto;" />
+
+
+完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码，也可以输入 RGB 颜色编码，同时支持设置透明度。
+
+<img src="image/colorpickler.png" width="100%" style="display: block; margin: auto;" />
 
 颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
 
 ### 存储自定义颜色
 
-用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
+用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号, 点击一下就可以填入)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
 
-<img src="image/save_self_defined_colot.png" width="100%" style="display: block; margin: auto;" />
+<img src="image/save_self_defined_color.png" width="100%" style="display: block; margin: auto;" />
 
-
+拾色器可以用 QQ 截图工具，具体见[如何保证文章中同一组样品在不同子图颜色一致？](https://mp.weixin.qq.com/s/76fodQ0Wg3xLm403wcghUw)。
 
 
 ## 关于参数里面的各种Variable
@@ -1123,13 +1140,13 @@ Sample4	4.2	2	SF	Haypastu	4
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-100)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
+<p class="caption">(\#fig:unnamed-chunk-105)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
 </div>
 
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-101)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
+<p class="caption">(\#fig:unnamed-chunk-106)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
 </div>
 
 
@@ -1241,14 +1258,14 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_heatmap.png" alt="(ref:heatmaptuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-108)(ref:heatmaptuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-113)(ref:heatmaptuiwen)</p>
 </div>
 
 1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_pca.png" alt="(ref:pcatuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-109)(ref:pcatuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-114)(ref:pcatuiwen)</p>
 </div>
 
 
@@ -1268,7 +1285,7 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_interactive_volcano.png" alt="(ref:volcanoplot)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-110)(ref:volcanoplot)</p>
+<p class="caption">(\#fig:unnamed-chunk-115)(ref:volcanoplot)</p>
 </div>
 
 差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。
@@ -1372,8 +1389,6 @@ ENSG00000198888	MT-ND1	4535	protein_coding	GO:0016020	membrane
 ENSG00000198888	MT-ND1	4535	protein_coding	GO:0016021	integral component of membrane
 ENSG00000198888	MT-ND1	4535	protein_coding	GO:0005739	mitochondrion
 ```
-
-
 
 <!--chapter:end:06.limma.Rmd-->
 
@@ -1487,6 +1502,99 @@ FCC	PG1+BOLD	24.35
 <img src="image/facet_barplot.png" width="100%" style="display: block; margin: auto;" />
 
 <!--chapter:end:07.barplot.Rmd-->
+
+# Scatter plot {#scatterplot}
+
+散点图页面: [点击我](https://www.bic.ac.cn/BIC/#/analysis?page=b%27MTI%3D%27&tool_type=tool)
+
+## 分组散点图绘制 {#scatterplotgroup}
+
+假设有下面一组差异基因数据（基因的名字列没有展示），前两列显示的是表达倍数差异，第三列显示的是基因的分组信息。表头可以是任意合法的字符串，列的顺序也没有限制。
+
+
+
+```
+##   log2FoldChange_X log2FoldChange_Y  Set_C
+## 1            2.091            0.269 Diff_0
+## 2           -2.645           -1.600 Diff_1
+## 3           -1.837           -0.816 Diff_3
+## 4            1.230            0.686 Diff_1
+## 5           -3.785           -1.180 Diff_2
+## 6           -1.877           -0.956 Diff_3
+```
+
+用这个数据绘制散点图，应该怎么做呢？
+
+按下图粘贴数据、点击 `Check Data`，选择参数
+
+<img src="image/scatterplot_parameter1.png" width="100%" style="display: block; margin: auto;" />
+
+点击提交，获得结果
+
+<img src="image/scatterplot_result1.png" width="100%" style="display: block; margin: auto;" />
+
+
+这个图有 2 个问题：
+
+1. 图例里面多了一个 NA，说明我们的分组有一个或多个数据为空。这个可以在 Excel 中查看，如下图
+
+<img src="image/excel_data_filter_NA.png" width="100%" style="display: block; margin: auto;" />
+
+2. 紫色的点覆盖了其它颜色的点，掩盖住了信息。
+
+这个怎么解决呢？
+
+### 给点设置透明色 {#pointcoloralpha}
+
+单独给第一个点设置颜色，给透明度看看效果。
+
+为了保持颜色统一，我们通过[取色器](https://mp.weixin.qq.com/s/76fodQ0Wg3xLm403wcghUw)获得这些颜色。
+
+第一张图是设置第一个颜色为透明色，第二个颜色是正常颜色，后面的颜色设置没有展示，也都是正常颜色。
+
+<img src="image/scatterplot_alpha.png.png" width="100%" style="display: block; margin: auto;" /><img src="image/scatterplot_alpha16jinzhi.png" width="100%" style="display: block; margin: auto;" />
+
+为了方便设置颜色的顺序，这里首先选择了`Color variable order`，也顺便把 NA 值的数据给过滤掉了；然后设置了 5 个颜色，如图，第一个颜色明显的浅很多。
+
+<img src="image/scatterplot_variableorder_color.png" width="100%" style="display: block; margin: auto;" />
+
+
+提交后获得结果如下，从图中可以看到确实 `Diff_0`组的点盖住了其它点，那能不能调下顺序，把`Diff_0`组的点调到最下面呢？
+
+<img src="image/scatterplot_alpha5.png" width="100%" style="display: block; margin: auto;" />
+
+
+### 控制不同组的点绘制的顺序 {#pointcoloralphaorder}
+
+绘图时默认每个组绘制的顺序取决于组第一次出现的顺序，如我们示例数据`Diff_0`是第 1 条，则这个组的点出现在图的最上面，覆盖其它点；然后是`Diff_1`, `Diff_3`, `Diff_2`, `Diff_4`。如果你想让`Diff_0`出现在最底部，把第一行数据后移，保证前面的行中`Diff_1`, `Diff_3`, `Diff_2`, `Diff_4`都出现过 1 次。这是一个方法。
+
+
+不过我们对程序做了更新，可以通过`Color variable order`来控制点的绘制顺序，与图例的顺序保持一致。图例中第一组点出现在最上面，然后是第二、三、四组点。
+
+在`Color variable order`下拉框中，按顺序选择`Diff_1`, `Diff_2`, `Diff_3`, `Diff_4`, `Diff_0`，最终效果如下图：
+
+<img src="image/scatterplot_colororder.png" width="100%" style="display: block; margin: auto;" />
+
+
+然后点击提交，看到不一样的模式出来了。`Diff_1`, `Diff_2`, `Diff_3`, `Diff_4` 4 组的模式呈现了出来。`Diff_0`放到了最下面。
+
+<img src="image/scatterplot_legendorder.png" width="100%" style="display: block; margin: auto;" />
+
+### 通过分面解决点的重合 {#facetpointcoloralphaorder}
+
+有时如果你不知道数据是不是被覆盖了，怎么办？
+
+我们也可以设置分面，看下每一组数据的分布规律，再决定绘制顺序。
+
+黄色高亮的参数是我们设置的参数，如下图：
+
+<img src="image/scatter_facet_parameter.png" width="100%" style="display: block; margin: auto;" />
+
+点击提交后，看结果，整体分布模式与把`Diff_0`放在最下面出现的分布模式是一致的。
+
+<img src="image/scatter_facet.png" width="100%" style="display: block; margin: auto;" />
+
+<!--chapter:end:08.scatterplot.Rmd-->
 
 # Waiting for modification
 

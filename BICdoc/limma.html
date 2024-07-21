@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform</title>
   <meta name="description" content="7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform" />
-  <meta name="generator" content="bookdown 0.37 and GitBook 2.6.7" />
+  <meta name="generator" content="bookdown 0.39 and GitBook 2.6.7" />
 
   <meta property="og:title" content="7 limma 差异分析 | BIC: Bioinformatics intelligent cloud-platform" />
   <meta property="og:type" content="book" />
@@ -27,7 +27,7 @@
 <meta name="author" content="chent@nrc.ac.cn" />
 
 
-<meta name="date" content="2024-01-25" />
+<meta name="date" content="2024-07-21" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -173,7 +173,16 @@
 <li class="chapter" data-level="8.4" data-path="barplot.html"><a href="barplot.html#dodgebarplot"><i class="fa fa-check"></i><b>8.4</b> 并排柱状图</a></li>
 <li class="chapter" data-level="8.5" data-path="barplot.html"><a href="barplot.html#facetbarplot"><i class="fa fa-check"></i><b>8.5</b> 分面柱状图</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>9</b> Waiting for modification</a></li>
+<li class="chapter" data-level="9" data-path="scatterplot.html"><a href="scatterplot.html"><i class="fa fa-check"></i><b>9</b> Scatter plot</a>
+<ul>
+<li class="chapter" data-level="9.1" data-path="scatterplot.html"><a href="scatterplot.html#scatterplotgroup"><i class="fa fa-check"></i><b>9.1</b> 分组散点图绘制</a>
+<ul>
+<li class="chapter" data-level="9.1.1" data-path="scatterplot.html"><a href="scatterplot.html#pointcoloralpha"><i class="fa fa-check"></i><b>9.1.1</b> 给点设置透明色</a></li>
+<li class="chapter" data-level="9.1.2" data-path="scatterplot.html"><a href="scatterplot.html#pointcoloralphaorder"><i class="fa fa-check"></i><b>9.1.2</b> 控制不同组的点绘制的顺序</a></li>
+<li class="chapter" data-level="9.1.3" data-path="scatterplot.html"><a href="scatterplot.html#facetpointcoloralphaorder"><i class="fa fa-check"></i><b>9.1.3</b> 通过分面解决点的重合</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="10" data-path="waiting-for-modification.html"><a href="waiting-for-modification.html"><i class="fa fa-check"></i><b>10</b> Waiting for modification</a></li>
 <li class="divider"></li>
 <li><a href="mailto:chentong_biology@163.com" target="blank">chentong_biology@163.com</a></li>
 
@@ -197,13 +206,13 @@
 <div id="limma" class="section level1 hasAnchor" number="7">
 <h1><span class="header-section-number">7</span> limma 差异分析<a href="limma.html#limma" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <p>差异基因表达是芯片、转录组分析的基本内容。R中的limma包 <a href="https://bioconductor.org/packages/release/bioc/html/limma.html" class="uri">https://bioconductor.org/packages/release/bioc/html/limma.html</a>是芯片差异分析的<strong>金标准</strong>，其优化后的<code>limma-voom</code>可用于处理转录组的<code>reads-count</code>数据。在后续的评估中，其鉴定差异基因的效果如果不说比<code>edgeR</code>, <code>DESEq2</code>好，也是结果相当。其作者 Gordon K Smyth长期活跃于Bioconductor的论坛里面。解读差异分析相关问题。</p>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-100"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-105"></span>
 <img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
 <p class="caption">
 Figure 7.1: <a href="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" class="uri">https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</a>
 </p>
 </div>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-101"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-106"></span>
 <img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
 <p class="caption">
 Figure 7.2: Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)
@@ -294,14 +303,14 @@ Figure 7.2: Power to detect true differential expression. (From voom: precision 
 <div id="limma_reads_counts_normalresultheatmappca" class="section level4 hasAnchor" number="7.1.4.1">
 <h4><span class="header-section-number">7.1.4.1</span> 1.1 所有样品丰度图谱展示 (聚类热图和PCA)<a href="limma.html#limma_reads_counts_normalresultheatmappca" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>1.1.1 是样品表达图谱聚类热图，一幅下三角热图，一幅交互式热图。展示样本之间的相似性关系。标准化后的表达值也可从这下载。该工具主要定位是差异分析，可视化也有一些，不过都不能调整参数。如果需要进一步可视化，可以基于这里提供的表达数据，通过BIC的其它工具进行进一步可视化分析。后面我们会讲到。</p>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-108"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-113"></span>
 <img src="image/limma_normal_result_heatmap.png" alt="点击理解图形解读 1. 这个热图上面的树是根据系统发育关系画的吗？ 2. 图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？" width="100%" />
 <p class="caption">
 Figure 7.3: 点击理解图形解读 1. <a href="https://mp.weixin.qq.com/s/jDpw7LAJILHi73AwPpBxOQ">这个热图上面的树是根据系统发育关系画的吗？</a> 2. <a href="https://mp.weixin.qq.com/s/ykp1q7CiyTL2PCK5PuNyzw">图形解读系列 | 给你5个示例，你能看懂常用热图使用吗？</a>
 </p>
 </div>
 <p>1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下<a href="https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ">高通量数据中批次效应的鉴定和处理 - 系列总结和更新</a>）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。</p>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-109"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-114"></span>
 <img src="image/limma_normal_result_pca.png" alt="点击理解图形解读 1. 一文读懂PCA分析 （原理、算法、解释和可视化） 2. 一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化" width="100%" />
 <p class="caption">
 Figure 7.4: 点击理解图形解读 1. <a href="https://mp.weixin.qq.com/s/hDj8_72dBHGRhjZfD9H6Ww">一文读懂PCA分析 （原理、算法、解释和可视化）</a> 2. <a href="一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化">一文学会PCA/PCoA相关统计检验(PERMANOVA)和可视化</a>
@@ -313,7 +322,7 @@ Figure 7.4: 点击理解图形解读 1. <a href="https://mp.weixin.qq.com/s/hDj8
 <p>因为只有一个比较组，所以只有1.2.1的结果；如果有多个比较组，还会有<code>1.2.2 DE analysis results (A vs B)</code>, <code>1.2.3 DE analysis results (A vs C)</code>等。</p>
 <p>主要展现的是交互式差异火山图，鼠标悬浮可直接查看差异基因。 火山图的数据也可以拿下来用BIC绘图平台定制绘制。</p>
 
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-110"></span>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-115"></span>
 <img src="image/limma_normal_result_interactive_volcano.png" alt="Volcano plot | 别再问我这为什么是火山图" width="100%" />
 <p class="caption">
 Figure 7.5: <a href="https://mp.weixin.qq.com/s/TZDCFgBKu_G4gTMrK1rqIQ">Volcano plot | 别再问我这为什么是火山图</a>

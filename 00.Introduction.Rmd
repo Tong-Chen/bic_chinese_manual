@@ -139,21 +139,48 @@ knitr::include_graphics("image/wide_parameter_mutate.png")
 
 ## 如何设置颜色
 
-一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。
+一般在`Layout and colors`里面会有颜色设置。颜色设置时有2种方式，完全自主设定颜色和选择预设的参考集合。**如果选择了一个，另一个就处于禁止状态，除非清空选择。反之亦然。**
 
-完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码。
+下图展示了如何清空颜色：
+
+```{r}
+knitr::include_graphics("image/clear_color.png")
+```
+
+颜色集合增加了 ggsci 里面的配色，也包括传统配色。鼠标放在每个颜色块上会显示颜色的 16 进制代码，也可以复制这个代码，组合自定义颜色集合。
+
+```{r}
+knitr::include_graphics("image/color_set.png")
+```
+
+完整颜色集合见下面 2 张图。
+
+```{r}
+knitr::include_graphics("image/ggsci1_colorset.png")
+```
+
+```{r}
+knitr::include_graphics("image/ggsci2_colorset.png")
+```
+
+
+完全自主设定颜色时可以从颜色盘自主选择，也可以输入16进制颜色代码，也可以输入 RGB 颜色编码，同时支持设置透明度。
+
+```{r}
+knitr::include_graphics("image/colorpickler.png")
+```
 
 颜色的个数可以不与映射变量的数目一致，系统会自动计算出合适数目的颜色。
 
 ### 存储自定义颜色
 
-用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
+用户可以把自己选择的颜色集合存储在自己浏览器本地(鼠标滑过颜色名字可以显示具体代表哪些颜色和色号, 点击一下就可以填入)，供同一个工具的多套数据使用或者在不同工具之间共享颜色集合的使用，统一多张图一致的配色。
 
 ```{r}
-knitr::include_graphics("image/save_self_defined_colot.png")
+knitr::include_graphics("image/save_self_defined_color.png")
 ```
 
-
+拾色器可以用 QQ 截图工具，具体见[如何保证文章中同一组样品在不同子图颜色一致？](https://mp.weixin.qq.com/s/76fodQ0Wg3xLm403wcghUw)。
 
 
 ## 关于参数里面的各种Variable

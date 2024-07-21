@@ -14,13 +14,13 @@ unnamed-chunk-13
 unnamed-chunk-14	
 unnamed-chunk-15	
 unnamed-chunk-16	
-unnamed-chunk-17	data
-unnamed-chunk-18	sampleFile
+unnamed-chunk-17	
+unnamed-chunk-18	
 unnamed-chunk-19	
 unnamed-chunk-20	
 unnamed-chunk-21	
-unnamed-chunk-22	
-unnamed-chunk-23	
+unnamed-chunk-22	data
+unnamed-chunk-23	sampleFile
 unnamed-chunk-24	
 unnamed-chunk-25	
 unnamed-chunk-26	
@@ -45,12 +45,12 @@ unnamed-chunk-44
 unnamed-chunk-45	
 unnamed-chunk-46	
 unnamed-chunk-47	
-unnamed-chunk-48	data
+unnamed-chunk-48	
 unnamed-chunk-49	
 unnamed-chunk-50	
 unnamed-chunk-51	
 unnamed-chunk-52	
-unnamed-chunk-53	
+unnamed-chunk-53	data
 unnamed-chunk-54	
 unnamed-chunk-55	
 unnamed-chunk-56	
@@ -99,13 +99,13 @@ unnamed-chunk-98
 unnamed-chunk-99	
 unnamed-chunk-100	
 unnamed-chunk-101	
-unnamed-chunk-102	readscount
-unnamed-chunk-103	sampleFile
+unnamed-chunk-102	
+unnamed-chunk-103	
 unnamed-chunk-104	
 unnamed-chunk-105	
 unnamed-chunk-106	
-unnamed-chunk-107	
-unnamed-chunk-108	
+unnamed-chunk-107	readscount
+unnamed-chunk-108	sampleFile
 unnamed-chunk-109	
 unnamed-chunk-110	
 unnamed-chunk-111	
@@ -125,3 +125,19 @@ unnamed-chunk-124
 unnamed-chunk-125	
 unnamed-chunk-126	
 unnamed-chunk-127	
+unnamed-chunk-128	
+unnamed-chunk-129	
+unnamed-chunk-130	
+unnamed-chunk-131	
+unnamed-chunk-132	
+unnamed-chunk-133	data
+unnamed-chunk-134	
+unnamed-chunk-135	
+unnamed-chunk-136	
+unnamed-chunk-137	
+unnamed-chunk-138	
+unnamed-chunk-139	
+unnamed-chunk-140	
+unnamed-chunk-141	
+unnamed-chunk-142	
+unnamed-chunk-143	
