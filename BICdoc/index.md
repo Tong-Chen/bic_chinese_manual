@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2024-07-21"
+date: "2024-07-24"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -400,6 +400,83 @@ Download citation in [RIS](http://www.ehbio.com/ImageGP/ImageGP.ris) format.
 2. 设置`Facet variable`为`id`列，也就是基因名字列，按基因名分面显示。
 
 <img src="image/sampleExprthreegenesfacet.png" width="100%" style="display: block; margin: auto;" />
+
+
+### 横轴为数字的箱线图绘制 {#xvariablenumber}
+
+这是用户反馈的一个报错问题，错误信息是：
+
+```
+Error in cut.default(data[[xvariable]], xvariable_cut) : invalid number of intervals Calls: sp_boxplot -> cut -> cut.default Execution halted 
+```
+
+通过用户提供的重分析链接，看到了参数`X-axis variable manual cut`设置为 `0=A 1=B 2=C 3=D 4=E`，这是引发错误的根源。
+
+这个参数是用来做什么的，我们后面再说。从这个参数设置，我猜测用户的用意是把数字转成字母来展示。那我们先看下用户的数据，粘贴到 Excel 里面，用下数据的筛选功能 （数据已脱敏处理），看到分组列确实是 5 个组。
+
+<img src="image/boxplot_cut_group_data_filter.png" width="100%" style="display: block; margin: auto;" />
+
+
+这里比较简单的方式是把数字和组名的对应关系，写到一个 Exccel 中，如下：
+
+```
+Num   Name
+0   A
+1   B
+2   C
+3   D
+4   E
+```
+
+然后把上面 excel 中的原始数据和你新写的这个数字-分组对应关系数据粘贴到[Megre matrix](https://www.bic.ac.cn/BIC/#/analysis?tool_type=tool&page=b%27NQ%3D%3D%27)功能里面。
+
+
+<img src="image/boxplot_cut_merge_matrix.png" width="100%" style="display: block; margin: auto;" />
+
+
+获得输出矩阵，再输入到 [Boxplot 绘图工具](https://www.bic.ac.cn/BIC/#/analysis?page=b%27MQ%3D%3D%27&tool_type=tool)中，其它参数默认，只修改图中黄色高亮的参数，如下：
+
+<img src="image/boxplot_cut_merge_matrix_boxplot.png" width="100%" style="display: block; margin: auto;" />
+
+
+提交后，获得结果
+
+<img src="image/boxplot_cut_merge_matrix_boxplot_result.png" width="100%" style="display: block; margin: auto;" />
+
+看上去趋势很明显，再加个统计分析，看下差异是否显著
+
+<img src="image/boxplot_cut_merge_matrix_boxplot_staresult.png" width="100%" style="display: block; margin: auto;" />
+
+
+我们看第二个方式，如果是基于 cut 怎么做？参数修改如下：
+
+* `X-axis variable` 选择 `group`
+* `X-axis variable manual cut` 输入 `5`，表示分成 5 组
+
+<img src="image/boxplot_cut5.png" width="100%" style="display: block; margin: auto;" />
+
+提交后，获得结果 （分割区间是前开后闭）
+
+<img src="image/boxplot_cut5_result.png" width="100%" style="display: block; margin: auto;" />
+
+
+
+当然 cut 也可以这样设置，参数修改如下：
+
+* `X-axis variable` 选择 `group`
+* `X-axis variable manual cut` 输入 `-0.5,0.5,1.5,2.5,3.5,4.5`，表示分成 5 组
+
+<img src="image/boxplot_cut5setrange.png" width="100%" style="display: block; margin: auto;" />
+
+提交后，获得结果
+
+<img src="image/boxplot_cut5setrangeresult.png" width="100%" style="display: block; margin: auto;" />
+
+这里缺少一个横轴名字重命名的功能，只能按照数字分割区间来展示横轴的名字了 (这个功能涉及要求用户输入的东西比较多，暂时先没有加在网站上，但可以自己下载代码本地增加这个参数使用)。
+
+具体修改见下图：
+
+<img src="image/boxplot_cut5setlocalscript.png" width="100%" style="display: block; margin: auto;" />
 
 
 
@@ -1140,13 +1217,13 @@ Sample4	4.2	2	SF	Haypastu	4
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-105)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
+<p class="caption">(\#fig:unnamed-chunk-115)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
 </div>
 
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-106)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
+<p class="caption">(\#fig:unnamed-chunk-116)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
 </div>
 
 
@@ -1258,14 +1335,14 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_heatmap.png" alt="(ref:heatmaptuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-113)(ref:heatmaptuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-123)(ref:heatmaptuiwen)</p>
 </div>
 
 1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_pca.png" alt="(ref:pcatuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-114)(ref:pcatuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-124)(ref:pcatuiwen)</p>
 </div>
 
 
@@ -1285,7 +1362,7 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_interactive_volcano.png" alt="(ref:volcanoplot)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-115)(ref:volcanoplot)</p>
+<p class="caption">(\#fig:unnamed-chunk-125)(ref:volcanoplot)</p>
 </div>
 
 差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。

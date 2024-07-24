@@ -1,9 +1,9 @@
 fig:unnamed-chunk-2
-fig:unnamed-chunk-105
-fig:unnamed-chunk-106
-fig:unnamed-chunk-113
-fig:unnamed-chunk-114
 fig:unnamed-chunk-115
+fig:unnamed-chunk-116
+fig:unnamed-chunk-123
+fig:unnamed-chunk-124
+fig:unnamed-chunk-125
 BIC_intro
 functionList
 professional-plots-in-seconds
@@ -29,6 +29,7 @@ geneexprboxplottotal
 singleMultipleGeneBoxplot
 singleGeneViolinPlot
 MultipleGeneViolinPlotFacet
+xvariablenumber
 volcanoplot
 geneexprvolcano
 volcanoPlotUploadFile

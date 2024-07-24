@@ -27,7 +27,7 @@
 <meta name="author" content="chent@nrc.ac.cn" />
 
 
-<meta name="date" content="2024-07-21" />
+<meta name="date" content="2024-07-24" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -111,6 +111,7 @@
 <li class="chapter" data-level="2.1.5" data-path="boxplot.html"><a href="boxplot.html#singleMultipleGeneBoxplot"><i class="fa fa-check"></i><b>2.1.5</b> 绘制单个/多个基因表达小提琴图</a></li>
 <li class="chapter" data-level="2.1.6" data-path="boxplot.html"><a href="boxplot.html#singleGeneViolinPlot"><i class="fa fa-check"></i><b>2.1.6</b> 绘制单个基因表达小提琴图</a></li>
 <li class="chapter" data-level="2.1.7" data-path="boxplot.html"><a href="boxplot.html#MultipleGeneViolinPlotFacet"><i class="fa fa-check"></i><b>2.1.7</b> 绘制单个/多个基因表达小提琴图(分面)</a></li>
+<li class="chapter" data-level="2.1.8" data-path="boxplot.html"><a href="boxplot.html#xvariablenumber"><i class="fa fa-check"></i><b>2.1.8</b> 横轴为数字的箱线图绘制</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="volcanoplot.html"><a href="volcanoplot.html"><i class="fa fa-check"></i><b>3</b> Volcano plot 火山图</a>
@@ -316,6 +317,48 @@
 <li>设置<code>Facet variable</code>为<code>id</code>列，也就是基因名字列，按基因名分面显示。</li>
 </ol>
 <p><img src="image/sampleExprthreegenesfacet.png" width="100%" style="display: block; margin: auto;" /></p>
+</div>
+<div id="xvariablenumber" class="section level3 hasAnchor" number="2.1.8">
+<h3><span class="header-section-number">2.1.8</span> 横轴为数字的箱线图绘制<a href="boxplot.html#xvariablenumber" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>这是用户反馈的一个报错问题，错误信息是：</p>
+<pre><code>Error in cut.default(data[[xvariable]], xvariable_cut) : invalid number of intervals Calls: sp_boxplot -&gt; cut -&gt; cut.default Execution halted </code></pre>
+<p>通过用户提供的重分析链接，看到了参数<code>X-axis variable manual cut</code>设置为 <code>0=A 1=B 2=C 3=D 4=E</code>，这是引发错误的根源。</p>
+<p>这个参数是用来做什么的，我们后面再说。从这个参数设置，我猜测用户的用意是把数字转成字母来展示。那我们先看下用户的数据，粘贴到 Excel 里面，用下数据的筛选功能 （数据已脱敏处理），看到分组列确实是 5 个组。</p>
+<p><img src="image/boxplot_cut_group_data_filter.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>这里比较简单的方式是把数字和组名的对应关系，写到一个 Exccel 中，如下：</p>
+<pre><code>Num   Name
+0   A
+1   B
+2   C
+3   D
+4   E</code></pre>
+<p>然后把上面 excel 中的原始数据和你新写的这个数字-分组对应关系数据粘贴到<a href="https://www.bic.ac.cn/BIC/#/analysis?tool_type=tool&amp;page=b%27NQ%3D%3D%27">Megre matrix</a>功能里面。</p>
+<p><img src="image/boxplot_cut_merge_matrix.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>获得输出矩阵，再输入到 <a href="https://www.bic.ac.cn/BIC/#/analysis?page=b%27MQ%3D%3D%27&amp;tool_type=tool">Boxplot 绘图工具</a>中，其它参数默认，只修改图中黄色高亮的参数，如下：</p>
+<p><img src="image/boxplot_cut_merge_matrix_boxplot.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后，获得结果</p>
+<p><img src="image/boxplot_cut_merge_matrix_boxplot_result.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>看上去趋势很明显，再加个统计分析，看下差异是否显著</p>
+<p><img src="image/boxplot_cut_merge_matrix_boxplot_staresult.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>我们看第二个方式，如果是基于 cut 怎么做？参数修改如下：</p>
+<ul>
+<li><code>X-axis variable</code> 选择 <code>group</code></li>
+<li><code>X-axis variable manual cut</code> 输入 <code>5</code>，表示分成 5 组</li>
+</ul>
+<p><img src="image/boxplot_cut5.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后，获得结果 （分割区间是前开后闭）</p>
+<p><img src="image/boxplot_cut5_result.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>当然 cut 也可以这样设置，参数修改如下：</p>
+<ul>
+<li><code>X-axis variable</code> 选择 <code>group</code></li>
+<li><code>X-axis variable manual cut</code> 输入 <code>-0.5,0.5,1.5,2.5,3.5,4.5</code>，表示分成 5 组</li>
+</ul>
+<p><img src="image/boxplot_cut5setrange.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>提交后，获得结果</p>
+<p><img src="image/boxplot_cut5setrangeresult.png" width="100%" style="display: block; margin: auto;" /></p>
+<p>这里缺少一个横轴名字重命名的功能，只能按照数字分割区间来展示横轴的名字了 (这个功能涉及要求用户输入的东西比较多，暂时先没有加在网站上，但可以自己下载代码本地增加这个参数使用)。</p>
+<p>具体修改见下图：</p>
+<p><img src="image/boxplot_cut5setlocalscript.png" width="100%" style="display: block; margin: auto;" /></p>
 
 </div>
 </div>
