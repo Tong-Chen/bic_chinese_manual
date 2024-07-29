@@ -6,7 +6,7 @@ author:
 - "New address (ImageGP): https://www.bic.ac.cn/ImageGP/"
 - "Old address (ImageGP): http://www.ehbio.com/ImageGP/"
 - "chent@nrc.ac.cn"
-date: "2024-07-24"
+date: "2024-07-29"
 documentclass: article
 site: bookdown::bookdown_site
 ---
@@ -252,6 +252,13 @@ Download citation in [RIS](http://www.ehbio.com/ImageGP/ImageGP.ris) format.
 
 判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。
 
+> Error: These rows in the data matrix in {self.argument}</font></em> contain illegal characters like <em><font color="red"> {illegal_character}</font></em>: \n Please check these rows: {self.illegal_row}
+
+> 错误: 输入框<em><font color="green">{self.argument}</font></em> 中的数据存在来自 Excel 的非法字符如 <em><font color="red"> {illegal_character}</font></em>: \n 具体存在非法字符的行是： {self.illegal_row}
+
+判断数据中是否有 Excel 引入的非法字符如`#NAME?`等.
+
+<img src="image/check_excel_illegal.jpg" width="100%" style="display: block; margin: auto;" />
 
 
 ## 微信求助
@@ -1217,13 +1224,13 @@ Sample4	4.2	2	SF	Haypastu	4
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_genome_biology.png" alt="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-115)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
+<p class="caption">(\#fig:unnamed-chunk-116)https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29</p>
 </div>
 
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_voom_figure4.png" alt="Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-116)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
+<p class="caption">(\#fig:unnamed-chunk-117)Power to detect true differential expression. (From voom: precision weights unlock linear model analysis tools for RNA-seq read counts)</p>
 </div>
 
 
@@ -1335,14 +1342,14 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_heatmap.png" alt="(ref:heatmaptuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-123)(ref:heatmaptuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-124)(ref:heatmaptuiwen)</p>
 </div>
 
 1.1.2 是样本表达图谱的PCA图谱绘制（静态图和交互图），在PC1轴上样品按处理和对照分成2簇，在PC2轴上，样品的分布与个体来源相关（这里是一个信号，我们后面会提到，感兴趣的可以先看下[高通量数据中批次效应的鉴定和处理 - 系列总结和更新](https://mp.weixin.qq.com/s/xLSKGRTRqZkzF-Gn6gekpQ)）。默认出图不太美观，数据可以下载下来，用我们的PCoA工具进行进一步绘制。
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_pca.png" alt="(ref:pcatuiwen)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-124)(ref:pcatuiwen)</p>
+<p class="caption">(\#fig:unnamed-chunk-125)(ref:pcatuiwen)</p>
 </div>
 
 
@@ -1362,7 +1369,7 @@ limma还有4个优势：
 
 <div class="figure" style="text-align: center">
 <img src="image/limma_normal_result_interactive_volcano.png" alt="(ref:volcanoplot)" width="100%" />
-<p class="caption">(\#fig:unnamed-chunk-125)(ref:volcanoplot)</p>
+<p class="caption">(\#fig:unnamed-chunk-126)(ref:volcanoplot)</p>
 </div>
 
 差异分析的表格数据可下载用于进一步地分析和可视化。如下包括绘制火山图的数据、上调基因的表达矩阵、下调基因的表达矩阵、差异基因的列表等。

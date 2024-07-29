@@ -27,7 +27,7 @@
 <meta name="author" content="chent@nrc.ac.cn" />
 
 
-<meta name="date" content="2024-07-24" />
+<meta name="date" content="2024-07-29" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -359,6 +359,14 @@
 (标题行记为第一行)。</p>
 </blockquote>
 <p>判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。</p>
+<blockquote>
+<p>Error: These rows in the data matrix in {self.argument}</font></em> contain illegal characters like <em><font color="red"> {illegal_character}</font></em>: Please check these rows: {self.illegal_row}</p>
+</blockquote>
+<blockquote>
+<p>错误: 输入框<em><font color="green">{self.argument}</font></em> 中的数据存在来自 Excel 的非法字符如 <em><font color="red"> {illegal_character}</font></em>: 具体存在非法字符的行是： {self.illegal_row}</p>
+</blockquote>
+<p>判断数据中是否有 Excel 引入的非法字符如<code>#NAME?</code>等.</p>
+<p><img src="image/check_excel_illegal.jpg" width="100%" style="display: block; margin: auto;" /></p>
 </div>
 <div id="微信求助" class="section level2 hasAnchor" number="1.8">
 <h2><span class="header-section-number">1.8</span> 微信求助<a href="BIC_intro.html#微信求助" class="anchor-section" aria-label="Anchor link to header"></a></h2>

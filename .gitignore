@@ -2,3 +2,5 @@
 _bookdown_files
 .Rproj.user
 BICdoc_cache
+.Rhistory
+.DS_Store

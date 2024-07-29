@@ -19,9 +19,9 @@ unnamed-chunk-18	::
 unnamed-chunk-19	::
 unnamed-chunk-20	::
 unnamed-chunk-21	::
-unnamed-chunk-22	head	library	sp_readTable
+unnamed-chunk-22	::
 unnamed-chunk-23	head	library	sp_readTable
-unnamed-chunk-24	::
+unnamed-chunk-24	head	library	sp_readTable
 unnamed-chunk-25	::
 unnamed-chunk-26	::
 unnamed-chunk-27	::
@@ -60,8 +60,8 @@ unnamed-chunk-59	::
 unnamed-chunk-60	::
 unnamed-chunk-61	::
 unnamed-chunk-62	::
-unnamed-chunk-63	head	library	sp_readTable
-unnamed-chunk-64	::
+unnamed-chunk-63	::
+unnamed-chunk-64	head	library	sp_readTable
 unnamed-chunk-65	::
 unnamed-chunk-66	::
 unnamed-chunk-67	::
@@ -71,22 +71,22 @@ unnamed-chunk-70	::
 unnamed-chunk-71	::
 unnamed-chunk-72	::
 unnamed-chunk-73	::
-unnamed-chunk-74	::	c
-unnamed-chunk-75	::
+unnamed-chunk-74	::
+unnamed-chunk-75	::	c
 unnamed-chunk-76	::
 unnamed-chunk-77	::
 unnamed-chunk-78	::
 unnamed-chunk-79	::
 unnamed-chunk-80	::
 unnamed-chunk-81	::
-unnamed-chunk-82	::	c
-unnamed-chunk-83	::
+unnamed-chunk-82	::
+unnamed-chunk-83	::	c
 unnamed-chunk-84	::
 unnamed-chunk-85	::
 unnamed-chunk-86	::
 unnamed-chunk-87	::
-unnamed-chunk-88	library	sp_readTable	T
-unnamed-chunk-89	::
+unnamed-chunk-88	::
+unnamed-chunk-89	library	sp_readTable	T
 unnamed-chunk-90	::
 unnamed-chunk-91	::
 unnamed-chunk-92	::
@@ -114,9 +114,9 @@ unnamed-chunk-113	::
 unnamed-chunk-114	::
 unnamed-chunk-115	::
 unnamed-chunk-116	::
-unnamed-chunk-117	head	library	sp_readTable
+unnamed-chunk-117	::
 unnamed-chunk-118	head	library	sp_readTable
-unnamed-chunk-119	::
+unnamed-chunk-119	head	library	sp_readTable
 unnamed-chunk-120	::
 unnamed-chunk-121	::
 unnamed-chunk-122	::
@@ -140,14 +140,15 @@ unnamed-chunk-139	::
 unnamed-chunk-140	::
 unnamed-chunk-141	::
 unnamed-chunk-142	::
-unnamed-chunk-143	head	read.table	T
-unnamed-chunk-144	::
+unnamed-chunk-143	::
+unnamed-chunk-144	head	read.table	T
 unnamed-chunk-145	::
 unnamed-chunk-146	::
-unnamed-chunk-147	::	c
-unnamed-chunk-148	::
+unnamed-chunk-147	::
+unnamed-chunk-148	::	c
 unnamed-chunk-149	::
 unnamed-chunk-150	::
 unnamed-chunk-151	::
 unnamed-chunk-152	::
 unnamed-chunk-153	::
+unnamed-chunk-154	::

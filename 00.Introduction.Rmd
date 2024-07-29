@@ -237,6 +237,15 @@ knitr::include_graphics("image/error_info1.png")
 
 判断矩阵中某一行是不是有缺失的列或者列的分隔符不对。
 
+> Error: These rows in the data matrix in {self.argument}</font></em> contain illegal characters like <em><font color="red"> {illegal_character}</font></em>: \n Please check these rows: {self.illegal_row}
+
+> 错误: 输入框<em><font color="green">{self.argument}</font></em> 中的数据存在来自 Excel 的非法字符如 <em><font color="red"> {illegal_character}</font></em>: \n 具体存在非法字符的行是： {self.illegal_row}
+
+判断数据中是否有 Excel 引入的非法字符如`#NAME?`等.
+
+```{r}
+knitr::include_graphics("image/check_excel_illegal.jpg")
+```
 
 
 ## 微信求助
